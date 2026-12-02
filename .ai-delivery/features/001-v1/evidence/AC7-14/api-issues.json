@@ -1,0 +1,622 @@
+{
+  "items": [
+    {
+      "rowNumber": 3,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "2000.01",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-002",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "OVER_LIMIT",
+          "limit": "2000.00",
+          "title": "金额超过类别上限",
+          "amount": "2000.01",
+          "columns": [
+            "金额"
+          ],
+          "message": "金额 2,000.01 元，R差旅费-vmx69ej0q上限 2,000.00 元",
+          "category": "R差旅费-vmx69ej0q"
+        }
+      ]
+    },
+    {
+      "rowNumber": 5,
+      "cells": {
+        "类别": "R餐费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "300.51",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-004",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "OVER_LIMIT",
+          "limit": "300.50",
+          "title": "金额超过类别上限",
+          "amount": "300.51",
+          "columns": [
+            "金额"
+          ],
+          "message": "金额 300.51 元，R餐费-vmx69ej0q上限 300.50 元",
+          "category": "R餐费-vmx69ej0q"
+        }
+      ]
+    },
+    {
+      "rowNumber": 8,
+      "cells": {
+        "类别": "R差旅-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-007",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“R差旅-vmx69ej0q”没有设置上限，无法判断金额是否超限",
+          "category": "R差旅-vmx69ej0q",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 9,
+      "cells": {
+        "类别": "办公用品X-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-008",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“办公用品X-vmx69ej0q”没有设置上限，无法判断金额是否超限",
+          "category": "办公用品X-vmx69ej0q",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 10,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-009",
+        "报销日期": "2026-10-31"
+      },
+      "issues": [
+        {
+          "type": "DATE_NOT_IN_MONTH",
+          "title": "日期不在本月",
+          "columns": [
+            "报销日期"
+          ],
+          "message": "报销日期 2026-10-31 不在核对月份 2026 年 11 月内",
+          "rawValue": "2026-10-31",
+          "checkMonth": "2026-11"
+        }
+      ]
+    },
+    {
+      "rowNumber": 11,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-010",
+        "报销日期": "2026-12-01"
+      },
+      "issues": [
+        {
+          "type": "DATE_NOT_IN_MONTH",
+          "title": "日期不在本月",
+          "columns": [
+            "报销日期"
+          ],
+          "message": "报销日期 2026-12-01 不在核对月份 2026 年 11 月内",
+          "rawValue": "2026-12-01",
+          "checkMonth": "2026-11"
+        }
+      ]
+    },
+    {
+      "rowNumber": 14,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-013",
+        "报销日期": "2026-11-31"
+      },
+      "issues": [
+        {
+          "type": "DATE_INVALID",
+          "title": "日期无法识别",
+          "columns": [
+            "报销日期"
+          ],
+          "message": "“2026-11-31”不是有效日期",
+          "rawValue": "2026-11-31"
+        }
+      ]
+    },
+    {
+      "rowNumber": 17,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-016",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "MISSING_REQUIRED",
+          "title": "必填项缺失",
+          "columns": [
+            "部门"
+          ],
+          "message": "缺少：部门",
+          "missing": [
+            "部门"
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 18,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "",
+        "发票号码": "",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "MISSING_REQUIRED",
+          "title": "必填项缺失",
+          "columns": [
+            "报销人",
+            "发票号码"
+          ],
+          "message": "缺少：报销人、发票号码",
+          "missing": [
+            "报销人",
+            "发票号码"
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 20,
+      "cells": {
+        "类别": "",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-018",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "MISSING_REQUIRED",
+          "title": "必填项缺失",
+          "columns": [
+            "类别"
+          ],
+          "message": "缺少：类别",
+          "missing": [
+            "类别"
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 21,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-019",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "MISSING_REQUIRED",
+          "title": "必填项缺失",
+          "columns": [
+            "金额"
+          ],
+          "message": "缺少：金额",
+          "missing": [
+            "金额"
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 22,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-020",
+        "报销日期": ""
+      },
+      "issues": [
+        {
+          "type": "MISSING_REQUIRED",
+          "title": "必填项缺失",
+          "columns": [
+            "报销日期"
+          ],
+          "message": "缺少：报销日期",
+          "missing": [
+            "报销日期"
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 23,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "   ",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-021",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "MISSING_REQUIRED",
+          "title": "必填项缺失",
+          "columns": [
+            "部门"
+          ],
+          "message": "缺少：部门",
+          "missing": [
+            "部门"
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 24,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "abc",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-022",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "AMOUNT_INVALID",
+          "title": "金额无法识别",
+          "columns": [
+            "金额"
+          ],
+          "message": "“abc”不是有效金额，金额须为大于 0 的数字",
+          "rawValue": "abc"
+        }
+      ]
+    },
+    {
+      "rowNumber": 25,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "-5",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-023",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "AMOUNT_INVALID",
+          "title": "金额无法识别",
+          "columns": [
+            "金额"
+          ],
+          "message": "“-5”不是有效金额，金额须为大于 0 的数字",
+          "rawValue": "-5"
+        }
+      ]
+    },
+    {
+      "rowNumber": 26,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "0",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-024",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "AMOUNT_INVALID",
+          "title": "金额无法识别",
+          "columns": [
+            "金额"
+          ],
+          "message": "“0”不是有效金额，金额须为大于 0 的数字",
+          "rawValue": "0"
+        }
+      ]
+    },
+    {
+      "rowNumber": 28,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-DUP1",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 29 行、第 30 行重复",
+          "sameFileRows": [
+            29,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 29,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-DUP1",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 28 行、第 30 行重复",
+          "sameFileRows": [
+            28,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 30,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q- DUP 1",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 28 行、第 29 行重复",
+          "sameFileRows": [
+            28,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 31,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-DUP2",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 32 行重复",
+          "sameFileRows": [
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 32,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "5000",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-DUP2",
+        "报销日期": "2026-12-05"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 31 行重复",
+          "sameFileRows": [
+            31
+          ]
+        },
+        {
+          "type": "OVER_LIMIT",
+          "limit": "2000.00",
+          "title": "金额超过类别上限",
+          "amount": "5000.00",
+          "columns": [
+            "金额"
+          ],
+          "message": "金额 5,000.00 元，R差旅费-vmx69ej0q上限 2,000.00 元",
+          "category": "R差旅费-vmx69ej0q"
+        },
+        {
+          "type": "DATE_NOT_IN_MONTH",
+          "title": "日期不在本月",
+          "columns": [
+            "报销日期"
+          ],
+          "message": "报销日期 2026-12-05 不在核对月份 2026 年 11 月内",
+          "rawValue": "2026-12-05",
+          "checkMonth": "2026-11"
+        }
+      ]
+    },
+    {
+      "rowNumber": 33,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "",
+        "金额": "xyz",
+        "报销人": "张三",
+        "发票号码": "vmx69ej0q-026",
+        "报销日期": "2026-13-01"
+      },
+      "issues": [
+        {
+          "type": "DATE_INVALID",
+          "title": "日期无法识别",
+          "columns": [
+            "报销日期"
+          ],
+          "message": "“2026-13-01”不是有效日期",
+          "rawValue": "2026-13-01"
+        },
+        {
+          "type": "MISSING_REQUIRED",
+          "title": "必填项缺失",
+          "columns": [
+            "部门"
+          ],
+          "message": "缺少：部门",
+          "missing": [
+            "部门"
+          ]
+        },
+        {
+          "type": "AMOUNT_INVALID",
+          "title": "金额无法识别",
+          "columns": [
+            "金额"
+          ],
+          "message": "“xyz”不是有效金额，金额须为大于 0 的数字",
+          "rawValue": "xyz"
+        }
+      ]
+    },
+    {
+      "rowNumber": 37,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "915438307",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 38 行重复",
+          "sameFileRows": [
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "rowNumber": 38,
+      "cells": {
+        "类别": "R差旅费-vmx69ej0q",
+        "部门": "财务部",
+        "金额": "100",
+        "报销人": "张三",
+        "发票号码": "915438307",
+        "报销日期": "2026-11-10"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 37 行重复",
+          "sameFileRows": [
+            37
+          ]
+        }
+      ]
+    }
+  ],
+  "total": 24,
+  "page": 1,
+  "pageSize": 500
+}

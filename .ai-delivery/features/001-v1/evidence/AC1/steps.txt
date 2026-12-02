@@ -1,0 +1,26 @@
+运行编号 r1；准备：经管理员接口建财务账号 r1-ac1，上传一份 1 行表格 id=6c38db3a-f385-45b5-a1ce-a2f06e7f1dab 处理完成。
+未登录 GET / -> 302 Location=/login?reason=required&next=%2F content-type=text/plain; charset=utf-8
+未登录 GET /history -> 302 Location=/login?reason=required&next=%2Fhistory content-type=text/plain; charset=utf-8
+未登录 GET /uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab -> 302 Location=/login?reason=required&next=%2Fuploads%2F6c38db3a-f385-45b5-a1ce-a2f06e7f1dab content-type=text/plain; charset=utf-8
+未登录 GET /limits -> 302 Location=/login?reason=required&next=%2Flimits content-type=text/plain; charset=utf-8
+未登录 GET /admin/users -> 302 Location=/login?reason=required&next=%2Fadmin%2Fusers content-type=text/plain; charset=utf-8
+未登录 GET /change-password -> 302 Location=/login?reason=required&next=%2Fchange-password content-type=text/plain; charset=utf-8
+未登录 GET /downloads/template.xlsx -> 302 Location=/login?reason=required&next=%2Fdownloads%2Ftemplate.xlsx content-type=text/plain; charset=utf-8
+未登录 GET /downloads/uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab/annotated -> 302 Location=/login?reason=required&next=%2Fdownloads%2Fuploads%2F6c38db3a-f385-45b5-a1ce-a2f06e7f1dab%2Fannotated content-type=text/plain; charset=utf-8
+未登录 GET /history?month=2026-12 -> 302 Location=/login?reason=required&next=%2Fhistory%3Fmonth%3D2026-12 content-type=text/plain; charset=utf-8
+浏览器打开 / -> 最终地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=required&next=%2F；页面文字：报销明细核对 财务内部工具 · 请使用管理员为您建立的账号登录 请先登录。登录后将回到您要打开的页面。 用户名 密码 登录 忘记密码请联系管理员重置。本工具不对接公司统一登录。
+浏览器打开 /uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab -> 最终地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=required&next=%2Fuploads%2F6c38db3a-f385-45b5-a1ce-a2f06e7f1dab；页面文字：报销明细核对 财务内部工具 · 请使用管理员为您建立的账号登录 请先登录。登录后将回到您要打开的页面。 用户名 密码 登录 忘记密码请联系管理员重置。本工具不对接公司统一登录。
+浏览器打开 /limits -> 最终地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=required&next=%2Flimits；页面文字：报销明细核对 财务内部工具 · 请使用管理员为您建立的账号登录 请先登录。登录后将回到您要打开的页面。 用户名 密码 登录 忘记密码请联系管理员重置。本工具不对接公司统一登录。
+浏览器打开 /downloads/uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab/annotated -> 最终地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=required&next=%2Fdownloads%2Fuploads%2F6c38db3a-f385-45b5-a1ce-a2f06e7f1dab%2Fannotated；页面文字：报销明细核对 财务内部工具 · 请使用管理员为您建立的账号登录 请先登录。登录后将回到您要打开的页面。 用户名 密码 登录 忘记密码请联系管理员重置。本工具不对接公司统一登录。
+未登录 API GET /api/uploads -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 API GET /api/uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 API GET /api/uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab/issues -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 API GET /api/limits -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 API GET /api/admin/users -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 API GET /api/uploads/replaceable -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 API GET /api/uploads/uploaders -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 API GET /api/auth/me -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+从被拦截页登录后回到：https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab
+退出后地址：https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=loggedout；提示：您已安全退出。
+退出后打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=required&next=%2Fhistory
+退出后 API /api/uploads -> 401

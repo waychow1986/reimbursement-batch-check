@@ -1,0 +1,2 @@
+390 宽度结果页问题行表格及其容器：{"tableW":880,"out":[{"tag":"DIV","cls":"table-wrap","ox":"auto","sw":880,"cw":336},{"tag":"DIV","cls":"card","ox":"visible","sw":364,"cw":364},{"tag":"DIV","cls":"","ox":"visible","sw":366,"cw":366},{"tag":"DIV","cls":"","ox":"visible","sw":366,"cw":366},{"tag":"MAIN","cls":"","ox":"visible","sw":390,"cw":390}]}
+把表格容器横向滚动到最右后的截图：04-result-390-table-scrolled.png；页面整体 {"sw":390,"cw":390}
