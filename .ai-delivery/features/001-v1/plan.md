@@ -62,6 +62,8 @@ docs/dependencies.json docs/deployment.json  （已写出）
 .ai-delivery/features/001-v1/reports/implementation.md  实现报告
 ```
 
+实现时的文件拆分调整（非实质，编码会话补记）：另有 `src/errors.ts`（统一错误）、`src/util.ts`（时间格式、UUID 校验）、`src/xlsx.ts`（exceljs 读写的类型适配）、`src/downloads.ts`（`/downloads/**` 路由，原计划放在 `uploads/routes.ts`）、`src/auth/bootstrap.ts`（管理员引导，原计划写在 `server.ts`）、`src/uploads/model.ts`（上传记录查询与接口表示）、`src/uploads/months.ts`（核对月份范围）；`public/common.js` 放在 `public/` 下，页面经 `/assets/` 取样式与脚本。接口、数据模型与行为不变。
+
 ## 3. 实施顺序（每步先写失败的测试，每条验收标准完成后本地提交一次）
 
 | 步 | 内容 | 主要文件 | 完成时可证明 |

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>上传核对 - 报销明细核对</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<!--NAV-->
+<main>
+  <h1>上传核对</h1>
+  <p class="sub">上传各部门交来的报销明细表格（Excel），系统在后台逐行检查：发票号码重复、金额超过类别上限、日期不在核对月份、必填项缺失。</p>
+
+  <div class="alert ok" id="accepted" role="status" hidden></div>
+
+  <div class="row">
+    <div class="card" style="flex:2">
+      <h2>上传报销明细表格</h2>
+      <form id="upload-form" novalidate>
+        <label class="f" for="file">表格文件</label>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file" name="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="表格文件" aria-describedby="file-hint file-err">
+          <div id="dz-empty">
+            <div style="font-size:28px" aria-hidden="true">📄</div>
+            <div><b>点击选择文件</b>，或把文件拖到这里</div>
+            <div class="small" style="margin-top:4px" id="file-hint">仅支持 .xlsx，单个文件不超过 20 MB；按第一张工作表、第一行为列标题读取</div>
+          </div>
+          <div id="dz-picked" hidden>📄 <b id="picked-name"></b>（<span id="picked-size"></span>） <a href="#" id="repick" style="margin-left:10px">重新选择</a></div>
+        </div>
+        <div class="err-text" id="file-err" role="alert"></div>
+
+        <label class="f" for="checkMonth">核对月份</label>
+        <select id="checkMonth" name="checkMonth" aria-describedby="month-hint"></select>
+        <div class="hint" id="month-hint">默认为今天所在月份。报销日期不在该月份内的行会被标为“日期不在本月”。可选范围：最近 24 个月至本月</div>
+
+        <div class="f" id="mode-label" style="font-weight:500;margin:14px 0 6px">这次上传是</div>
+        <div class="radio-line" role="radiogroup" aria-labelledby="mode-label">
+          <label><input type="radio" name="mode" value="new" checked> 新的一份表格</label>
+          <label><input type="radio" name="mode" value="replace"> 替换以前的某次上传（例如部门改正后重交）</label>
+        </div>
+        <div class="replace-box" id="replace-box" hidden>
+          <div id="replace-label" style="font-weight:500">选择要替换的上传</div>
+          <div class="replace-list" role="radiogroup" aria-labelledby="replace-label" id="replace-list"><div class="small">正在加载…</div></div>
+          <div class="err-text" id="replace-err" role="alert"></div>
+          <div class="hint">只列出未被替换、已处理完成的上传，按上传时间倒序。<br>
+          被替换的那次仍保留在上传记录中，可以回看和下载，但从此不再参与发票号码重复比较；本次上传中与它相同的发票号码不算重复。</div>
+        </div>
+
+        <div class="alert bad err-box" id="submit-err" role="alert" hidden></div>
+        <div style="margin-top:22px">
+          <button type="submit" class="btn primary" id="submit-btn" disabled>开始核对</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card" style="flex:1">
+      <h2>表格模板</h2>
+      <p style="margin-top:0">请各部门按统一模板填写，列的顺序如下：</p>
+      <table style="font-size:13px" aria-label="表格模板">
+        <thead><tr><th scope="col">列</th><th scope="col">必填</th></tr></thead>
+        <tbody>
+          <tr><td>部门</td><td>是</td></tr>
+          <tr><td>报销人</td><td>是</td></tr>
+          <tr><td>报销日期</td><td>是</td></tr>
+          <tr><td>类别</td><td>是</td></tr>
+          <tr><td>发票号码</td><td>是</td></tr>
+          <tr><td>金额（元）</td><td>是</td></tr>
+          <tr><td>事由</td><td>否</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px"><a class="btn" href="/downloads/template.xlsx" download="报销明细模板.xlsx">⬇ 下载模板</a></div>
+      <p class="small" style="margin-top:12px">类别须与“类别上限”中设置的名称完全一致（首尾空格忽略），否则会被标为“类别未设置上限”。<span id="limits-count"></span><a href="/limits">查看</a>。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="display:flex">最近上传 <span style="flex:1"></span><a href="/history" style="font-size:13px;font-weight:normal">全部上传记录 →</a></h2>
+    <div class="table-wrap">
+      <table aria-label="最近上传">
+        <thead><tr><th scope="col">文件名</th><th scope="col">上传人</th><th scope="col">上传时间</th><th scope="col">核对月份</th><th scope="col">状态</th><th scope="col" class="num">问题行</th></tr></thead>
+        <tbody id="recent-body"><tr><td colspan="6" class="loading">正在加载…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<script src="/assets/common.js"></script>
+<script src="/assets/js/upload.js"></script>
+</body></html>

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按批准的编码计划实现了报销明细核对的 web 服务：登录与账号、模板、类别上限、上传与后台 worker（数据库队列、进度、排队、中断恢复、历史查重与替换）、逐行检查、标注表格、全部页面，以及 AC1–AC19 的端到端用例。实际运行并通过：npm run lint、npm run build、npm test（65 项，约 1 秒）、npm run test:integration（对 dev PostgreSQL，51 项，约 11 秒）、对本机 localhost:8080 运行 e2e（PROCESSING_ROW_DELAY_MS=3，22 项，约 45 秒）；在全新克隆中按平台顺序重跑了 setup 与 validation 命令，并在 HOME 为空的条件下重跑了 functionalTests 命令，全部通过。本机按 1366×900 截图对照原型修改了一轮，按 390 宽查看了四个页面。没有运行的：镜像构建（Pod 内没有 Docker 守护进程）；测试环境部署与对测试环境的 e2e（后续步骤进行）。依赖与部署声明、开发者命令未改动；plan.md 只补记了非实质的文件拆分；与原型不同之处（没有文件名搜索框、单行内问题顺序按计划）和自定事项都写在实现报告中。",
+  "asks": [],
+  "outputs": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "tsconfig.build.json",
+    "eslint.config.mjs",
+    "vitest.config.ts",
+    "vitest.integration.config.ts",
+    "Dockerfile",
+    ".dockerignore",
+    ".gitignore",
+    "db/migrations/001_init.sql",
+    "src",
+    "public",
+    "test",
+    "e2e",
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/reports/implementation.md",
+    ".ai-delivery/features/001-v1/reports/screenshots"
+  ]
+}

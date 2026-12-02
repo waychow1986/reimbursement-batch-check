@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>类别上限 - 报销明细核对</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<!--NAV-->
+<main>
+  <h1>类别上限</h1>
+  <p class="sub">设置每个报销类别的单笔金额上限。金额<b>大于</b>上限的行标为“金额超过类别上限”，等于上限不算超过。表格中的类别名称须与这里完全一致（首尾空格忽略），不一致或未设置的标为“类别未设置上限”。<br>
+  保存后只影响之后上传的表格；已完成的检查结果不重新计算。所有财务人员都可以修改。</p>
+
+  <div class="alert ok" id="saved" role="status" hidden></div>
+  <div class="alert bad" id="page-err" role="alert" hidden></div>
+
+  <div class="card" id="list-card" hidden>
+    <div class="toolbar"><span class="sp"></span><button type="button" class="btn primary" id="add-btn">＋ 新增类别</button></div>
+    <div class="table-wrap">
+      <table aria-label="类别上限">
+        <thead><tr><th scope="col">类别名称</th><th scope="col" class="num">单笔上限（元）</th><th scope="col">最后修改</th><th scope="col" style="width:200px">操作</th></tr></thead>
+        <tbody id="limits-body"></tbody>
+      </table>
+    </div>
+    <p class="small">上限须大于 0、最多两位小数，单位元；类别名称不能重复；可以删除类别，删除后该类别的行标为“类别未设置上限”。</p>
+  </div>
+
+  <div class="card empty" id="empty" hidden>
+    <div class="ico" aria-hidden="true">🏷️</div>
+    <div style="font-size:15px;color:#1f2937;margin-bottom:6px">还没有设置任何类别上限</div>
+    <div>在设置之前上传的表格，每一行都会被标为“类别未设置上限”。</div>
+    <div style="margin-top:16px"><button type="button" class="btn primary" id="add-first-btn">＋ 新增第一个类别</button></div>
+  </div>
+  <div class="card loading" id="loading">正在加载…</div>
+</main>
+
+<div class="modal-mask" id="add"><form class="modal" role="dialog" aria-modal="true" aria-labelledby="add-title" id="add-form" novalidate>
+  <h3 id="add-title">新增类别</h3>
+  <label class="f" for="new-name">类别名称</label><input type="text" id="new-name" placeholder="例如：培训费" maxlength="60" aria-describedby="new-name-hint new-name-err">
+  <div class="hint" id="new-name-hint">须与表格中“类别”列的写法完全一致。</div>
+  <div class="err-text" id="new-name-err"></div>
+  <label class="f" for="new-limit">单笔上限（元）</label><input type="text" id="new-limit" inputmode="decimal" placeholder="例如：1500.00" aria-describedby="new-limit-err">
+  <div class="err-text" id="new-limit-err"></div>
+  <div class="actions"><button type="button" class="btn" data-close>取消</button><button type="submit" class="btn primary">保存</button></div>
+</form></div>
+<div class="modal-mask" id="del"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="del-title">
+  <h3 id="del-title">删除类别</h3>
+  <p id="del-text"></p>
+  <div class="actions"><button type="button" class="btn" data-close>取消</button><button type="button" class="btn danger" id="del-confirm">确认删除</button></div>
+</div></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/js/limits.js"></script>
+</body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>检查结果 - 报销明细核对</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<!--NAV-->
+<main>
+  <nav class="breadcrumb" aria-label="面包屑"><a href="/history">上传记录</a> / 检查结果</nav>
+  <div id="loading" class="card loading">正在加载…</div>
+  <div class="card empty" id="notfound" hidden><div class="ico" aria-hidden="true">🔍</div>找不到这次上传。<div style="margin-top:12px"><a class="btn" href="/history">返回上传记录</a></div></div>
+
+  <div id="page" hidden>
+    <div class="card">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h1 style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span id="file-name"></span><span id="status-tags" style="display:inline-flex;gap:6px"></span></h1>
+        </div>
+        <div class="head-actions" id="actions"></div>
+      </div>
+      <div class="meta" style="margin-top:14px">
+        <div><span>上传人</span><b id="m-uploader"></b></div>
+        <div><span>上传时间</span><b id="m-time"></b></div>
+        <div><span>核对月份</span><b id="m-month"></b></div>
+        <div><span>总行数（不含标题行）</span><b id="m-total"></b></div>
+        <div><span>检查时使用的类别上限</span><b id="m-limits"></b></div>
+      </div>
+      <div id="replace-notes"></div>
+    </div>
+
+    <div class="card" id="processing" hidden>
+      <h2>正在后台检查</h2>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="progress" style="flex:1;height:14px" role="progressbar" aria-label="处理进度" aria-valuemin="0" id="pbar"><div id="pbar-fill" style="width:0%"></div></div>
+        <b id="pct">0%</b>
+      </div>
+      <p id="progress-text"></p>
+      <p class="small">您可以离开本页或关闭浏览器，检查会继续进行；处理完成后结果保存在“上传记录”中。本页每隔几秒自动刷新进度。</p>
+    </div>
+
+    <div class="card" id="queued" hidden>
+      <h2>排队中</h2>
+      <p id="queue-text"></p>
+      <p class="small">您可以离开本页，稍后在“上传记录”中查看。</p>
+    </div>
+
+    <div class="card" id="failed" hidden></div>
+
+    <div class="card" id="pass" hidden>
+      <div class="alert ok" style="margin:0" role="status" id="pass-text"></div>
+    </div>
+
+    <div id="issues" hidden>
+      <div class="stats">
+        <div class="stat"><div class="n" id="s-total"></div><div class="l">总行数</div></div>
+        <div class="stat bad"><div class="n" id="s-problem"></div><div class="l">有问题的行</div></div>
+        <div class="stat"><div class="n" id="s-pass"></div><div class="l">通过的行</div></div>
+      </div>
+      <div class="card">
+        <div class="toolbar"><h2 style="margin:0">有问题的行</h2></div>
+        <div class="chips" role="group" aria-label="按问题类型筛选" id="chips"></div>
+        <p class="small" style="margin-top:0">行号为原表格中的行号（第 1 行为列标题）。一行有多个问题时全部列出，因此各类数量之和可能大于问题行数。<br>完全空白的行跳过、不计入总行数；发票号码去掉所有空格后完全相同才算重复；某项必填为空时，依赖该项的检查（查重、上限、日期）不再判断。</p>
+        <div class="table-wrap">
+          <table aria-label="有问题的行">
+            <thead><tr><th scope="col" class="num">行号</th><th scope="col">部门</th><th scope="col">报销人</th><th scope="col">报销日期</th><th scope="col">类别</th><th scope="col">发票号码</th><th scope="col" class="num">金额（元）</th><th scope="col" style="width:38%">问题</th></tr></thead>
+            <tbody id="issues-body"></tbody>
+          </table>
+        </div>
+        <nav class="pager" aria-label="分页" id="pager"></nav>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-mask" id="limits-snap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="snap-title">
+  <h3 id="snap-title">检查时使用的类别上限</h3>
+  <p class="small">之后修改上限不会改变这次的结果。</p>
+  <div style="max-height:50vh;overflow-y:auto">
+    <table aria-label="检查时使用的类别上限">
+      <thead><tr><th scope="col">类别</th><th scope="col" class="num">单笔上限（元）</th></tr></thead>
+      <tbody id="snap-body"></tbody>
+    </table>
+  </div>
+  <div class="actions"><button type="button" class="btn" data-close>关闭</button></div>
+</div></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/js/result.js"></script>
+</body></html>
