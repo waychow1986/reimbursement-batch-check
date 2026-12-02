@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>上传核对 - 报销明细核对</title><link rel="stylesheet" href="style.css"></head>
+<body data-nav="upload" data-role="finance" data-states="default=未选文件;picked=已选文件;replace=选择替换以前的上传;badtype=文件不是 Excel;toobig=文件过大;accepted=上传已接收">
+<main>
+  <h1>上传核对</h1>
+  <p class="sub">上传各部门交来的报销明细表格（Excel），系统在后台逐行检查：发票号码重复、金额超过类别上限、日期不在核对月份、必填项缺失。</p>
+
+  <div class="alert ok" data-state="accepted">
+    <b>已接收「销售部_12月报销.xlsx」</b>，核对月份 2026 年 12 月，正在后台处理（共 5,000 行）。<br>
+    您可以离开本页或关闭浏览器去做别的事，处理进度和结果随时在 <a href="history.html">上传记录</a> 中查看。
+    <div style="margin-top:10px"><a class="btn primary sm" href="result.html?state=processing">查看处理进度</a> <a class="btn sm" href="index.html">继续上传另一份</a></div>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:2">
+      <h2>上传报销明细表格</h2>
+
+      <label class="f">表格文件</label>
+      <div class="dropzone" data-state="default badtype toobig accepted"><a href="?state=picked" style="color:inherit;text-decoration:none">
+        <div style="font-size:28px">📄</div>
+        <div><b>点击选择文件</b>，或把文件拖到这里</div>
+        <div class="small" style="margin-top:4px">仅支持 .xlsx，单个文件不超过 20 MB <span class="tbd" title="文件大小上限意图未写">待定</span>；按第一张工作表、第一行为列标题读取</div>
+      </a></div>
+      <div class="dropzone picked" data-state="picked replace">
+        <div>📄 <b>销售部_12月报销.xlsx</b>（1.2 MB） <a href="?state=default" style="margin-left:10px">重新选择</a></div>
+      </div>
+      <div class="err-text" data-state="badtype">「行政部报销.pdf」不是 Excel 表格，请选择 .xlsx 文件。</div>
+      <div class="err-text" data-state="toobig">「全公司报销汇总.xlsx」为 36 MB，超过 20 MB 上限，请拆分后分别上传。<span class="tbd">待定</span></div>
+
+      <label class="f">核对月份</label>
+      <input type="month" value="2026-12">
+      <div class="hint">默认为今天所在月份。报销日期不在该月份内的行会被标为“日期不在本月”。可选范围：最近 24 个月至本月 <span class="tbd" title="可选月份范围意图未写">待定</span></div>
+
+      <label class="f">这次上传是</label>
+      <div class="radio-line" data-not-state="replace">
+        <label><input type="radio" name="m1" checked> 新的一份表格</label>
+        <a href="?state=replace" style="color:inherit"><label><input type="radio" name="m1"> 替换以前的某次上传（例如部门改正后重交）</label></a>
+      </div>
+      <div class="radio-line" data-state="replace">
+        <a href="?state=picked" style="color:inherit"><label><input type="radio" name="m2"> 新的一份表格</label></a>
+        <label><input type="radio" name="m2" checked> 替换以前的某次上传（例如部门改正后重交）</label>
+      </div>
+      <div data-state="replace" style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:12px;margin-top:6px">
+        <label class="f" style="margin-top:0">选择要替换的上传</label>
+        <select style="min-width:460px">
+          <option>销售部_11月报销.xlsx · 李华 · 2026-12-01 16:40 · 核对月份 2026-11 · 37 行有问题</option>
+          <option>研发部_11月报销.xlsx · 张敏 · 2026-12-01 09:20 · 核对月份 2026-11 · 全部通过</option>
+          <option>市场部_10月报销.xlsx · 王芳 · 2026-11-03 10:02 · 核对月份 2026-10 · 12 行有问题</option>
+        </select>
+        <div class="hint">只列出未被替换、已处理完成的上传，按上传时间倒序 <span class="tbd" title="哪些上传可以被替换意图未写">待定</span>。<br>
+        被替换的那次仍保留在上传记录中，可以回看和下载，但从此不再参与发票号码重复比较；本次上传中与它相同的发票号码不算重复。</div>
+      </div>
+
+      <div style="margin-top:22px">
+        <a class="btn primary" data-state="picked replace" href="?state=accepted">开始核对</a>
+        <span class="btn primary disabled" data-state="default badtype toobig accepted">开始核对</span>
+      </div>
+    </div>
+
+    <div class="card" style="flex:1">
+      <h2>表格模板</h2>
+      <p style="margin-top:0">请各部门按统一模板填写，列的顺序如下：</p>
+      <table style="font-size:13px">
+        <tr><th>列</th><th>必填</th></tr>
+        <tr><td>部门</td><td>是</td></tr>
+        <tr><td>报销人</td><td>是</td></tr>
+        <tr><td>报销日期</td><td>是</td></tr>
+        <tr><td>类别</td><td>是</td></tr>
+        <tr><td>发票号码</td><td>是</td></tr>
+        <tr><td>金额（元）</td><td>是</td></tr>
+        <tr><td>事由</td><td>否</td></tr>
+      </table>
+      <div style="margin-top:14px"><a class="btn" href="#" data-download="报销明细模板.xlsx">⬇ 下载模板</a></div>
+      <p class="small" style="margin-top:12px">类别须与“类别上限”中设置的名称完全一致（首尾空格忽略），否则会被标为“类别未设置上限”。当前已设置 6 个类别，<a href="limits.html">查看</a>。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="display:flex">最近上传 <span style="flex:1"></span><a href="history.html" style="font-size:13px;font-weight:normal">全部上传记录 →</a></h2>
+    <table>
+      <tr><th>文件名</th><th>上传人</th><th>上传时间</th><th>核对月份</th><th>状态</th><th class="num">问题行</th></tr>
+      <tr><td><a href="result.html?state=processing">市场部_12月报销.xlsx</a></td><td>张敏</td><td>2026-12-02 10:15</td><td>2026-12</td>
+        <td><div style="display:flex;gap:8px;align-items:center"><div class="progress" style="width:120px"><div style="width:62%"></div></div><span class="small">3,120 / 5,000 行</span></div></td><td class="num">—</td></tr>
+      <tr><td><a href="result.html">销售部_11月报销.xlsx</a></td><td>李华</td><td>2026-12-01 16:40</td><td>2026-11</td><td><span class="tag ok">已完成</span></td><td class="num"><b style="color:#b91c1c">37</b></td></tr>
+      <tr><td><a href="result.html?state=pass">研发部_11月报销.xlsx</a></td><td>张敏</td><td>2026-12-01 09:20</td><td>2026-11</td><td><span class="tag ok">已完成</span></td><td class="num"><span class="tag ok">全部通过</span></td></tr>
+    </table>
+  </div>
+</main>
+<script src="app.js"></script>
+</body></html>

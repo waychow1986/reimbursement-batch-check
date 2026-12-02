@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>页面目录 - 报销明细核对原型</title><link rel="stylesheet" href="style.css"></head>
+<body data-states="default=目录">
+<main>
+  <h1>原型页面目录</h1>
+  <p class="sub">静态原型，数据均为示例。每个页面顶部的黄色条可切换该页的不同状态；标 <span class="tbd">待定</span> 的是意图没有写、等您决定的规则。</p>
+  <div class="card"><table>
+    <tr><th>页面</th><th>可切换的状态</th><th>对应验收</th></tr>
+    <tr><td><a href="login.html">登录</a></td><td>正常 / <a href="login.html?state=redirected">未登录访问被拦截</a> / 密码错误 / 账号停用 / 锁定 / 已退出</td><td>AC1、AC2</td></tr>
+    <tr><td><a href="change-password.html?state=first">修改密码</a></td><td>首次登录须改密 / 校验不通过 / 已保存</td><td>AC2</td></tr>
+    <tr><td><a href="index.html">上传核对（首页）</a></td><td>未选文件 / 已选文件 / <a href="index.html?state=replace">替换以前的上传</a> / 不是 Excel / 文件过大 / <a href="index.html?state=accepted">已接收</a></td><td>AC3、AC4、AC5、AC19</td></tr>
+    <tr><td><a href="history.html">上传记录</a></td><td>有记录 / <a href="history.html?state=empty">为空</a> / 筛选无结果</td><td>AC6、AC17、AC19</td></tr>
+    <tr><td><a href="result.html">检查结果</a></td><td>有问题 / <a href="result.html?state=pass">全部通过</a> / <a href="result.html?state=processing">处理中</a> / 排队中 / <a href="result.html?state=failed">无法处理（缺列）</a> / 无法处理（不可读） / <a href="result.html?state=replaced">已被替换</a></td><td>AC6–AC14、AC18、AC19</td></tr>
+    <tr><td><a href="annotated-preview.html">下载的标注表格（示意）</a></td><td>有问题 / 全部通过</td><td>AC15</td></tr>
+    <tr><td><a href="limits.html">类别上限</a></td><td>列表 / 修改中 / 输入不合法 / 已保存 / 为空</td><td>AC9、AC10、AC16</td></tr>
+    <tr><td><a href="admin-users.html">账号管理（管理员）</a></td><td>列表 / 已建账号 / 已重置密码 / 为空</td><td>AC2</td></tr>
+  </table></div>
+</main>
+<script src="app.js"></script>
+</body></html>

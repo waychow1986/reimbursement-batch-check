@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>上传记录 - 报销明细核对</title><link rel="stylesheet" href="style.css"></head>
+<body data-nav="history" data-role="finance" data-states="default=有记录;empty=还没有任何上传;nomatch=筛选无结果">
+<main>
+  <h1>上传记录</h1>
+  <p class="sub">所有财务人员的上传都在这里，长期保留。点文件名回看当时的检查结果，并可再次下载标注表格。</p>
+
+  <div class="card" data-not-state="empty">
+    <div class="toolbar">
+      <input type="text" placeholder="按文件名搜索" style="min-width:200px" value="">
+      <select style="min-width:140px"><option>全部核对月份</option><option>2026-12</option><option>2026-11</option><option>2026-10</option></select>
+      <select style="min-width:120px"><option>全部状态</option><option>处理中</option><option>已完成</option><option>无法处理</option><option>已被替换</option></select>
+      <select style="min-width:120px"><option>全部上传人</option><option>张敏</option><option>李华</option><option>王芳</option></select>
+      <span class="sp"></span>
+      <a class="btn primary" href="index.html">＋ 上传新表格</a>
+    </div>
+
+    <table data-not-state="nomatch">
+      <tr><th>文件名</th><th>上传人</th><th>上传时间</th><th>核对月份</th><th>总行数</th><th>处理状态</th><th class="num">问题行数</th><th>操作</th></tr>
+      <tr><td><a href="result.html?state=processing">市场部_12月报销.xlsx</a></td><td>张敏</td><td>2026-12-02 10:15</td><td>2026-12</td><td class="num">5,000</td>
+        <td><div style="display:flex;gap:8px;align-items:center"><span class="tag run">处理中</span><div class="progress" style="width:90px"><div style="width:62%"></div></div><span class="small">3,120 / 5,000</span></div></td><td class="num">—</td><td><a href="result.html?state=processing">查看进度</a></td></tr>
+      <tr><td><a href="result.html?state=queued">财务部_12月报销.xlsx</a></td><td>王芳</td><td>2026-12-02 10:18</td><td>2026-12</td><td class="num">—</td>
+        <td><span class="tag gray">排队中</span></td><td class="num">—</td><td><a href="result.html?state=queued">查看进度</a></td></tr>
+      <tr><td><a href="result.html">销售部_11月报销.xlsx</a><div class="small">替换了 2026-11-28 11:30 的「销售部_11月报销(初版).xlsx」</div></td><td>李华</td><td>2026-12-01 16:40</td><td>2026-11</td><td class="num">4,812</td>
+        <td><span class="tag ok">已完成</span></td><td class="num"><b style="color:#b91c1c">37</b></td><td><a href="result.html">查看结果</a> · <a href="#" data-download="销售部_11月报销_核对结果.xlsx">下载标注表格</a></td></tr>
+      <tr><td><a href="result.html?state=pass">研发部_11月报销.xlsx</a></td><td>张敏</td><td>2026-12-01 09:20</td><td>2026-11</td><td class="num">1,206</td>
+        <td><span class="tag ok">已完成</span></td><td class="num"><span class="tag ok">全部通过</span></td><td><a href="result.html?state=pass">查看结果</a> · <a href="#" data-download="研发部_11月报销_核对结果.xlsx">下载标注表格</a></td></tr>
+      <tr><td><a href="result.html?state=failed">行政部报销11月.xlsx</a></td><td>王芳</td><td>2026-11-30 14:05</td><td>2026-11</td><td class="num">—</td>
+        <td><span class="tag bad">无法处理</span><div class="small" style="color:#991b1b">缺少列：发票号码</div></td><td class="num">—</td><td><a href="result.html?state=failed">查看原因</a></td></tr>
+      <tr class="muted"><td><a href="result.html?state=replaced">销售部_11月报销(初版).xlsx</a></td><td>李华</td><td>2026-11-28 11:30</td><td>2026-11</td><td class="num">4,790</td>
+        <td><span class="tag ok">已完成</span> <span class="tag warn">已被替换</span><div class="small">被 2026-12-01 16:40 的「销售部_11月报销.xlsx」替换，不再参与发票查重</div></td><td class="num">52</td><td><a href="result.html?state=replaced">查看结果</a> · <a href="#" data-download="销售部_11月报销(初版)_核对结果.xlsx">下载标注表格</a></td></tr>
+      <tr><td><a href="result.html">市场部_10月报销.xlsx</a></td><td>王芳</td><td>2026-11-03 10:02</td><td>2026-10</td><td class="num">3,377</td>
+        <td><span class="tag ok">已完成</span></td><td class="num"><b style="color:#b91c1c">12</b></td><td><a href="result.html">查看结果</a> · <a href="#" data-download="市场部_10月报销_核对结果.xlsx">下载标注表格</a></td></tr>
+      <tr><td><a href="result.html">销售部_10月报销.xlsx</a></td><td>李华</td><td>2026-11-02 15:47</td><td>2026-10</td><td class="num">4,105</td>
+        <td><span class="tag ok">已完成</span></td><td class="num"><b style="color:#b91c1c">21</b></td><td><a href="result.html">查看结果</a> · <a href="#" data-download="销售部_10月报销_核对结果.xlsx">下载标注表格</a></td></tr>
+    </table>
+    <div class="pager" data-not-state="nomatch">共 86 条，每页 20 条 <span class="cur">1</span><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">下一页</a></div>
+
+    <div class="empty" data-state="nomatch"><div class="ico">🔍</div>没有符合筛选条件的上传记录。<a href="history.html">清除筛选</a></div>
+  </div>
+
+  <div class="card empty" data-state="empty">
+    <div class="ico">🗂️</div>
+    <div style="font-size:15px;color:#1f2937;margin-bottom:6px">还没有任何上传</div>
+    <div>先下载表格模板发给各部门，收回后在这里上传核对。</div>
+    <div style="margin-top:16px"><a class="btn primary" href="index.html">上传第一份表格</a> <a class="btn" href="#" data-download="报销明细模板.xlsx">下载模板</a></div>
+  </div>
+  <p class="small" data-not-state="empty">“排队中”：同时上传多份时，系统依次处理，前一份处理完再开始下一份。<span class="tbd" title="多份同时处理时的顺序与查重口径意图未写">待定</span></p>
+</main>
+<script src="app.js"></script>
+</body></html>
