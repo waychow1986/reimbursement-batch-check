@@ -115,7 +115,25 @@
     if (e.key === 'Escape') document.querySelectorAll('.modal-mask.show').forEach(function (m) { m.classList.remove('show'); });
   });
 
+  // 窄屏下表格按行竖排成卡片：每个单元格前显示所在列的列名（style.css 用 data-label 显示）。
+  function labelRows(table) {
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    table.querySelectorAll('tbody tr').forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) {
+        if (td.hasAttribute('colspan')) return;
+        if (heads[i] && td.getAttribute('data-label') !== heads[i]) td.setAttribute('data-label', heads[i]);
+      });
+    });
+  }
+  function watchTables() {
+    document.querySelectorAll('.table-wrap table').forEach(function (table) {
+      labelRows(table);
+      new MutationObserver(function () { labelRows(table); }).observe(table, { childList: true, subtree: true });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    watchTables();
     var lo = $('logout-btn');
     if (lo) lo.addEventListener('click', function () {
       api('POST', '/api/auth/logout', null, { noRedirect: true }).then(function () { location.href = '/login?reason=loggedout'; });

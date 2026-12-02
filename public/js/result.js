@@ -126,7 +126,9 @@
     chips.appendChild(chip('', '全部 ' + A.fmtNum(u.problemRows) + ' 行'));
     A.ISSUE_TYPES.forEach(function (t) {
       var n = (u.issueCounts && u.issueCounts[t[0]]) || 0;
-      if (n > 0) chips.appendChild(chip(t[0], t[1] + ' ' + A.fmtNum(n)));
+      var c = chip(t[0], t[1] + ' ' + A.fmtNum(n));
+      if (n === 0) c.classList.add('zero');
+      chips.appendChild(c);
     });
   }
 
@@ -160,6 +162,9 @@
           cell(r.cells['金额'] ? moneyText(r.cells['金额']) : '', 'num'),
           probs));
       });
+      if (!res.data.items.length && filter) {
+        body.appendChild(el('tr', null, el('td', { colspan: '8', class: 'small', style: 'text-align:center;padding:20px', text: '没有“' + TYPE_TITLE[filter] + '”问题的行。' })));
+      }
       renderPager(res.data.total);
     });
   }

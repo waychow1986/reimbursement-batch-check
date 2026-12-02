@@ -95,6 +95,7 @@ button.linklike { background: none; border: 0; padding: 0; margin-left: 12px; co
 button.linklike:hover { text-decoration: underline; }
 button.btn { font-family: inherit; }
 .chip { font-family: inherit; }
+.chip.zero { color: #9ca3af; }
 .chip[aria-pressed="true"] { background: #1e293b; border-color: #1e293b; color: #fff; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
@@ -132,7 +133,19 @@ code.pw { background: #fff; padding: 2px 6px; border: 1px solid #bbf7d0; font-si
   .row > .card { min-width: 0; flex-basis: 100% !important; }
   input[type=text], input[type=password], select { min-width: 0; width: 100%; }
   .toolbar select, .toolbar input { flex: 1 1 140px; }
-  .table-wrap table { min-width: 880px; }
+  /* 数据表格竖排成卡片，不再需要横向滚动；列名来自表头（common.js 写入 data-label） */
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
+  .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .table-wrap tbody tr { border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 12px; margin-bottom: 10px; }
+  .table-wrap td { position: relative; border: 0; padding: 5px 0 5px 100px; text-align: left; white-space: normal; overflow-wrap: anywhere; min-height: 28px; }
+  .table-wrap td.num, .table-wrap td.nowrap { text-align: left; }
+  .table-wrap td::before { content: attr(data-label); position: absolute; left: 0; top: 5px; width: 94px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #6b7280; font-size: 12px; font-weight: normal; line-height: 20px; }
+  .table-wrap td[colspan] { padding-left: 0; }
+  .table-wrap td[colspan]::before { content: none; }
+  .table-wrap td:first-child { font-weight: 600; border-bottom: 1px solid #f3f4f6; padding-bottom: 7px; margin-bottom: 2px; }
+  .table-wrap td[colspan]:first-child { font-weight: normal; border-bottom: 0; }
+  .table-wrap td input[type=text] { width: 100%; }
   .radio-line { flex-direction: column; gap: 8px; }
   .head-actions { width: 100%; }
   .login { width: 92vw; padding: 22px; }
