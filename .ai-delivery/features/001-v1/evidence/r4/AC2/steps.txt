@@ -1,0 +1,89 @@
+运行号 r4ikzci
+管理员用 next=/.//evil.example 登录后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/admin/users  站外请求=无
+新建 r4ikzci-a 后提示：已为 复验甲r4ikzci 建立账号 r4ikzci-a。临时密码：<临时密码已遮盖>（只显示这一次，请当面或通过安全渠道告知本人；首次登录须修改密码）。
+新建 r4ikzci-b 后提示：已为 复验乙r4ikzci 建立账号 r4ikzci-b。临时密码：<临时密码已遮盖>（只显示这一次，请当面或通过安全渠道告知本人；首次登录须修改密码）。
+a 临时密码登录（被拦截的页面登录）后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+a 未改密打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+a 改密后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password，页面提示：修改密码 / 修改密码 / 密码已修改。返回首页
+a 新密码从 /login?next=/..//evil.example 登录后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无
+b 临时密码登录（被拦截的页面登录）后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+b 未改密打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+b 改密后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password，页面提示：修改密码 / 修改密码 / 密码已修改。返回首页
+b 新密码从 /login?next=/..//evil.example 登录后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无
+
+## 甲 全部功能（新增类别上限 1000）
+{
+ "template": "报销明细模板.xlsx [\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\"]",
+ "limitsMsg": "已新增类别“R4差旅费-r4ikzci”，单笔上限 1,000.00 元，之后上传的表格按此上限检查。",
+ "limit": "R4差旅费-r4ikzci 1,000.00 复验甲r4ikzci · 2026-12-03 00:33 修改 · 删除",
+ "accepted": "已接收「AC2-a-r4ikzci.xlsx」"
+}
+
+## 乙 全部功能（把甲建的上限改为 800）
+{
+ "template": "报销明细模板.xlsx [\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\"]",
+ "limitsMsg": "已保存“R4差旅费-r4ikzci”的上限为 800.00 元，之后上传的表格按新上限检查。",
+ "limit": "R4差旅费-r4ikzci 800.00 复验乙r4ikzci · 2026-12-03 00:33 修改 · 删除",
+ "accepted": "已接收「AC2-b-r4ikzci.xlsx」"
+}
+
+预期：甲上传时上限 1000 → 两行无问题（全部通过）；乙上传时上限 800 → 乙第 2 行（金额 900）标金额超过类别上限，第 3 行无问题。
+
+## a 查看并下载 a 的上传
+{
+ "resultLine": "✔ 全部通过：2 行均未发现问题（发票号码重复、金额超过类别上限、类别未设置上限、日期不在本月、日期无法识别、必填项缺失、金额无法识别）。",
+ "download": "AC2-a-r4ikzci_核对结果.xlsx",
+ "sheet": "1:[\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\",\"检查结果\"] ; 2:[\"市场部\",\"张三\",\"2026-12-01\",\"R4差旅费-r4ikzci\",\"r4ikzci-a-1\",900,\"\"] ; 3:[\"市场部\",\"李四\",\"2026-12-02\",\"R4差旅费-r4ikzci\",\"r4ikzci-a-2\",100,\"\"]",
+ "historyHasA": true,
+ "historyHasB": true
+}
+
+## a 查看并下载 b 的上传
+{
+ "resultLine": "",
+ "download": "AC2-b-r4ikzci_核对结果.xlsx",
+ "sheet": "1:[\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\",\"检查结果\"] ; 2:[\"市场部\",\"张三\",\"2026-12-01\",\"R4差旅费-r4ikzci\",\"r4ikzci-b-1\",900,\"\",\"① 金额超过类别上限：金额 900.00 元，R4差旅费-r4ikzci上限 800.00 元\"] ; 3:[\"市场部\",\"李四\",\"2026-12-02\",\"R4差旅费-r4ikzci\",\"r4ikzci-b-2\",100,\"\"]",
+ "historyHasA": true,
+ "historyHasB": true
+}
+
+## b 查看并下载 a 的上传
+{
+ "resultLine": "✔ 全部通过：2 行均未发现问题（发票号码重复、金额超过类别上限、类别未设置上限、日期不在本月、日期无法识别、必填项缺失、金额无法识别）。",
+ "download": "AC2-a-r4ikzci_核对结果.xlsx",
+ "sheet": "1:[\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\",\"检查结果\"] ; 2:[\"市场部\",\"张三\",\"2026-12-01\",\"R4差旅费-r4ikzci\",\"r4ikzci-a-1\",900,\"\"] ; 3:[\"市场部\",\"李四\",\"2026-12-02\",\"R4差旅费-r4ikzci\",\"r4ikzci-a-2\",100,\"\"]",
+ "historyHasA": true,
+ "historyHasB": true
+}
+
+## b 查看并下载 b 的上传
+{
+ "resultLine": "",
+ "download": "AC2-b-r4ikzci_核对结果.xlsx",
+ "sheet": "1:[\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\",\"检查结果\"] ; 2:[\"市场部\",\"张三\",\"2026-12-01\",\"R4差旅费-r4ikzci\",\"r4ikzci-b-1\",900,\"\",\"① 金额超过类别上限：金额 900.00 元，R4差旅费-r4ikzci上限 800.00 元\"] ; 3:[\"市场部\",\"李四\",\"2026-12-02\",\"R4差旅费-r4ikzci\",\"r4ikzci-b-2\",100,\"\"]",
+ "historyHasA": true,
+ "historyHasB": true
+}
+
+## 同一组接口与下载，两人结果比较
+/api/auth/me: 甲 200 / 乙 200
+/api/uploads?pageSize=5: 甲 200 / 乙 200
+/api/uploads/uploaders: 甲 200 / 乙 200
+/api/uploads/replaceable: 甲 200 / 乙 200
+/api/uploads/34607cb9-c860-4e46-b7c3-82c54a73b929: 甲 200 / 乙 200
+/api/uploads/18732446-73f6-4e15-b84a-1f659cb8c94d: 甲 200 / 乙 200
+/api/uploads/34607cb9-c860-4e46-b7c3-82c54a73b929/issues: 甲 200 / 乙 200
+/api/uploads/18732446-73f6-4e15-b84a-1f659cb8c94d/issues: 甲 200 / 乙 200
+/api/limits: 甲 200 / 乙 200
+/downloads/uploads/34607cb9-c860-4e46-b7c3-82c54a73b929/annotated: 甲 200 / 乙 200
+/downloads/uploads/18732446-73f6-4e15-b84a-1f659cb8c94d/annotated: 甲 200 / 乙 200
+/downloads/template.xlsx: 甲 200 / 乙 200
+/api/admin/users: 甲 403 / 乙 403
+甲打开 /admin/users -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/
+管理员打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/admin/users
+问题行（乙的上传）接口：[{"row":2,"issues":["OVER_LIMIT"]}]
+清理：甲删除上限 R4差旅费-r4ikzci -> 204
+
+说明：
+- 上面乙那份的 resultLine 为空，是脚本按“金额超过类别上限：”（带冒号）取文字没取到；页面上问题标签与说明分开显示，实际内容见截图 04-a-views-b-upload.png、04-b-views-b-upload.png：第 2 行“金额超过类别上限 金额 900.00 元，R4差旅费-r4ikzci上限 800.00 元”，总行数 2 / 有问题的行 1 / 通过的行 1；接口问题行 [{"row":2,"issues":["OVER_LIMIT"]}]。
+- 本轮第一次运行（运行号 r41b5l2）脚本把乙的临时密码误读成了甲那条提示里的值，乙登录失败、脚本中止；属脚本问题，已修正定位后用新运行号 r4ikzci 完整重跑（即本文件），r41b5l2-a/b 两个账号已停用。

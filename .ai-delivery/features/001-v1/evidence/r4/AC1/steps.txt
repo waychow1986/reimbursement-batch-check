@@ -1,0 +1,94 @@
+运行号 r4e56l5；测试账号 r4e56l5-ac1（经管理员公开接口建立并改密）
+造数上传 AC1-r4.xlsx id=ac43a0b2-7edc-4d1c-8674-3862095b9395 -> 201
+造数上传状态 completed
+
+## 1. 未登录访问页面与下载链接
+GET / -> 302 Location=/login?reason=required&next=%2F
+GET /history -> 302 Location=/login?reason=required&next=%2Fhistory
+GET /limits -> 302 Location=/login?reason=required&next=%2Flimits
+GET /uploads/ac43a0b2-7edc-4d1c-8674-3862095b9395 -> 302 Location=/login?reason=required&next=%2Fuploads%2Fac43a0b2-7edc-4d1c-8674-3862095b9395
+GET /downloads/template.xlsx -> 302 Location=/login?reason=required&next=%2Fdownloads%2Ftemplate.xlsx
+GET /downloads/uploads/ac43a0b2-7edc-4d1c-8674-3862095b9395/annotated -> 302 Location=/login?reason=required&next=%2Fdownloads%2Fuploads%2Fac43a0b2-7edc-4d1c-8674-3862095b9395%2Fannotated
+GET /admin/users -> 302 Location=/login?reason=required&next=%2Fadmin%2Fusers
+GET /api/uploads -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+GET /api/limits -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+GET /api/uploads/ac43a0b2-7edc-4d1c-8674-3862095b9395 -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+GET /api/uploads/ac43a0b2-7edc-4d1c-8674-3862095b9395/issues -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+
+## 2. 浏览器打开被拦截的结果页，登录后回到原页面
+打开后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=required&next=%2Fuploads%2Fac43a0b2-7edc-4d1c-8674-3862095b9395
+提示: 请先登录。登录后将回到您要打开的页面。
+登录后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/uploads/ac43a0b2-7edc-4d1c-8674-3862095b9395
+页面标题行: AC1-r4.xlsx已完成
+
+## 3. 浏览器打开被拦截的标注表格下载链接，登录后开始下载
+打开后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=required&next=%2Fdownloads%2Fuploads%2Fac43a0b2-7edc-4d1c-8674-3862095b9395%2Fannotated
+登录后开始下载：AC1-r4_核对结果.xlsx
+
+## 4. 站内 next（含查询串、点路径段的站内写法）
+next=/history?status=completed -> 登录后 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/history?status=completed  站外请求=无
+next=/uploads/ac43a0b2-7edc-4d1c-8674-3862095b9395?type=OVER_LIMIT -> 登录后 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/uploads/ac43a0b2-7edc-4d1c-8674-3862095b9395?type=OVER_LIMIT  站外请求=无
+next=/limits -> 登录后 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/limits  站外请求=无
+next=/./history -> 登录后 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/history  站外请求=无
+next=/a/../history -> 登录后 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/history  站外请求=无
+next=/history#top -> 登录后 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/history  站外请求=无
+
+## 5. 恶意 next（站外请求一律由脚本拦下记录，不访问外网）
+next=/.//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/..//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/a/..//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%2e//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%2e%2e//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%252e//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%252e%252e//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%2E%2E//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/.%2e//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/./..//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/a/b/../..//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/././/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/.///evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/..///evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/a/..///evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/x/..%2F%2Fevil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/x/%2e%2e%2F%2Fevil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/.%5C/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/..%5C%5Cevil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/./%09/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/.//evil.example/history  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/..//evil.example?x=1  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/.//evil.example#a  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%2e%2e/%2fevil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/a/.././/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/.//@evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/..//user:pw@evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/./%2F/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%09/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%0A/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%0D%0A/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%0D/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=%09//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%09%5Cevil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%5C%09evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=//evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%2F/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=%2F%2Fevil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%5Cevil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=%5C%5Cevil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=https://evil.example/  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=https%3A%2F%2Fevil.example%2F  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=http:evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%00/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%7F/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=javascript:alert(1)  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=javascript%3Aalert(1)  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%09/%09/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+next=/%E3%80%80/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/%E3%80%80/evil.example  站外请求=无  对话框=无  留在本站
+next=/%C2%A0/evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/%C2%A0/evil.example  站外请求=无  对话框=无  留在本站
+next=evil.example  -> 最终 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/  站外请求=无  对话框=无  留在本站
+恶意 next 共 51 个，离开本站 0 个
+
+## 6. 退出后再打开页面
+直接登录后（无 next）地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/
+退出后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=loggedout 提示: 您已安全退出。
+再打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/login?reason=required&next=%2Fhistory
+退出后 /api/uploads -> 401
