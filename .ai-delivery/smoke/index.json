@@ -1,0 +1,20 @@
+{
+  "schemaVersion" : 2,
+  "cases" : [ {
+    "id" : "SMK-001",
+    "title" : "四项检查规则与结果页（rules.spec.ts）",
+    "command" : "cd e2e && npm ci && npx playwright test tests/rules.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261202-65F54F9E61BA"
+    },
+    "lastSeconds" : null
+  }, {
+    "id" : "SMK-002",
+    "title" : "下载标注表格（annotated.spec.ts）",
+    "command" : "cd e2e && npm ci && npx playwright test tests/annotated.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261202-65F54F9E61BA"
+    },
+    "lastSeconds" : null
+  } ]
+}
