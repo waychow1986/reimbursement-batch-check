@@ -27,8 +27,10 @@ test('AC16 新增、修改上限后，此后上传按新上限检查；删除需
   await loginUi(page, fin.username, fin.password);
   await page.goto('/limits');
 
-  // 新增：输入不合法时不保存
-  await page.getByRole('button', { name: '新增类别' }).click();
+  // 新增：输入不合法时不保存。
+  // 还没有任何类别时页面是空状态（原型 limits.html），入口为“新增第一个类别”；已有类别时为列表上方的“新增类别”。
+  // 两者只会显示其一，都打开同一个“新增类别”对话框。
+  await page.getByRole('button', { name: /新增(第一个)?类别/ }).click();
   const dlg = page.getByRole('dialog', { name: '新增类别' });
   await dlg.getByRole('textbox', { name: '类别名称' }).fill(CAT);
   await dlg.getByRole('textbox', { name: '单笔上限（元）' }).fill('1.234');
