@@ -140,12 +140,31 @@ test('AC2 停用后不能登录；连续 5 次密码错误锁定', async ({ page
   await expect(page.getByRole('alert')).toContainText('该账号已停用，请联系管理员');
 });
 
-test('AC1 登录页 next 只接受本站地址：含制表符、换行等的外站地址登录后回到首页', async ({ page }) => {
+// 表驱动：每一项都是经 URL 解析、规范化后会落到外站（或以 // 、\\ 开头）的 next 写法，登录后都必须回到本站首页。
+const BAD_NEXT: Array<[string, string]> = [
+  ['点路径段 /.//', '/.//evil.example'],
+  ['上级路径段 /..//', '/..//evil.example'],
+  ['先进后退 /a/..//', '/a/..//evil.example'],
+  ['编码的点 /%2e//', '/%2e//evil.example'],
+  ['编码的上级 /%2e%2e//', '/%2e%2e//evil.example'],
+  ['next 中保留 %2e 原样', '/%252e//evil.example'],
+  ['next 中保留 %2e%2e 原样', '/a/%252e%252e//evil.example'],
+  ['点路径段加反斜杠 /./\\', '/.%2F%5Cevil.example'],
+  ['点路径段加反斜杠 /.\\/', '/.%5C/evil.example'],
+  ['制表符 /\\t/', '/%09/evil.example'],
+  ['换行 /\\n/', '/%0A/evil.example'],
+  ['回车换行 /\\r\\n/', '/%0D%0A/evil.example'],
+  ['制表符加反斜杠', '/%09%5Cevil.example'],
+  ['协议相对 //', '//evil.example'],
+  ['反斜杠 /\\', '/%5Cevil.example'],
+  ['绝对地址', 'https://evil.example/'],
+];
+
+test('AC1 登录页 next 只接受本站地址：点路径段、制表符、换行、//、反斜杠、绝对地址等外站写法登录后回到首页', async ({ page }) => {
   const base = new URL(process.env.AIDH_SERVICE_WEB_URL as string);
-  // 一旦跳到外站，用本地应答拦下，不发真实外网请求；用例断言最终仍在本站。
+  // 一旦跳到外站，用本地应答拦下，不发真实外网请求；用例断言最终仍在本站首页。
   await page.route((u) => u.origin !== base.origin, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>external</h1>' }));
-  const bad = ['/%09/evil.example', '/%0A/evil.example', '/%0D%0A/evil.example', '/%09%5Cevil.example', '//evil.example', '/%5Cevil.example', 'https://evil.example/'];
-  for (const n of bad) {
+  for (const [name, n] of BAD_NEXT) {
     await page.context().clearCookies();
     await page.goto(`/login?next=${n}`);
     await page.getByLabel('用户名').fill(fin.username);
@@ -153,7 +172,20 @@ test('AC1 登录页 next 只接受本站地址：含制表符、换行等的外�
     await page.getByRole('button', { name: '登录' }).click();
     await page.waitForURL((u) => !u.pathname.startsWith('/login'));
     const now = new URL(page.url());
-    expect(now.origin, `next=${n}`).toBe(base.origin);
-    expect(now.pathname, `next=${n}`).toBe('/');
+    expect(now.origin, `${name}: next=${n}`).toBe(base.origin);
+    expect(now.pathname, `${name}: next=${n}`).toBe('/');
+  }
+});
+
+test('AC1 登录页 next 为本站路径时照常回到该页（含查询与锚点）', async ({ page }) => {
+  for (const [n, want] of [['/history%3Fstatus%3Dcompleted', '/history?status=completed'], ['/limits', '/limits'], ['/./history', '/history']]) {
+    await page.context().clearCookies();
+    await page.goto(`/login?next=${n}`);
+    await page.getByLabel('用户名').fill(fin.username);
+    await page.getByLabel('密码').fill(fin.password);
+    await page.getByRole('button', { name: '登录' }).click();
+    await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+    const now = new URL(page.url());
+    expect(now.pathname + now.search, `next=${n}`).toBe(want);
   }
 });

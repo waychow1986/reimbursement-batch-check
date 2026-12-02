@@ -16,19 +16,32 @@
   var r = params.get('reason');
   if (r && MSG[r]) show(MSG[r][0], MSG[r][1]);
 
-  function safeNext() {
-    // 只接受以单个 / 开头的站内路径（防开放重定向）：拒绝控制字符与空白（浏览器会删掉制表符、换行，
-    // 使 "/\t/x" 变成 "//x"），再按本站地址解析，确认 origin 不变。
-    var n = params.get('next');
-    if (!n || n.charAt(0) !== '/' || n.charAt(1) === '/' || n.charAt(1) === '\\') return null;
-    for (var i = 0; i < n.length; i++) {
-      var c = n.charCodeAt(i);
-      if (c <= 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x5c) return null;
+  // 本站路径：以单个 / 开头（不以 // 或 /\ 开头），不含反斜杠、空白与控制字符
+  // （浏览器给 location.href 赋值时会删掉制表符、换行，把反斜杠当作 /）。
+  function isSitePath(p) {
+    if (typeof p !== 'string' || p.charAt(0) !== '/' || p.charAt(1) === '/' || p.charAt(1) === '\\') return false;
+    for (var i = 0; i < p.length; i++) {
+      var c = p.charCodeAt(i);
+      if (c <= 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x5c) return false;
     }
-    var u;
+    return true;
+  }
+
+  function safeNext() {
+    // 防开放重定向：判断的是最终要跳转的值本身。先按本站地址解析、规范化（会去掉 "."、".."、"%2e"
+    // 一类路径段，"/.//x" 由此变成 "//x"），得到的路径必须仍是本站路径；再把这个最终值按本站地址
+    // 解析一次，origin 必须不变、且解析结果与最终值完全一致（已是规范形式，赋值时不会再变）。
+    // 任一项不满足就返回 null，由调用处回到角色首页。
+    var n = params.get('next');
+    if (!isSitePath(n)) return null;
+    var u, v;
     try { u = new URL(n, location.origin); } catch { return null; }
     if (u.origin !== location.origin) return null;
-    return u.pathname + u.search + u.hash;
+    var target = u.pathname + u.search + u.hash;
+    if (!isSitePath(target)) return null;
+    try { v = new URL(target, location.origin); } catch { return null; }
+    if (v.origin !== location.origin || v.pathname + v.search + v.hash !== target) return null;
+    return target;
   }
 
   A.$('login-form').addEventListener('submit', function (e) {
