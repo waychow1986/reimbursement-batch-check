@@ -17,9 +17,18 @@
   if (r && MSG[r]) show(MSG[r][0], MSG[r][1]);
 
   function safeNext() {
+    // 只接受以单个 / 开头的站内路径（防开放重定向）：拒绝控制字符与空白（浏览器会删掉制表符、换行，
+    // 使 "/\t/x" 变成 "//x"），再按本站地址解析，确认 origin 不变。
     var n = params.get('next');
-    if (n && n.charAt(0) === '/' && n.charAt(1) !== '/' && n.charAt(1) !== '\\') return n;
-    return null;
+    if (!n || n.charAt(0) !== '/' || n.charAt(1) === '/' || n.charAt(1) === '\\') return null;
+    for (var i = 0; i < n.length; i++) {
+      var c = n.charCodeAt(i);
+      if (c <= 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x5c) return null;
+    }
+    var u;
+    try { u = new URL(n, location.origin); } catch { return null; }
+    if (u.origin !== location.origin) return null;
+    return u.pathname + u.search + u.hash;
   }
 
   A.$('login-form').addEventListener('submit', function (e) {

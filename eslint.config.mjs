@@ -9,7 +9,7 @@ export default tseslint.config(
     files: ['public/**/*.js'],
     languageOptions: {
       sourceType: 'script',
-      globals: { window: 'readonly', document: 'readonly', location: 'readonly', fetch: 'readonly', URLSearchParams: 'readonly', FormData: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly', setInterval: 'readonly', clearInterval: 'readonly', Intl: 'readonly', console: 'readonly', history: 'readonly', XMLHttpRequest: 'readonly', Event: 'readonly', MutationObserver: 'readonly' },
+      globals: { window: 'readonly', document: 'readonly', location: 'readonly', fetch: 'readonly', URLSearchParams: 'readonly', FormData: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly', setInterval: 'readonly', clearInterval: 'readonly', Intl: 'readonly', console: 'readonly', history: 'readonly', XMLHttpRequest: 'readonly', Event: 'readonly', MutationObserver: 'readonly', URL: 'readonly' },
     },
     rules: { '@typescript-eslint/no-unused-vars': ['error', { args: 'none' }], 'no-var': 'off' },
   },

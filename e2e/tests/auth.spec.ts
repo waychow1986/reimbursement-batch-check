@@ -139,3 +139,21 @@ test('AC2 停用后不能登录；连续 5 次密码错误锁定', async ({ page
   await page.getByRole('button', { name: '登录' }).click();
   await expect(page.getByRole('alert')).toContainText('该账号已停用，请联系管理员');
 });
+
+test('AC1 登录页 next 只接受本站地址：含制表符、换行等的外站地址登录后回到首页', async ({ page }) => {
+  const base = new URL(process.env.AIDH_SERVICE_WEB_URL as string);
+  // 一旦跳到外站，用本地应答拦下，不发真实外网请求；用例断言最终仍在本站。
+  await page.route((u) => u.origin !== base.origin, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>external</h1>' }));
+  const bad = ['/%09/evil.example', '/%0A/evil.example', '/%0D%0A/evil.example', '/%09%5Cevil.example', '//evil.example', '/%5Cevil.example', 'https://evil.example/'];
+  for (const n of bad) {
+    await page.context().clearCookies();
+    await page.goto(`/login?next=${n}`);
+    await page.getByLabel('用户名').fill(fin.username);
+    await page.getByLabel('密码').fill(fin.password);
+    await page.getByRole('button', { name: '登录' }).click();
+    await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+    const now = new URL(page.url());
+    expect(now.origin, `next=${n}`).toBe(base.origin);
+    expect(now.pathname, `next=${n}`).toBe('/');
+  }
+});
