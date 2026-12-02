@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出编码计划：单个 Node.js/TypeScript 服务 web（Express 5、原生 JS 页面、同进程 worker 线程 + PostgreSQL 队列逐份后台核对、exceljs 读写表格）加一个 PostgreSQL 容器依赖；数据模型与接口契约写到字段级，含可测性约定（无障碍名称、经公开接口造数、只在 test 环境提供的处理延时开关 PROCESSING_ROW_DELAY_MS）、AC1–AC19 到单元/集成/端到端测试的对应、依赖声明与探测脚本（SCRAM 已用 RFC 7677 向量验证）、部署声明与开发者命令；规格问题 S1–S3（只有标题行的表格、缺“事由”列、“金额（元）”列名）列入风险供批准时决定，不拆分交付。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/runtime/deployment.json",
+    "docs/dependencies.json",
+    "docs/deployment.json",
+    "scripts/probe/db-probe.sh"
+  ]
+}
