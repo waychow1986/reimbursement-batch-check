@@ -52,7 +52,7 @@
   <div class="card" data-state="queued">
     <h2>排队中</h2>
     <p>前面还有 1 份表格在检查（市场部_12月报销.xlsx，3,120 / 5,000 行），完成后自动开始检查这一份。</p>
-    <p class="small">您可以离开本页，稍后在“上传记录”中查看。<span class="tbd">待定</span></p>
+    <p class="small">您可以离开本页，稍后在“上传记录”中查看。</p>
   </div>
 
   <!-- ===== 无法处理 ===== -->
@@ -69,7 +69,7 @@
 
   <!-- ===== 全部通过 ===== -->
   <div class="card" data-state="pass">
-    <div class="alert ok" style="margin:0"><b>✔ 全部通过</b>：1,206 行均未发现问题（发票号码重复、金额超过类别上限、类别未设置上限、日期不在本月、日期无法识别、必填项缺失）。</div>
+    <div class="alert ok" style="margin:0"><b>✔ 全部通过</b>：1,206 行均未发现问题（发票号码重复、金额超过类别上限、类别未设置上限、日期不在本月、日期无法识别、必填项缺失、金额无法识别）。</div>
   </div>
 
   <!-- ===== 有问题的结果 ===== -->
@@ -92,9 +92,9 @@
         <span class="chip" data-filter="month">日期不在本月 8</span>
         <span class="chip" data-filter="baddate">日期无法识别 1</span>
         <span class="chip" data-filter="missing">必填项缺失 6</span>
-        <span class="chip" data-filter="badamt">金额无法识别 1 <span class="tbd">待定</span></span>
+        <span class="chip" data-filter="badamt">金额无法识别 1</span>
       </div>
-      <p class="small" style="margin-top:0">行号为原表格中的行号（第 1 行为列标题）。一行有多个问题时全部列出，因此各类数量之和可能大于问题行数。<br>完全空白的行跳过、不计入总行数 <span class="tbd">待定</span>；发票号码去掉所有空格后完全相同才算重复 <span class="tbd">待定</span>；某项必填为空时，依赖该项的检查（查重、上限、日期）不再判断 <span class="tbd">待定</span>。</p>
+      <p class="small" style="margin-top:0">行号为原表格中的行号（第 1 行为列标题）。一行有多个问题时全部列出，因此各类数量之和可能大于问题行数。<br>完全空白的行跳过、不计入总行数；发票号码去掉所有空格后完全相同才算重复；某项必填为空时，依赖该项的检查（查重、上限、日期）不再判断。</p>
       <table>
         <tr><th class="num">行号</th><th>部门</th><th>报销人</th><th>报销日期</th><th>类别</th><th>发票号码</th><th class="num">金额（元）</th><th style="width:38%">问题</th></tr>
         <tr data-types="dup"><td class="num">15</td><td>销售一部</td><td>陈晓</td><td>2026-11-03</td><td>差旅费</td><td>04412300 1188201</td><td class="num">1,280.00</td>
@@ -124,9 +124,9 @@
               <div class="problem"><span class="tag bad">日期不在本月</span><span class="d">报销日期 2026-12-01 不在核对月份 2026 年 11 月内</span></div></td></tr>
         <tr data-types="missing"><td class="num">2,316</td><td>销售一部</td><td>赵磊</td><td>2026-11-18</td><td>（空）</td><td>23442000 0031987</td><td class="num">300.00</td>
           <td><div class="problem"><span class="tag bad">必填项缺失</span><span class="d">缺少：类别</span></div>
-              <div class="small">类别为空时不再判断是否超过上限 <span class="tbd">待定</span></div></td></tr>
+              <div class="small">类别为空时不再判断是否超过上限</div></td></tr>
         <tr data-types="badamt"><td class="num">3,905</td><td>销售二部</td><td>周婧</td><td>2026-11-25</td><td>交通费</td><td>23442000 0040021</td><td class="num">约120</td>
-          <td><div class="problem"><span class="tag bad">金额无法识别</span><span class="d">“约120”不是数字 <span class="tbd">待定</span></span></div></td></tr>
+          <td><div class="problem"><span class="tag bad">金额无法识别</span><span class="d">“约120”不是数字（金额须为大于 0 的数字）</span></div></td></tr>
       </table>
       <div class="pager">共 37 行，每页 50 行 <span class="cur">1</span></div>
     </div>

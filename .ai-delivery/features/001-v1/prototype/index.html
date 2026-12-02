@@ -19,17 +19,17 @@
       <div class="dropzone" data-state="default badtype toobig accepted"><a href="?state=picked" style="color:inherit;text-decoration:none">
         <div style="font-size:28px">📄</div>
         <div><b>点击选择文件</b>，或把文件拖到这里</div>
-        <div class="small" style="margin-top:4px">仅支持 .xlsx，单个文件不超过 20 MB <span class="tbd" title="文件大小上限意图未写">待定</span>；按第一张工作表、第一行为列标题读取</div>
+        <div class="small" style="margin-top:4px">仅支持 .xlsx，单个文件不超过 20 MB；按第一张工作表、第一行为列标题读取</div>
       </a></div>
       <div class="dropzone picked" data-state="picked replace">
         <div>📄 <b>销售部_12月报销.xlsx</b>（1.2 MB） <a href="?state=default" style="margin-left:10px">重新选择</a></div>
       </div>
       <div class="err-text" data-state="badtype">「行政部报销.pdf」不是 Excel 表格，请选择 .xlsx 文件。</div>
-      <div class="err-text" data-state="toobig">「全公司报销汇总.xlsx」为 36 MB，超过 20 MB 上限，请拆分后分别上传。<span class="tbd">待定</span></div>
+      <div class="err-text" data-state="toobig">「全公司报销汇总.xlsx」为 36 MB，超过 20 MB 上限，请拆分后分别上传。</div>
 
       <label class="f">核对月份</label>
       <input type="month" value="2026-12">
-      <div class="hint">默认为今天所在月份。报销日期不在该月份内的行会被标为“日期不在本月”。可选范围：最近 24 个月至本月 <span class="tbd" title="可选月份范围意图未写">待定</span></div>
+      <div class="hint">默认为今天所在月份。报销日期不在该月份内的行会被标为“日期不在本月”。可选范围：最近 24 个月至本月</div>
 
       <label class="f">这次上传是</label>
       <div class="radio-line" data-not-state="replace">
@@ -47,7 +47,7 @@
           <option>研发部_11月报销.xlsx · 张敏 · 2026-12-01 09:20 · 核对月份 2026-11 · 全部通过</option>
           <option>市场部_10月报销.xlsx · 王芳 · 2026-11-03 10:02 · 核对月份 2026-10 · 12 行有问题</option>
         </select>
-        <div class="hint">只列出未被替换、已处理完成的上传，按上传时间倒序 <span class="tbd" title="哪些上传可以被替换意图未写">待定</span>。<br>
+        <div class="hint">只列出未被替换、已处理完成的上传，按上传时间倒序。<br>
         被替换的那次仍保留在上传记录中，可以回看和下载，但从此不再参与发票号码重复比较；本次上传中与它相同的发票号码不算重复。</div>
       </div>
 
