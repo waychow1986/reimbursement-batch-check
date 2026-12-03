@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>上传记录 - 报销明细核对（原型）</title><link rel="stylesheet" href="style.css"></head>
+<body data-nav="history" data-states="default=全部记录;search=按文件名搜索;combo=搜索＋筛选同时用;literal=搜索含 % 等符号;nomatch=搜索无匹配;failed=处理时出错的那一行;empty=还没有任何上传">
+<main>
+  <h1>上传记录</h1>
+  <p class="sub">所有财务人员的上传都在这里，长期保留。点文件名回看当时的检查结果，并可再次下载标注表格。</p>
+
+  <div class="proto-note" data-state="default search combo literal nomatch">
+    <b>本次新增：</b>“按文件名搜索”框（AC-11、AC-13）。在<b>全部</b>上传记录中查找（不只当前页），可与核对月份、处理状态、上传人筛选同时使用；搜索文字记在页面地址里，刷新后保留。
+    原型可直接输入试：例如“销售部”“sales”“100%”“_核对”“ 补充”。
+    <span class="tbd" data-rule="1"></span><span class="tbd" data-rule="2"></span>
+  </div>
+  <div class="proto-note" data-state="failed">
+    <b>本次调整：</b>处理时出错的上传状态仍为“无法处理”，下方说明为“系统处理时出错，请重新上传”（与现状相同，已含“处理时出错”），不再停在“处理中”（AC-2、AC-3）。总行数与结果页一致（AC-5）。
+    <span class="tbd" data-rule="7"></span>
+  </div>
+
+  <div class="card" id="list-card" data-not-state="empty">
+    <div class="toolbar">
+      <div class="search">
+        <span class="ico" aria-hidden="true">🔍</span>
+        <label class="sr-only" for="f-q">按文件名搜索</label>
+        <input type="search" id="f-q" placeholder="按文件名搜索" maxlength="100" autocomplete="off">
+        <button type="button" class="x" id="q-clear" aria-label="清除搜索" hidden>×</button>
+      </div>
+      <label class="sr-only" for="f-month">核对月份</label>
+      <select id="f-month" style="min-width:140px"><option value="">全部核对月份</option></select>
+      <label class="sr-only" for="f-status">处理状态</label>
+      <select id="f-status" style="min-width:120px">
+        <option value="">全部状态</option>
+        <option value="queued">排队中</option>
+        <option value="processing">处理中</option>
+        <option value="completed">已完成</option>
+        <option value="failed">无法处理</option>
+        <option value="replaced">已被替换</option>
+      </select>
+      <label class="sr-only" for="f-uploader">上传人</label>
+      <select id="f-uploader" style="min-width:120px"><option value="">全部上传人</option><option>张敏</option><option>李华</option><option>王芳</option></select>
+      <button type="button" class="btn sm" id="clear-filters" hidden>清除搜索和筛选</button>
+      <span class="sp"></span>
+      <a class="btn primary" href="upload.html">＋ 上传新表格</a>
+    </div>
+    <p class="search-info" id="search-info" hidden></p>
+
+    <div class="table-wrap" id="table-wrap">
+      <table aria-label="上传记录">
+        <thead><tr><th scope="col">文件名</th><th scope="col">上传人</th><th scope="col">上传时间</th><th scope="col">核对月份</th><th scope="col" class="num">总行数</th><th scope="col">处理状态</th><th scope="col" class="num">问题行数</th><th scope="col">操作</th></tr></thead>
+        <tbody id="list-body"></tbody>
+      </table>
+    </div>
+    <nav class="pager" aria-label="分页" id="pager"></nav>
+    <div class="empty" id="nomatch" hidden><div class="ico" aria-hidden="true">🔍</div><span id="nomatch-text">没有符合条件的上传记录。</span><div style="margin-top:12px"><button type="button" class="btn sm" id="clear-q-2">清除搜索</button> <button type="button" class="btn sm" id="clear-filters-2">清除搜索和筛选</button></div></div>
+  </div>
+
+  <div class="card empty" data-state="empty">
+    <div class="ico" aria-hidden="true">🗂️</div>
+    <div style="font-size:15px;color:#1f2937;margin-bottom:6px">还没有任何上传</div>
+    <div>先下载表格模板发给各部门，收回后在这里上传核对。</div>
+    <div style="margin-top:16px"><a class="btn primary" href="upload.html">上传第一份表格</a> <a class="btn" href="#" data-download="报销明细模板.xlsx">下载模板</a></div>
+    <p class="small" style="margin-top:14px">（还没有任何上传时不显示搜索框，与现有筛选的做法一致。）</p>
+  </div>
+  <p class="small" data-not-state="empty">“排队中”：同时上传多份时，系统依次处理，前一份处理完再开始下一份。</p>
+</main>
+<script src="proto.js"></script>
+<script src="history.js"></script>
+</body></html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>检查结果 - 报销明细核对（原型）</title><link rel="stylesheet" href="style.css"></head>
+<body data-nav="history" data-states="default=有问题行（可搜索）;name=搜报销人;invoice=搜发票号码（含空格）;combo=搜索＋问题类型;many=匹配多于一页;nomatch=搜索无匹配;processing=处理中;outage=处理中·数据库暂时连不上;resumed=恢复后接着检查;queued=排队中;failed=处理时出错;pass=全部通过">
+<main>
+  <nav class="breadcrumb" aria-label="面包屑"><a href="history.html">上传记录</a> / 检查结果</nav>
+
+  <!-- 原型说明 -->
+  <div class="proto-note" data-state="default name invoice combo many nomatch">
+    <b>本次新增：</b>“搜索报销人或发票号码”框（AC-12、AC-13）。在<b>这次上传的全部问题行</b>中查找（含不在当前页的行），一个框同时匹配报销人和发票号码；发票号码忽略空白；英文不区分大小写；可与问题类型筛选同时使用。原型可直接输入试：例如“陈”“amy”“0448 12”“%”。
+    <span class="tbd" data-rule="1"></span><span class="tbd" data-rule="2"></span><span class="tbd" data-rule="3"></span><span class="tbd" data-rule="4"></span>
+  </div>
+  <div class="proto-note" data-state="processing">
+    <b>进度数字（AC-5）：</b>“已检查 X / 共 Y 行”——Y 从读完表格起就等于完成后的总行数；X 只增不减、不超过实际，落后实际不超过最近 3 秒检查的行数；完成时 X = Y。上传页“共 N 行”、上传记录页的总行数、排队页“正在检查”的数字与这里一致。本原型每 2 秒模拟刷新一次。
+  </div>
+  <div class="proto-note" data-state="outage">
+    <b>数据库暂时连不上期间（范围 1）：</b>后台检查暂停，页面取不到新进度。推荐：保留最后显示的进度，在上方提示，系统恢复后自动刷新（现状：整页换成“系统出错了，请稍后重试”）。
+    <span class="tbd" data-rule="5"></span>
+  </div>
+  <div class="proto-note" data-state="resumed">
+    <b>恢复后接着检查（AC-1、AC-3、AC-4）：</b>无需重新上传。中断前页面显示 3,120 行，恢复后从中断处接着检查，已检查行数不回到 0、不小于 3,120；状态仍为“处理中”，不显示第几次尝试。最多自动尝试 3 次（含第一次），仍不成功即变为“处理时出错”。
+    <span class="tbd" data-rule="6"></span>
+  </div>
+  <div class="proto-note" data-state="failed">
+    <b>处理时出错（AC-2）：</b>状态标签仍为“无法处理”（与缺列、不可读共用），说明文字改为明确含“处理时出错”并提示重新上传。上传记录页该行显示“系统处理时出错，请重新上传”。
+    <span class="tbd" data-rule="7"></span>
+  </div>
+  <div class="proto-note" data-state="queued">
+    <b>排队中（AC-5）：</b>“正在检查”那份的 X / Y 与那份结果页同一时刻的数字一致。故障期间排队的上传，恢复后照常按顺序处理（AC-3）。
+  </div>
+
+  <div class="alert warn" id="outage-alert" role="status" data-state="outage">
+    <b>暂时取不到最新进度。</b>系统正在自动重试，恢复后会从中断处接着检查，<b>无需重新上传</b>。下面是最后一次取到的进度（10:42:15）。<span class="tbd" data-rule="5"></span>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <h1 style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span id="file-name"></span><span id="status-tags" style="display:inline-flex;gap:6px"></span></h1>
+      </div>
+      <div class="head-actions" id="actions"></div>
+    </div>
+    <div class="meta" style="margin-top:14px">
+      <div><span>上传人</span><b id="m-uploader"></b></div>
+      <div><span>上传时间</span><b id="m-time"></b></div>
+      <div><span>核对月份</span><b id="m-month"></b></div>
+      <div><span>总行数（不含标题行）</span><b id="m-total"></b></div>
+      <div><span>检查时使用的类别上限</span><b id="m-limits"></b></div>
+    </div>
+    <div id="replace-notes"></div>
+  </div>
+
+  <div class="card" data-state="processing outage resumed">
+    <h2>正在后台检查</h2>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="progress" style="flex:1;height:14px" role="progressbar" aria-label="处理进度"><div id="pbar-fill" style="width:0%"></div></div>
+      <b id="pct">0%</b>
+    </div>
+    <p id="progress-text"></p>
+    <p class="small">您可以离开本页或关闭浏览器，检查会继续进行；处理完成后结果保存在“上传记录”中。本页每隔几秒自动刷新进度。</p>
+  </div>
+
+  <div class="card" data-state="queued">
+    <h2>排队中</h2>
+    <p id="queue-text"></p>
+    <p class="small">您可以离开本页，稍后在“上传记录”中查看。</p>
+  </div>
+
+  <div class="card" data-state="failed">
+    <div class="alert bad" style="margin:0 0 12px" role="alert">
+      <b>这份表格处理时出错，没有产生检查结果。</b><br>请重新上传；多次出现时请联系管理员。
+    </div>
+    <p class="small">这次上传不参与发票查重。</p>
+  </div>
+
+  <div class="card" data-state="pass">
+    <div class="alert ok" style="margin:0" role="status"><b>✔ 全部通过</b>：642 行均未发现问题（发票号码重复、金额超过类别上限、类别未设置上限、日期不在本月、日期无法识别、必填项缺失、金额无法识别）。</div>
+    <p class="small" style="margin:12px 0 0">没有问题行时不显示搜索框（搜索只在问题行中进行）。</p>
+  </div>
+
+  <div id="issues" data-state="default name invoice combo many nomatch">
+    <div class="stats">
+      <div class="stat"><div class="n">4,812</div><div class="l">总行数</div></div>
+      <div class="stat bad"><div class="n" id="s-problem"></div><div class="l">有问题的行</div></div>
+      <div class="stat"><div class="n" id="s-pass"></div><div class="l">通过的行</div></div>
+    </div>
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="margin:0">有问题的行</h2>
+        <span class="sp"></span>
+        <div class="search">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <label class="sr-only" for="q">搜索报销人或发票号码</label>
+          <input type="search" id="q" placeholder="搜索报销人或发票号码" maxlength="100" autocomplete="off">
+          <button type="button" class="x" id="q-clear" aria-label="清除搜索" hidden>×</button>
+        </div>
+      </div>
+      <div class="chips" role="group" aria-label="按问题类型筛选" id="chips"></div>
+      <p class="search-info" id="search-info" hidden></p>
+      <p class="small" style="margin-top:0">行号为原表格中的行号（第 1 行为列标题）。一行有多个问题时全部列出，因此各类数量之和可能大于问题行数。<br>完全空白的行跳过、不计入总行数；发票号码去掉所有空格后完全相同才算重复；某项必填为空时，依赖该项的检查（查重、上限、日期）不再判断。</p>
+      <div class="table-wrap" id="table-wrap">
+        <table aria-label="有问题的行">
+          <thead><tr><th scope="col" class="num">行号</th><th scope="col">部门</th><th scope="col">报销人</th><th scope="col">报销日期</th><th scope="col">类别</th><th scope="col">发票号码</th><th scope="col" class="num">金额（元）</th><th scope="col" style="width:38%">问题</th></tr></thead>
+          <tbody id="issues-body"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="nomatch" hidden><div class="ico" aria-hidden="true">🔍</div><span id="nomatch-text"></span><div style="margin-top:12px"><button type="button" class="btn sm" id="q-clear-2">清除搜索</button></div></div>
+      <nav class="pager" aria-label="分页" id="pager"></nav>
+    </div>
+  </div>
+</main>
+<script src="proto.js"></script>
+<script src="result.js"></script>
+</body></html>

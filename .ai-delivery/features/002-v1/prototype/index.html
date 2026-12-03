@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>本次改动目录 - 报销明细核对（原型）</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <h1>报销明细核对 · 第 2 次改版原型（第 1 轮）</h1>
+  <p class="sub">在已上线页面上改：样式、布局、窄屏竖排都沿用现有页面，只画本次改动到的地方。每页顶部黄色条可切换画面状态；画面上黄色的“待定 N”是意图里没写、需要您决定的规则（鼠标停留可看内容，完整清单见 <a href="ROUNDS.md">ROUNDS.md</a>）。数据都是写死的示例。</p>
+
+  <div class="card">
+    <h2>1. 处理中遇到短暂故障后恢复、实在不行明确出错（AC-1～AC-4）</h2>
+    <ul class="map-list">
+      <li><a href="result.html?state=processing">结果页 · 处理中</a><span class="small">已检查 X / 共 Y 行，每 2 秒刷新</span></li>
+      <li><a href="result.html?state=outage">结果页 · 数据库暂时连不上期间</a><span class="small">保留最后的进度并提示无需重新上传</span> <span class="tbd" data-rule="5"></span></li>
+      <li><a href="result.html?state=resumed">结果页 · 恢复后接着检查</a><span class="small">从 3,120 行接着走，不回到 0</span> <span class="tbd" data-rule="6"></span></li>
+      <li><a href="result.html?state=failed">结果页 · 处理时出错</a><span class="small">3 次仍不成功，或非短暂故障</span> <span class="tbd" data-rule="7"></span></li>
+      <li><a href="history.html?state=failed">上传记录页 · 处理时出错的那一行</a></li>
+      <li><a href="result.html?state=queued">结果页 · 排队中</a><span class="small">故障期间排队的，恢复后照常按顺序处理</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2. 处理进度数字准确（AC-5）</h2>
+    <ul class="map-list">
+      <li><a href="result.html?state=processing">结果页 · 已检查 X / 共 Y 行</a></li>
+      <li><a href="result.html?state=queued">结果页 · 排队中显示“正在检查”那份的 X / Y</a></li>
+      <li><a href="upload.html?state=accepted">上传页 · 上传后“共 N 行”</a>、<a href="upload.html?state=reading">读取行数前</a></li>
+      <li><a href="history.html">上传记录页 · 总行数、处理中的 X / Y</a></li>
+    </ul>
+    <p class="small">画面不变；改的是数字的准确性（由自动化测试守护）。</p>
+  </div>
+
+  <div class="card">
+    <h2>3. 登录不暴露用户名是否存在（AC-6～AC-10）</h2>
+    <ul class="map-list">
+      <li><a href="login.html">登录页（可直接试：不存在的用户名 / 密码错 / 连续 5 次）</a></li>
+      <li><a href="login.html?state=invalid">用户名或密码不正确</a>（两种情况相同）</li>
+      <li><a href="login.html?state=locked">连续 5 次失败后的锁定提示</a>（不存在的用户名也一样）</li>
+      <li><a href="login.html?state=disabled">账号已停用</a>（不变）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. 上传记录页按文件名搜索（AC-11、AC-13）</h2>
+    <ul class="map-list">
+      <li><a href="history.html">全部记录（可直接输入搜索）</a> <span class="tbd" data-rule="1"></span><span class="tbd" data-rule="2"></span></li>
+      <li><a href="history.html?state=search">按文件名搜索“销售部”</a></li>
+      <li><a href="history.html?state=combo">搜索 + 处理状态 + 上传人</a></li>
+      <li><a href="history.html?state=literal">搜索“100%”按字面匹配</a></li>
+      <li><a href="history.html?state=nomatch">没有匹配</a></li>
+      <li><a href="history.html?state=empty">还没有任何上传</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>5. 结果页按报销人或发票号码搜索（AC-12、AC-13）</h2>
+    <ul class="map-list">
+      <li><a href="result.html">已完成、437 个问题行（可直接输入搜索，超过 200 行可翻页）</a> <span class="tbd" data-rule="3"></span><span class="tbd" data-rule="4"></span></li>
+      <li><a href="result.html?state=name">搜报销人“陈”</a></li>
+      <li><a href="result.html?state=invoice">搜发票号码“0448 12”（忽略空白）</a></li>
+      <li><a href="result.html?state=combo">搜索 + 问题类型“发票号码重复”</a></li>
+      <li><a href="result.html?state=many">匹配多于一页时翻页</a></li>
+      <li><a href="result.html?state=nomatch">没有匹配</a></li>
+      <li><a href="result.html?state=pass">全部通过（没有问题行，不显示搜索框）</a></li>
+    </ul>
+  </div>
+  <p class="small">手机宽度（≤ 720 px）下表格按现有做法竖排成卡片，搜索框占满一行。</p>
+</main>
+<script src="proto.js"></script>
+</body></html>
