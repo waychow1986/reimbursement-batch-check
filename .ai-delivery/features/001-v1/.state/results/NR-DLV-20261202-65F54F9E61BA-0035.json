@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "分支上原无系统现状，按 V1 发布后的代码新建 .ai-delivery/system-current.md，覆盖技术栈与版本、模块、命令、依赖配置与部署、接口、数据模型、后台处理、检查规则、标注表格、安全、日志、测试与约定，每条注明出处。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}

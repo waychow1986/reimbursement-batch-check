@@ -1,0 +1,23 @@
+管理员登录后地址：https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/admin/users
+新建账号 vmx699bnf-ac2a 后提示：已为 甲财务AC2 建立账号 vmx699bnf-ac2a。临时密码：<临时密码已遮盖>（只显示这一次，请当面或通过安全渠道告知本人；首次登录须修改密码）。
+重复用户名建立：对话框文字=新建财务账号 姓名 显示在上传记录的“上传人”中。 用户名 登录时使用，不能与已有账号重复；1–32 位字母、数字或 . _ -。 该用户名已被使用，请换一个 保存后系统生成临时密码，只显示一次。 取消 建立账号
+管理员 GET / -> 302 /admin/users
+管理员 GET /history -> 302 /admin/users
+管理员 GET /limits -> 302 /admin/users
+管理员 GET /downloads/template.xlsx -> 302 /admin/users
+管理员 GET /api/uploads -> 403  {"error":{"code":"FORBIDDEN","message":"没有权限使用该功能"}}
+管理员 GET /api/limits -> 403  {"error":{"code":"FORBIDDEN","message":"没有权限使用该功能"}}
+管理员 GET /api/uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab -> 403  {"error":{"code":"FORBIDDEN","message":"没有权限使用该功能"}}
+管理员 GET /api/uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab/issues -> 403  {"error":{"code":"FORBIDDEN","message":"没有权限使用该功能"}}
+管理员 GET /downloads/uploads/6c38db3a-f385-45b5-a1ce-a2f06e7f1dab/annotated -> 302 /admin/users Found. Redirecting to /admin/users
+管理员导航文字：账号管理
+临时密码登录后地址：https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+未改密打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+未改密 API /api/uploads -> 403 {"error":{"code":"PASSWORD_CHANGE_REQUIRED","message":"请先修改密码"}}
+不合法改密后页面：报销明细核对 甲财务AC2（财务） 修改密码 退出 修改密码 这是管理员为您设置的临时密码，请先修改密码再继续使用。 当前密码 当前密码不正确。 新密码 至少 8 位，须同时包含字母和数字。 新密码不足 8 位。 确认新密码 两次输入的新密码不一致。 保存
+无数字新密码：报销明细核对 甲财务AC2（财务） 修改密码 退出 修改密码 这是管理员为您设置的临时密码，请先修改密码再继续使用。 当前密码 新密码 至少 8 位，须同时包含字母和数字。 新密码须同时包含字母和数字。 确认新密码 保存
+合法改密后地址：https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+改密后再用临时密码登录 -> 401 {"error":{"code":"INVALID_CREDENTIALS","message":"用户名或密码不正确"}}
+财务 GET /admin/users -> 302 /
+财务 API /api/admin/users -> 403 {"error":{"code":"FORBIDDEN","message":"没有权限使用该功能"}}
+财务 POST /api/admin/users -> 403 {"error":{"code":"FORBIDDEN","message":"没有权限使用该功能"}}

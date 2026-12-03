@@ -1,0 +1,56 @@
+{
+  "id": "b9a849e5-1e86-4fba-a3b5-68cb38c5f576",
+  "fileName": "规则综合.xlsx",
+  "uploader": {
+    "id": "9330f8fc-d95b-48fe-8ea5-4e4600e909c1",
+    "displayName": "规则测试"
+  },
+  "uploadedAt": "2026-12-02T23:06:59+08:00",
+  "checkMonth": "2026-11",
+  "status": "completed",
+  "replaced": false,
+  "totalRows": 37,
+  "processedRows": 37,
+  "problemRows": 24,
+  "failureSummary": null,
+  "replaces": null,
+  "replacedBy": null,
+  "queue": null,
+  "estimatedSecondsRemaining": null,
+  "issueCounts": {
+    "DUPLICATE_INVOICE": 7,
+    "OVER_LIMIT": 3,
+    "NO_LIMIT": 2,
+    "DATE_NOT_IN_MONTH": 3,
+    "DATE_INVALID": 2,
+    "MISSING_REQUIRED": 7,
+    "AMOUNT_INVALID": 4
+  },
+  "limitsSnapshot": [
+    {
+      "name": "AC5类-vmx69c47z",
+      "limit": "1000.00"
+    },
+    {
+      "name": "AC5类-vmx69cdjj",
+      "limit": "1000.00"
+    },
+    {
+      "name": "R差旅费-vmx69ee1x",
+      "limit": "2000.00"
+    },
+    {
+      "name": "R差旅费-vmx69ej0q",
+      "limit": "2000.00"
+    },
+    {
+      "name": "R餐费-vmx69ee1x",
+      "limit": "300.50"
+    },
+    {
+      "name": "R餐费-vmx69ej0q",
+      "limit": "300.50"
+    }
+  ],
+  "failure": null
+}

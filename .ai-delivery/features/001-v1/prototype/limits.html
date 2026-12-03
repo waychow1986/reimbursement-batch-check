@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>类别上限 - 报销明细核对</title><link rel="stylesheet" href="style.css"></head>
+<body data-nav="limits" data-role="finance" data-states="default=已有类别;editing=修改中;invalid=输入不合法;saved=已保存;empty=还没有设置任何类别">
+<main>
+  <h1>类别上限</h1>
+  <p class="sub">设置每个报销类别的单笔金额上限。金额<b>大于</b>上限的行标为“金额超过类别上限”，等于上限不算超过。表格中的类别名称须与这里完全一致（首尾空格忽略），不一致或未设置的标为“类别未设置上限”。<br>
+  保存后只影响之后上传的表格；已完成的检查结果不重新计算。所有财务人员都可以修改。</p>
+
+  <div class="alert ok" data-state="saved">已保存“住宿费”的上限为 800.00 元，之后上传的表格按新上限检查。</div>
+
+  <div class="card" data-not-state="empty">
+    <div class="toolbar"><span class="sp"></span><a class="btn primary" href="#" data-open="add">＋ 新增类别</a></div>
+    <table>
+      <tr><th>类别名称</th><th class="num">单笔上限（元）</th><th>最后修改</th><th style="width:180px">操作</th></tr>
+      <tr><td>差旅费</td><td class="num">5,000.00</td><td class="small">张敏 · 2026-10-08 09:12</td><td><a href="?state=editing">修改</a> · <a href="#" data-open="del" style="color:#b91c1c">删除</a></td></tr>
+      <tr data-not-state="editing invalid"><td>住宿费</td><td class="num"><span data-not-state="saved">600.00</span><b data-state="saved">800.00</b></td><td class="small"><span data-not-state="saved">李华 · 2026-10-08 09:15</span><span data-state="saved">张敏 · 2026-12-02 10:30</span></td><td><a href="?state=editing">修改</a> · <a href="#" data-open="del" style="color:#b91c1c">删除</a></td></tr>
+      <tr data-state="editing invalid" style="background:#eff6ff"><td>住宿费</td><td class="num">
+          <input type="text" value="" class="err" style="min-width:120px;text-align:right" data-state="invalid"><input type="text" value="800.00" style="min-width:120px;text-align:right" data-state="editing">
+          <div class="err-text" data-state="invalid">请输入大于 0 的金额，最多两位小数</div></td>
+        <td class="small">李华 · 2026-10-08 09:15</td><td><a class="btn primary sm" href="?state=saved">保存</a> <a class="btn sm" href="limits.html">取消</a></td></tr>
+      <tr><td>交通费</td><td class="num">300.00</td><td class="small">张敏 · 2026-10-08 09:16</td><td><a href="?state=editing">修改</a> · <a href="#" data-open="del" style="color:#b91c1c">删除</a></td></tr>
+      <tr><td>业务招待费</td><td class="num">2,000.00</td><td class="small">王芳 · 2026-11-01 14:20</td><td><a href="?state=editing">修改</a> · <a href="#" data-open="del" style="color:#b91c1c">删除</a></td></tr>
+      <tr><td>办公用品</td><td class="num">1,000.00</td><td class="small">张敏 · 2026-10-08 09:18</td><td><a href="?state=editing">修改</a> · <a href="#" data-open="del" style="color:#b91c1c">删除</a></td></tr>
+      <tr><td>通讯费</td><td class="num">200.00</td><td class="small">张敏 · 2026-10-08 09:20</td><td><a href="?state=editing">修改</a> · <a href="#" data-open="del" style="color:#b91c1c">删除</a></td></tr>
+    </table>
+    <p class="small">上限须大于 0、最多两位小数，单位元；类别名称不能重复；可以删除类别，删除后该类别的行标为“类别未设置上限”。</p>
+  </div>
+
+  <div class="card empty" data-state="empty">
+    <div class="ico">🏷️</div>
+    <div style="font-size:15px;color:#1f2937;margin-bottom:6px">还没有设置任何类别上限</div>
+    <div>在设置之前上传的表格，每一行都会被标为“类别未设置上限”。</div>
+    <div style="margin-top:16px"><a class="btn primary" href="#" data-open="add">＋ 新增第一个类别</a></div>
+  </div>
+</main>
+
+<div class="modal-mask" id="add"><div class="modal">
+  <h3>新增类别</h3>
+  <label class="f">类别名称</label><input type="text" placeholder="例如：培训费" style="width:100%">
+  <div class="hint">须与表格中“类别”列的写法完全一致。</div>
+  <label class="f">单笔上限（元）</label><input type="text" placeholder="例如：1500.00" style="width:100%">
+  <div class="actions"><a class="btn" href="#" data-close>取消</a><a class="btn primary" href="limits.html">保存</a></div>
+</div></div>
+<div class="modal-mask" id="del"><div class="modal">
+  <h3>删除类别“住宿费”？</h3>
+  <p>删除后，之后上传的表格中类别为“住宿费”的行会被标为“类别未设置上限”。已完成的检查结果不受影响。</p>
+  <div class="actions"><a class="btn" href="#" data-close>取消</a><a class="btn danger" href="limits.html">删除</a></div>
+</div></div>
+<script src="app.js"></script>
+</body></html>

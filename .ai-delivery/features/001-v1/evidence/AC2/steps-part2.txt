@@ -1,0 +1,23 @@
+乙账号 vmx69a66w-ac2b（经管理员接口建立并改密）
+甲：下载模板 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet；新增上限 201；上传 201 id=e8a723c4-f370-4205-8248-13762f07a2ef
+乙：下载模板 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet；新增上限 201；上传 201 id=287273a9-9722-4bc9-8f58-be266a7f5f8f
+甲 操作 乙 的数据：查看上传 200（上传人 乙财务AC2，状态 completed）；问题行 200 total=1；下载标注表格 200 attachment; filename="ac2-______.xlsx"; filename*=UTF-8''ac2-%E4%B9%99_%E6%A0%B8%E5%AF%B9%E7%BB%93%E6%9E%9C.xlsx；修改对方建的上限 200 → 600.00（最后修改人 甲财务AC2）；上传记录含甲=true 含乙=true；可替换列表含对方=true
+乙 操作 甲 的数据：查看上传 200（上传人 甲财务AC2，状态 completed）；问题行 200 total=1；下载标注表格 200 attachment; filename="ac2-______.xlsx"; filename*=UTF-8''ac2-%E7%94%B2_%E6%A0%B8%E5%AF%B9%E7%BB%93%E6%9E%9C.xlsx；修改对方建的上限 200 → 600.00（最后修改人 乙财务AC2）；上传记录含甲=true 含乙=true；可替换列表含对方=true
+甲 删除对方建的上限 -> 204
+乙 删除对方建的上限 -> 204
+乙登录后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/；导航：上传核对 上传记录 类别上限
+锁定测试 第1次错误密码 -> 401 INVALID_CREDENTIALS 用户名或密码不正确
+锁定测试 第2次错误密码 -> 401 INVALID_CREDENTIALS 用户名或密码不正确
+锁定测试 第3次错误密码 -> 401 INVALID_CREDENTIALS 用户名或密码不正确
+锁定测试 第4次错误密码 -> 401 INVALID_CREDENTIALS 用户名或密码不正确
+锁定测试 第5次错误密码 -> 423 ACCOUNT_LOCKED 连续 5 次密码错误，账号已锁定 15 分钟
+锁定后用正确密码 -> 423 {"error":{"code":"ACCOUNT_LOCKED","message":"连续 5 次密码错误，账号已锁定 15 分钟","details":{"lockedUntil":"2026-12-02T15:18:39.716Z"}}}
+页面锁定提示：连续 5 次密码错误，账号已锁定 15 分钟。
+管理员重置锁定账号密码 -> 200（临时密码已省略）
+重置后原密码登录 -> 401 INVALID_CREDENTIALS；临时密码登录 -> 200 mustChangePassword=true
+停用 vmx69a66w-ac2dis -> 200 status=disabled
+停用后其已登录会话 /api/auth/me -> 401
+停用后登录 -> 403 {"error":{"code":"ACCOUNT_DISABLED","message":"该账号已停用，请联系管理员"}}
+停用后其上传记录仍在：200 上传人=停用测试AC2
+重新启用 -> 200 active；再登录 -> 200
+不存在的用户名登录 -> 401 用户名或密码不正确

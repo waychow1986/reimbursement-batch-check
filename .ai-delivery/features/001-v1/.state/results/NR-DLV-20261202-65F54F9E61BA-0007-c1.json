@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "第 2 轮已按您“全部按推荐”的回复修改，入口仍是 prototype/index.html（页面目录见 prototype/map.html）。\n\n**本轮改动**\n- 第 1 轮的 12 条规则都按推荐定下，在 prototype/ROUNDS.md 第 2 轮中改为“已定”。这 12 条是：20 MB 文件上限；核对月份可选最近 24 个月至本月；只能替换已完成、未被替换的上传；多份上传依次排队，查重只和之前已完成的上传比较；新增“金额无法识别”；必填项为空时只标“必填项缺失”；空白行跳过；发票号码去掉空格后比较；标注表格的格式与“核对摘要”；类别上限的取值，以及允许删除类别；密码与锁定规则；账号只能停用、不能删除。\n- 画面内容没有变，只把页面上的“待定”标记和说明框改成正式说明；“全部通过”的说明补上了“金额无法识别”。\n\n现在没有待定规则。请您再看一遍原型，没有其他意见就可以批准；有意见请直接告诉我，我在这一版上继续改。",
+  "summary": "第 2 轮：12 条待定规则按产品负责人回复全部按推荐定下，去掉画面上的待定标记，原型待批准。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/prototype/index.html",
+    ".ai-delivery/features/001-v1/prototype/map.html",
+    ".ai-delivery/features/001-v1/prototype/login.html",
+    ".ai-delivery/features/001-v1/prototype/change-password.html",
+    ".ai-delivery/features/001-v1/prototype/history.html",
+    ".ai-delivery/features/001-v1/prototype/result.html",
+    ".ai-delivery/features/001-v1/prototype/annotated-preview.html",
+    ".ai-delivery/features/001-v1/prototype/limits.html",
+    ".ai-delivery/features/001-v1/prototype/admin-users.html",
+    ".ai-delivery/features/001-v1/prototype/style.css",
+    ".ai-delivery/features/001-v1/prototype/app.js",
+    ".ai-delivery/features/001-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 2,
+    "commitSha": null,
+    "newRules": []
+  }
+}

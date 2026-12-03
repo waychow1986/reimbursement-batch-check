@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>标注表格示意 - 报销明细核对</title><link rel="stylesheet" href="style.css"></head>
+<body data-nav="history" data-role="finance" data-states="default=有问题的表格;pass=全部通过的表格">
+<main>
+  <div class="breadcrumb"><a href="history.html">上传记录</a> / <a href="result.html">检查结果</a> / 下载的标注表格（示意）</div>
+  <h1>下载的标注表格长这样</h1>
+  <p class="sub">文件名：<b data-state="default">销售部_11月报销_核对结果.xlsx</b><b data-state="pass">研发部_11月报销_核对结果.xlsx</b>。这是一份新表格，原上传文件保持原样。
+    <a class="btn primary sm" href="#" data-download="销售部_11月报销_核对结果.xlsx">⬇ 下载</a></p>
+
+  <div class="card">
+    <h2>工作表「检查结果」：原表格全部行和列 + 末尾加一列“检查结果”</h2>
+    <div class="sheet"><table>
+      <tr><th class="rn"></th><th>A 部门</th><th>B 报销人</th><th>C 报销日期</th><th>D 类别</th><th>E 发票号码</th><th>F 金额</th><th>G 事由</th><th style="background:#fee2e2">H 检查结果</th></tr>
+      <tr><td class="rn">1</td><td><b>部门</b></td><td><b>报销人</b></td><td><b>报销日期</b></td><td><b>类别</b></td><td><b>发票号码</b></td><td><b>金额</b></td><td><b>事由</b></td><td><b>检查结果</b></td></tr>
+      <tr><td class="rn">2</td><td>销售一部</td><td>陈晓</td><td>2026-11-01</td><td>交通费</td><td>23442000 0010001</td><td>42.00</td><td>客户拜访打车</td><td class="note"></td></tr>
+      <tr><td class="rn">3</td><td>销售一部</td><td>赵磊</td><td>2026-11-02</td><td>差旅费</td><td>04412300 1180012</td><td>1,860.00</td><td>上海出差机票</td><td class="note"></td></tr>
+      <tr data-state="default"><td class="rn">…</td><td colspan="8" class="small">…</td></tr>
+      <tr class="hl" data-state="default"><td class="rn">15</td><td>销售一部</td><td>陈晓</td><td>2026-11-03</td><td>差旅费</td><td class="hlc">04412300 1188201</td><td>1,280.00</td><td>北京出差</td><td class="note">发票号码重复：与本表格第 214 行重复</td></tr>
+      <tr class="hl" data-state="default"><td class="rn">58</td><td>销售二部</td><td>刘洋</td><td>2026-11-12</td><td>业务招待费</td><td class="hlc">23442000 0000731</td><td class="hlc">3,600.00</td><td>客户餐叙</td><td class="note">① 发票号码重复：与上传「销售部_10月报销.xlsx」（2026-11-02 15:47）第 1033 行重复<br>② 金额超过类别上限：3,600.00 元，上限 2,000.00 元</td></tr>
+      <tr class="hl" data-state="default"><td class="rn">812</td><td>销售三部</td><td class="hlc"></td><td>2026-11-09</td><td>办公用品</td><td class="hlc"></td><td>235.00</td><td></td><td class="note">必填项缺失：报销人、发票号码</td></tr>
+      <tr class="hl" data-state="default"><td class="rn">1047</td><td class="hlc"></td><td>王静</td><td class="hlc">2026-12-01</td><td>住宿费</td><td>04412300 1199870</td><td class="hlc">1,120.00</td><td>杭州展会</td><td class="note">① 必填项缺失：部门<br>② 金额超过类别上限：1,120.00 元，上限 600.00 元<br>③ 日期不在本月：2026-12-01 不在核对月份 2026-11 内</td></tr>
+      <tr><td class="rn">…</td><td colspan="8" class="small">…（共 <span data-state="default">4,812</span><span data-state="pass">1,206</span> 行数据，全部保留）</td></tr>
+    </table></div>
+    <div class="row" style="margin-top:14px;gap:16px">
+      <div class="small"><span style="display:inline-block;width:14px;height:14px;background:#fef3c7;border:1px solid #e5e7eb;vertical-align:middle"></span> 有问题的行整行浅黄底</div>
+      <div class="small"><span style="display:inline-block;width:14px;height:14px;background:#fecaca;border:1px solid #e5e7eb;vertical-align:middle"></span> 出问题的单元格红底</div>
+      <div class="small">没有问题的行不加任何标注，“检查结果”列留空</div>
+    </div>
+    
+  </div>
+
+  <div class="card">
+    <h2>工作表「核对摘要」</h2>
+    <table style="max-width:520px">
+      <tr><td>原文件</td><td data-state="default">销售部_11月报销.xlsx</td><td data-state="pass">研发部_11月报销.xlsx</td></tr>
+      <tr><td>上传人 / 上传时间</td><td data-state="default">李华 / 2026-12-01 16:40</td><td data-state="pass">张敏 / 2026-12-01 09:20</td></tr>
+      <tr><td>核对月份</td><td>2026-11</td></tr>
+      <tr><td>总行数 / 问题行数</td><td data-state="default">4,812 / 37</td><td data-state="pass">1,206 / 0（全部通过）</td></tr>
+      <tr data-state="default"><td>各类问题</td><td>发票号码重复 9；金额超过类别上限 14；类别未设置上限 5；日期不在本月 8；日期无法识别 1；必填项缺失 6；金额无法识别 1</td></tr>
+    </table>
+  </div>
+</main>
+<script src="app.js"></script>
+</body></html>

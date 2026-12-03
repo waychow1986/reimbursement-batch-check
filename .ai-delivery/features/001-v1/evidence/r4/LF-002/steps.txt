@@ -1,0 +1,22 @@
+运行号 r4r1vm2；停用测试账号 r4r1vm2-dis -> 停用 200
+[1440] 1-required: 地址=/login?reason=required&next=%2Fhistory 提示="请先登录。登录后将回到您要打开的页面。" 提示在输入框上方=true 页面宽=1440/视口=1440 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[1440] 1b-required-dot-next: 地址=/login?reason=required&next=/.//evil.example 提示="请先登录。登录后将回到您要打开的页面。" 提示在输入框上方=true 页面宽=1440/视口=1440 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[1440] 2-wrong: 地址=/login 提示="用户名或密码不正确。" 提示在输入框上方=true 页面宽=1440/视口=1440 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[1440] 3-disabled: 地址=/login 提示="该账号已停用，请联系管理员。" 提示在输入框上方=true 页面宽=1440/视口=1440 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[1440] 4-locked: 地址=/login 提示="连续 5 次密码错误，账号已锁定 15 分钟。" 提示在输入框上方=true 页面宽=1440/视口=1440 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[1440] 带 next=/..//evil.example 正确登录后 / 站外请求=无
+[1440] 5-loggedout: 地址=/login?reason=loggedout 提示="您已安全退出。" 提示在输入框上方=true 页面宽=1440/视口=1440 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[390] 1-required: 地址=/login?reason=required&next=%2Fhistory 提示="请先登录。登录后将回到您要打开的页面。" 提示在输入框上方=true 页面宽=390/视口=390 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[390] 1b-required-dot-next: 地址=/login?reason=required&next=/.//evil.example 提示="请先登录。登录后将回到您要打开的页面。" 提示在输入框上方=true 页面宽=390/视口=390 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[390] 2-wrong: 地址=/login 提示="用户名或密码不正确。" 提示在输入框上方=true 页面宽=390/视口=390 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[390] 3-disabled: 地址=/login 提示="该账号已停用，请联系管理员。" 提示在输入框上方=true 页面宽=390/视口=390 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[390] 4-locked: 地址=/login 提示="连续 5 次密码错误，账号已锁定 15 分钟。" 提示在输入框上方=true 页面宽=390/视口=390 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+[390] 带 next=/..//evil.example 正确登录后 / 站外请求=无
+[390] 5-loggedout: 地址=/login?reason=loggedout 提示="您已安全退出。" 提示在输入框上方=true 页面宽=390/视口=390 工具名=报销明细核对 说明=true 忘记密码说明=true 登录按钮=true
+清理：停用 r4r1vm2-dis -> 200
+清理：停用 r4r1vm2-lk1440 -> 200
+清理：停用 r4r1vm2-lk390 -> 200
+清理：停用 r4r1vm2-ok -> 200
+清理：停用 r4e56l5-ac1 -> 200
+清理：停用 r4ikzci-a -> 200
+清理：停用 r4ikzci-b -> 200

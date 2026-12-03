@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>上传记录 - 报销明细核对</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<!--NAV-->
+<main>
+  <h1>上传记录</h1>
+  <p class="sub">所有财务人员的上传都在这里，长期保留。点文件名回看当时的检查结果，并可再次下载标注表格。</p>
+
+  <div class="card" id="list-card">
+    <div class="toolbar">
+      <label class="sr-only" for="f-month">核对月份</label>
+      <select id="f-month" style="min-width:140px"><option value="">全部核对月份</option></select>
+      <label class="sr-only" for="f-status">处理状态</label>
+      <select id="f-status" style="min-width:120px">
+        <option value="">全部状态</option>
+        <option value="queued">排队中</option>
+        <option value="processing">处理中</option>
+        <option value="completed">已完成</option>
+        <option value="failed">无法处理</option>
+        <option value="replaced">已被替换</option>
+      </select>
+      <label class="sr-only" for="f-uploader">上传人</label>
+      <select id="f-uploader" style="min-width:120px"><option value="">全部上传人</option></select>
+      <button type="button" class="btn sm" id="clear-filters" hidden>清除筛选</button>
+      <span class="sp"></span>
+      <a class="btn primary" href="/">＋ 上传新表格</a>
+    </div>
+
+    <div class="table-wrap" id="table-wrap">
+      <table aria-label="上传记录">
+        <thead><tr><th scope="col">文件名</th><th scope="col">上传人</th><th scope="col">上传时间</th><th scope="col">核对月份</th><th scope="col" class="num">总行数</th><th scope="col">处理状态</th><th scope="col" class="num">问题行数</th><th scope="col">操作</th></tr></thead>
+        <tbody id="list-body"><tr><td colspan="8" class="loading">正在加载…</td></tr></tbody>
+      </table>
+    </div>
+    <nav class="pager" aria-label="分页" id="pager"></nav>
+    <div class="empty" id="nomatch" hidden><div class="ico" aria-hidden="true">🔍</div>没有符合筛选条件的上传记录。<button type="button" class="btn sm" id="clear-filters-2">清除筛选</button></div>
+  </div>
+
+  <div class="card empty" id="empty" hidden>
+    <div class="ico" aria-hidden="true">🗂️</div>
+    <div style="font-size:15px;color:#1f2937;margin-bottom:6px">还没有任何上传</div>
+    <div>先下载表格模板发给各部门，收回后在这里上传核对。</div>
+    <div style="margin-top:16px"><a class="btn primary" href="/">上传第一份表格</a> <a class="btn" href="/downloads/template.xlsx" download="报销明细模板.xlsx">下载模板</a></div>
+  </div>
+  <p class="small" id="queue-note">“排队中”：同时上传多份时，系统依次处理，前一份处理完再开始下一份。</p>
+</main>
+<script src="/assets/common.js"></script>
+<script src="/assets/js/history.js"></script>
+</body></html>

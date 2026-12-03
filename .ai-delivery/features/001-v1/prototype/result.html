@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>检查结果 - 报销明细核对</title><link rel="stylesheet" href="style.css"></head>
+<body data-nav="history" data-role="finance" data-states="default=已完成·有问题;pass=已完成·全部通过;processing=处理中;queued=排队中;failed=无法处理（缺列）;unreadable=无法处理（不是可读的 Excel）;replaced=已被替换">
+<main>
+  <div class="breadcrumb"><a href="history.html">上传记录</a> / 检查结果</div>
+
+  <!-- ===== 标题与基本信息 ===== -->
+  <div class="card">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <div style="flex:1">
+        <h1>
+          <span data-state="default">销售部_11月报销.xlsx</span>
+          <span data-state="pass">研发部_11月报销.xlsx</span>
+          <span data-state="processing">市场部_12月报销.xlsx</span>
+          <span data-state="queued">财务部_12月报销.xlsx</span>
+          <span data-state="failed">行政部报销11月.xlsx</span>
+          <span data-state="unreadable">行政部报销11月.xlsx</span>
+          <span data-state="replaced">销售部_11月报销(初版).xlsx</span>
+          <span data-state="default pass replaced" class="tag ok" style="vertical-align:middle">已完成</span>
+          <span data-state="replaced" class="tag warn" style="vertical-align:middle">已被替换</span>
+          <span data-state="processing" class="tag run" style="vertical-align:middle">处理中</span>
+          <span data-state="queued" class="tag gray" style="vertical-align:middle">排队中</span>
+          <span data-state="failed unreadable" class="tag bad" style="vertical-align:middle">无法处理</span>
+        </h1>
+      </div>
+      <div data-state="default replaced"><a class="btn primary" href="annotated-preview.html" >⬇ 下载标注表格</a></div>
+      <div data-state="pass"><a class="btn primary" href="annotated-preview.html?state=pass">⬇ 下载标注表格</a></div>
+      <div data-state="default pass"><a class="btn" href="index.html?state=replace">重新上传并替换这次</a></div><div data-state="failed unreadable"><a class="btn primary" href="index.html">重新上传</a></div>
+    </div>
+    <div class="meta" style="margin-top:14px">
+      <div><span>上传人</span><b data-state="default replaced">李华</b><b data-state="pass processing">张敏</b><b data-state="queued failed unreadable">王芳</b></div>
+      <div><span>上传时间</span>
+        <b data-state="default">2026-12-01 16:40</b><b data-state="pass">2026-12-01 09:20</b><b data-state="processing">2026-12-02 10:15</b><b data-state="queued">2026-12-02 10:18</b><b data-state="failed unreadable">2026-11-30 14:05</b><b data-state="replaced">2026-11-28 11:30</b></div>
+      <div><span>核对月份</span><b data-state="default pass failed unreadable replaced">2026 年 11 月</b><b data-state="processing queued">2026 年 12 月</b></div>
+      <div><span>总行数（不含标题行）</span><b data-state="default">4,812</b><b data-state="pass">1,206</b><b data-state="processing">5,000</b><b data-state="replaced">4,790</b><b data-state="queued failed unreadable">—</b></div>
+      <div><span>检查时使用的类别上限</span><b data-state="default pass replaced"><a href="#limits-snap" data-open="limits-snap">查看当时的上限</a></b><b data-state="processing queued failed unreadable">—</b></div>
+    </div>
+    <div class="alert info" style="margin:14px 0 0" data-state="default">这次上传替换了 2026-11-28 11:30 的 <a href="result.html?state=replaced">「销售部_11月报销(初版).xlsx」</a>，查重时不与那次比较。</div>
+    <div class="alert warn" style="margin:14px 0 0" data-state="replaced">这次上传已被 2026-12-01 16:40 李华上传的 <a href="result.html">「销售部_11月报销.xlsx」</a> 替换，<b>不再参与发票号码重复比较</b>。以下为当时的检查结果，仍可回看和下载。</div>
+  </div>
+
+  <!-- ===== 处理中 ===== -->
+  <div class="card" data-state="processing">
+    <h2>正在后台检查</h2>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="progress" style="flex:1;height:14px"><div style="width:62%"></div></div>
+      <b>62%</b>
+    </div>
+    <p>已检查 <b>3,120</b> / 5,000 行 · 预计还需约 1 分钟</p>
+    <p class="small">您可以离开本页或关闭浏览器，检查会继续进行；处理完成后结果保存在“上传记录”中。本页每隔几秒自动刷新进度。</p>
+  </div>
+  <div class="card" data-state="queued">
+    <h2>排队中</h2>
+    <p>前面还有 1 份表格在检查（市场部_12月报销.xlsx，3,120 / 5,000 行），完成后自动开始检查这一份。</p>
+    <p class="small">您可以离开本页，稍后在“上传记录”中查看。</p>
+  </div>
+
+  <!-- ===== 无法处理 ===== -->
+  <div class="card" data-state="failed">
+    <div class="alert bad" style="margin:0 0 12px"><b>这份表格无法处理：缺少模板中的列「发票号码」。</b><br>没有对任何一行做检查，也不会产生检查结果。</div>
+    <p>表格第一行的列标题为：部门、报销人、报销日期、类别、<span style="color:#b91c1c">票据号</span>、金额、事由</p>
+    <p>模板要求的列：部门、报销人、报销日期、类别、<b>发票号码</b>、金额、事由</p>
+    <p class="small">请让部门按 <a href="#" data-download="报销明细模板.xlsx">统一模板</a> 修改列标题后重新上传。这次上传不参与发票查重。</p>
+  </div>
+  <div class="card" data-state="unreadable">
+    <div class="alert bad" style="margin:0 0 12px"><b>这份表格无法处理：文件不是可读的 Excel 表格（可能已损坏、加了密码，或是改了扩展名的其他文件）。</b><br>没有对任何一行做检查，也不会产生检查结果。</div>
+    <p class="small">请在 Excel 中打开确认后另存为 .xlsx 重新上传。这次上传不参与发票查重。</p>
+  </div>
+
+  <!-- ===== 全部通过 ===== -->
+  <div class="card" data-state="pass">
+    <div class="alert ok" style="margin:0"><b>✔ 全部通过</b>：1,206 行均未发现问题（发票号码重复、金额超过类别上限、类别未设置上限、日期不在本月、日期无法识别、必填项缺失、金额无法识别）。</div>
+  </div>
+
+  <!-- ===== 有问题的结果 ===== -->
+  <div data-state="default replaced">
+    <div class="stats">
+      <div class="stat"><div class="n">4,812</div><div class="l">总行数</div></div>
+      <div class="stat bad"><div class="n">37</div><div class="l">有问题的行</div></div>
+      <div class="stat"><div class="n">4,775</div><div class="l">通过的行</div></div>
+    </div>
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="margin:0">有问题的行</h2><span class="sp"></span>
+        <input type="text" placeholder="搜索报销人 / 发票号码" style="min-width:220px">
+      </div>
+      <div class="chips">
+        <span class="chip on" data-filter="all">全部 37 行</span>
+        <span class="chip" data-filter="dup">发票号码重复 9</span>
+        <span class="chip" data-filter="over">金额超过类别上限 14</span>
+        <span class="chip" data-filter="nolimit">类别未设置上限 5</span>
+        <span class="chip" data-filter="month">日期不在本月 8</span>
+        <span class="chip" data-filter="baddate">日期无法识别 1</span>
+        <span class="chip" data-filter="missing">必填项缺失 6</span>
+        <span class="chip" data-filter="badamt">金额无法识别 1</span>
+      </div>
+      <p class="small" style="margin-top:0">行号为原表格中的行号（第 1 行为列标题）。一行有多个问题时全部列出，因此各类数量之和可能大于问题行数。<br>完全空白的行跳过、不计入总行数；发票号码去掉所有空格后完全相同才算重复；某项必填为空时，依赖该项的检查（查重、上限、日期）不再判断。</p>
+      <table>
+        <tr><th class="num">行号</th><th>部门</th><th>报销人</th><th>报销日期</th><th>类别</th><th>发票号码</th><th class="num">金额（元）</th><th style="width:38%">问题</th></tr>
+        <tr data-types="dup"><td class="num">15</td><td>销售一部</td><td>陈晓</td><td>2026-11-03</td><td>差旅费</td><td>04412300 1188201</td><td class="num">1,280.00</td>
+          <td><div class="problem"><span class="tag bad">发票号码重复</span><span class="d">与本表格第 214 行重复</span></div></td></tr>
+        <tr data-types="dup"><td class="num">214</td><td>销售一部</td><td>陈晓</td><td>2026-11-03</td><td>差旅费</td><td>04412300 1188201</td><td class="num">1,280.00</td>
+          <td><div class="problem"><span class="tag bad">发票号码重复</span><span class="d">与本表格第 15 行重复</span></div></td></tr>
+        <tr data-types="dup over"><td class="num">58</td><td>销售二部</td><td>刘洋</td><td>2026-11-12</td><td>业务招待费</td><td>23442000 0000731</td><td class="num">3,600.00</td>
+          <td><div class="problem"><span class="tag bad">发票号码重复</span><span class="d">与上传「销售部_10月报销.xlsx」（2026-11-02 15:47）第 1,033 行重复</span></div>
+              <div class="problem"><span class="tag bad">金额超过类别上限</span><span class="d">金额 3,600.00 元，业务招待费上限 2,000.00 元</span></div></td></tr>
+        <tr data-types="dup"><td class="num">402</td><td>销售三部</td><td>孙婷</td><td>2026-11-08</td><td>交通费</td><td>23442000 0019088</td><td class="num">86.50</td>
+          <td><div class="problem"><span class="tag bad">发票号码重复</span><span class="d">与本表格第 977 行、第 1,560 行重复；并与上传「市场部_10月报销.xlsx」（2026-11-03 10:02）第 88 行重复</span></div></td></tr>
+        <tr data-types="over"><td class="num">121</td><td>销售一部</td><td>赵磊</td><td>2026-11-15</td><td>住宿费</td><td>04412300 1190455</td><td class="num">980.00</td>
+          <td><div class="problem"><span class="tag bad">金额超过类别上限</span><span class="d">金额 980.00 元，住宿费上限 600.00 元</span></div></td></tr>
+        <tr data-types="nolimit"><td class="num">233</td><td>销售二部</td><td>周婧</td><td>2026-11-20</td><td>培训费</td><td>23442000 0022310</td><td class="num">1,500.00</td>
+          <td><div class="problem"><span class="tag warn">类别未设置上限</span><span class="d">“培训费”没有设置上限，无法判断金额是否超限</span></div></td></tr>
+        <tr data-types="nolimit"><td class="num">367</td><td>销售三部</td><td>吴强</td><td>2026-11-21</td><td>差旅</td><td>04412300 1191002</td><td class="num">420.00</td>
+          <td><div class="problem"><span class="tag warn">类别未设置上限</span><span class="d">“差旅”没有设置上限（已设置的类别中有“差旅费”，名称须完全一致）</span></div></td></tr>
+        <tr data-types="month"><td class="num">509</td><td>销售一部</td><td>陈晓</td><td>2026-10-28</td><td>交通费</td><td>23442000 0013876</td><td class="num">64.00</td>
+          <td><div class="problem"><span class="tag bad">日期不在本月</span><span class="d">报销日期 2026-10-28 不在核对月份 2026 年 11 月内</span></div></td></tr>
+        <tr data-types="baddate"><td class="num">688</td><td>销售二部</td><td>刘洋</td><td>11月31日</td><td>交通费</td><td>23442000 0014120</td><td class="num">45.00</td>
+          <td><div class="problem"><span class="tag bad">日期无法识别</span><span class="d">“11月31日”不是有效日期</span></div></td></tr>
+        <tr data-types="missing"><td class="num">812</td><td>销售三部</td><td>（空）</td><td>2026-11-09</td><td>办公用品</td><td>（空）</td><td class="num">235.00</td>
+          <td><div class="problem"><span class="tag bad">必填项缺失</span><span class="d">缺少：报销人、发票号码</span></div></td></tr>
+        <tr data-types="missing over month"><td class="num">1,047</td><td>（空）</td><td>王静</td><td>2026-12-01</td><td>住宿费</td><td>04412300 1199870</td><td class="num">1,120.00</td>
+          <td><div class="problem"><span class="tag bad">必填项缺失</span><span class="d">缺少：部门</span></div>
+              <div class="problem"><span class="tag bad">金额超过类别上限</span><span class="d">金额 1,120.00 元，住宿费上限 600.00 元</span></div>
+              <div class="problem"><span class="tag bad">日期不在本月</span><span class="d">报销日期 2026-12-01 不在核对月份 2026 年 11 月内</span></div></td></tr>
+        <tr data-types="missing"><td class="num">2,316</td><td>销售一部</td><td>赵磊</td><td>2026-11-18</td><td>（空）</td><td>23442000 0031987</td><td class="num">300.00</td>
+          <td><div class="problem"><span class="tag bad">必填项缺失</span><span class="d">缺少：类别</span></div>
+              <div class="small">类别为空时不再判断是否超过上限</div></td></tr>
+        <tr data-types="badamt"><td class="num">3,905</td><td>销售二部</td><td>周婧</td><td>2026-11-25</td><td>交通费</td><td>23442000 0040021</td><td class="num">约120</td>
+          <td><div class="problem"><span class="tag bad">金额无法识别</span><span class="d">“约120”不是数字（金额须为大于 0 的数字）</span></div></td></tr>
+      </table>
+      <div class="pager">共 37 行，每页 50 行 <span class="cur">1</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- 当时的上限快照 -->
+<div class="modal-mask" id="limits-snap"><div class="modal">
+  <h3>检查时使用的类别上限</h3>
+  <p class="small">之后修改上限不会改变这次的结果。</p>
+  <table>
+    <tr><th>类别</th><th class="num">单笔上限（元）</th></tr>
+    <tr><td>差旅费</td><td class="num">5,000.00</td></tr>
+    <tr><td>住宿费</td><td class="num">600.00</td></tr>
+    <tr><td>交通费</td><td class="num">300.00</td></tr>
+    <tr><td>业务招待费</td><td class="num">2,000.00</td></tr>
+    <tr><td>办公用品</td><td class="num">1,000.00</td></tr>
+    <tr><td>通讯费</td><td class="num">200.00</td></tr>
+  </table>
+  <div class="actions"><a class="btn" href="#" data-close>关闭</a></div>
+</div></div>
+<script src="app.js"></script>
+</body></html>

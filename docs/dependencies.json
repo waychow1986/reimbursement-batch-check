@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 3,
+  "dependencies": [
+    {
+      "name": "db",
+      "kind": "postgresql",
+      "purpose": "本工具唯一的持久化存储：账号与登录会话、类别上限、上传记录与处理队列、原上传文件与标注表格（bytea）、问题行结果、发票号码索引（历史查重）。上传记录长期保留、不自动清理（意图假设 7），容量按此预留。要求 PostgreSQL 13 及以上（使用 gen_random_uuid 与 SKIP LOCKED）。",
+      "recommendation": {
+        "form": "container",
+        "reason": "新项目，系统现状中没有记录客户对数据库的偏好；开源 PostgreSQL 由平台以容器运行最简单，dev 与 test 都能用真实实例。生产如需托管数据库，可在准备依赖时改为客户提供，接入字段相同（SSLMODE 设为 require）。"
+      },
+      "realInstance": { "dev": true, "test": true },
+      "access": {
+        "fields": [
+          { "name": "ADDRESS", "purpose": "PostgreSQL 服务地址", "target": true, "example": "<主机名>:<端口>" },
+          { "name": "DATABASE", "purpose": "本工具使用的数据库名（应用在其中建表，需要 CREATE 权限）", "example": "<数据库名>" },
+          { "name": "USER", "purpose": "连接用户名", "example": "<用户名>" },
+          { "name": "PASSWORD", "purpose": "连接口令", "secret": true },
+          { "name": "SSLMODE", "purpose": "是否使用 TLS：disable（平台容器）或 require（托管数据库，校验服务器证书）", "example": "disable 或 require" }
+        ]
+      },
+      "probe": { "path": "scripts/probe/db-probe.sh" },
+      "sharing": {
+        "description": "共享一个 PostgreSQL 实例时，为本项目单独建立数据库与用户（只对该数据库有 CREATE 权限），接入字段 DATABASE、USER 指向它；本项目只在自己的数据库中建表，不访问其他数据库。"
+      },
+      "container": {
+        "image": "docker.io/library/postgres:16",
+        "ports": [ { "name": "pg", "port": 5432 } ],
+        "health": { "port": "pg" },
+        "env": {
+          "POSTGRES_USER": "app",
+          "POSTGRES_DB": "reimburse",
+          "POSTGRES_PASSWORD": "{{secret.DB_PASSWORD}}",
+          "PGDATA": "/var/lib/postgresql/data/pgdata"
+        },
+        "generatedSecrets": [ "DB_PASSWORD" ],
+        "storage": { "path": "/var/lib/postgresql/data", "sizeGi": 20 },
+        "runAs": { "user": 999, "group": 999 },
+        "connection": {
+          "ADDRESS": "{{host}}:{{port.pg}}",
+          "DATABASE": "reimburse",
+          "USER": "app",
+          "PASSWORD": "{{secret.DB_PASSWORD}}",
+          "SSLMODE": "disable"
+        }
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "name": "ADMIN_INITIAL_PASSWORD",
+      "purpose": "第一个管理员账号（用户名 admin）的初始口令：应用启动时若还没有任何管理员账号，就用它建立 admin（意图假设 8“第一个管理员账号在部署时设置”）；已有管理员时不再读取。须至少 8 位且同时包含字母和数字。test 环境的值同时供端到端用例以管理员身份为每次运行建立财务测试账号。",
+      "environments": [ "dev", "test" ],
+      "required": true
+    },
+    {
+      "name": "PROCESSING_ROW_DELAY_MS",
+      "purpose": "只在 test 环境提供的可测性开关：后台检查每行之后额外等待的毫秒数（整数 0–50，建议 3）。5000 行的检查本身不到 1 秒，不加延时就无法在测试环境稳定观察到“处理中”及其进度（AC6、FR-023）与“排队中”（FR-022）。不提供或为 0 时不等待；生产不提供。",
+      "environments": [ "test" ],
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "已修复评审指出的登录页 next 开放重定向。根因：safeNext 只检查前两个字符，浏览器会删掉地址中的制表符和换行，使 /\\t/evil.example 变成 //evil.example 跳到外站。现在先拒绝含控制字符、空白或反斜杠的值，再用 new URL(next, location.origin) 解析并比较 origin，不合格时回到角色首页。先在 e2e/tests/auth.spec.ts 写了复现用例（%09、%0A、%0D%0A、反斜杠、//、绝对地址共 7 种 next），修改前在本机全新 schema 上失败（跳到 http://evil.example），修改后通过（1.1 秒）。另外运行了：npm run lint、npm run build 通过；npm test 65 项通过（约 1 秒）；npm run test:integration 51 项通过（约 10 秒）；改动过的 auth.spec.ts 整个文件 6 项通过（约 6 秒）。其余既有端到端用例按规则未在本会话运行，也未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "public/js/login.js",
+    "eslint.config.mjs",
+    "e2e/tests/auth.spec.ts",
+    ".ai-delivery/features/001-v1/reports/implementation.md"
+  ]
+}

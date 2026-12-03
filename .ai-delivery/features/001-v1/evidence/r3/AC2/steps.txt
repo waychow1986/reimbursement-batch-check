@@ -1,0 +1,81 @@
+运行号 r3b72fv
+管理员用 next=/%09/evil.example 登录后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/admin/users
+新建 r3b72fv-a 后提示：已为 复验甲r3b72fv 建立账号 r3b72fv-a。临时密码：<临时密码已遮盖>（只显示这一次，请当面或通过安全渠道告知本人；首次登录须修改密码）。
+新建 r3b72fv-b 后提示：已为 复验乙r3b72fv 建立账号 r3b72fv-b。临时密码：<临时密码已遮盖>（只显示这一次，请当面或通过安全渠道告知本人；首次登录须修改密码）。
+a 临时密码登录（被拦截的页面登录）后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+a 未改密打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+a 改密后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password，页面提示：修改密码 / 修改密码 / 密码已修改。返回首页
+a 新密码登录后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/
+b 临时密码登录（被拦截的页面登录）后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+b 未改密打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password
+b 改密后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/change-password，页面提示：修改密码 / 修改密码 / 密码已修改。返回首页
+b 新密码登录后地址 https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/
+
+## 甲 全部功能
+{
+ "template": "报销明细模板.xlsx [\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\"]",
+ "limit": "R3差旅费-r3b72fv=1000.00 最后修改人=复验甲r3b72fv",
+ "accepted": "已接收「AC2-a-r3b72fv.xlsx」，核对月份 2026 年 12 月，正在后台处理（正在读取行数…）。"
+}
+
+## 乙 全部功能（修改甲建的上限为 800）
+{
+ "template": "报销明细模板.xlsx [\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\"]",
+ "limit": "R3差旅费-r3b72fv=800.00 最后修改人=复验乙r3b72fv",
+ "accepted": "已接收「AC2-b-r3b72fv.xlsx」，核对月份 2026 年 12 月，正在后台处理（正在读取行数…）。"
+}
+
+预期：甲上传时上限 1000 → 甲的两行均无问题（全部通过）；乙上传时上限已被乙改为 800 → 乙第 2 行（金额 900）标金额超过类别上限。
+
+## a 查看并下载 a-upload
+{
+ "problemLine": "✔ 全部通过：2 行均未发现问题（发票号码重复、金额超过类别上限、类别未设置上限、日期不在本月、日期无法识别、必填项缺失、金额无法识别）。",
+ "download": "AC2-a-r3b72fv_核对结果.xlsx",
+ "sheet": "1:[\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\",\"检查结果\"] ; 2:[\"市场部\",\"张三\",\"2026-12-01\",\"R3差旅费-r3b72fv\",\"r3b72fv-a-1\",\"900\",\"\"] ; 3:[\"市场部\",\"李四\",\"2026-12-02\",\"R3差旅费-r3b72fv\",\"r3b72fv-a-2\",\"100\",\"\"]",
+ "historyHasA": true,
+ "historyHasB": true
+}
+
+## a 查看并下载 b-upload
+{
+ "problemLine": "有问题的行 / 通过的行 / 有问题的行 / 金额超过类别上限 1",
+ "download": "AC2-b-r3b72fv_核对结果.xlsx",
+ "sheet": "1:[\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\",\"检查结果\"] ; 2:[\"市场部\",\"张三\",\"2026-12-01\",\"R3差旅费-r3b72fv\",\"r3b72fv-b-1\",\"900\",\"\",\"① 金额超过类别上限：金额 900.00 元，R3差旅费-r3b72fv上限 800.00 元\"] ; 3:[\"市场部\",\"李四\",\"2026-12-02\",\"R3差旅费-r3b72fv\",\"r3b72fv-b-2\",\"100\",\"\"]",
+ "historyHasA": true,
+ "historyHasB": true
+}
+
+## b 查看并下载 a-upload
+{
+ "problemLine": "✔ 全部通过：2 行均未发现问题（发票号码重复、金额超过类别上限、类别未设置上限、日期不在本月、日期无法识别、必填项缺失、金额无法识别）。",
+ "download": "AC2-a-r3b72fv_核对结果.xlsx",
+ "sheet": "1:[\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\",\"检查结果\"] ; 2:[\"市场部\",\"张三\",\"2026-12-01\",\"R3差旅费-r3b72fv\",\"r3b72fv-a-1\",\"900\",\"\"] ; 3:[\"市场部\",\"李四\",\"2026-12-02\",\"R3差旅费-r3b72fv\",\"r3b72fv-a-2\",\"100\",\"\"]",
+ "historyHasA": true,
+ "historyHasB": true
+}
+
+## b 查看并下载 b-upload
+{
+ "problemLine": "有问题的行 / 通过的行 / 有问题的行 / 金额超过类别上限 1",
+ "download": "AC2-b-r3b72fv_核对结果.xlsx",
+ "sheet": "1:[\"部门\",\"报销人\",\"报销日期\",\"类别\",\"发票号码\",\"金额\",\"事由\",\"检查结果\"] ; 2:[\"市场部\",\"张三\",\"2026-12-01\",\"R3差旅费-r3b72fv\",\"r3b72fv-b-1\",\"900\",\"\",\"① 金额超过类别上限：金额 900.00 元，R3差旅费-r3b72fv上限 800.00 元\"] ; 3:[\"市场部\",\"李四\",\"2026-12-02\",\"R3差旅费-r3b72fv\",\"r3b72fv-b-2\",\"100\",\"\"]",
+ "historyHasA": true,
+ "historyHasB": true
+}
+
+## 两名财务对同一组操作的结果（接口状态码）
+GET /api/uploads  甲=200 乙=200 相同
+GET /api/uploads/<甲的上传>  甲=200 乙=200 相同
+GET /api/uploads/<乙的上传>/issues  甲=200 乙=200 相同
+GET /api/uploads/replaceable  甲=200 乙=200 相同
+GET /api/uploads/uploaders  甲=200 乙=200 相同
+GET /api/limits  甲=200 乙=200 相同
+GET /downloads/template.xlsx  甲=200 乙=200 相同
+GET /downloads/uploads/<甲的上传>/annotated  甲=200 乙=200 相同
+GET /downloads/uploads/<乙的上传>/annotated  甲=200 乙=200 相同
+PUT /api/limits/a436800f-def3-43ff-8926-d7a97195a5f6  甲=200 乙=200 相同
+GET /api/admin/users  甲=403 乙=403 相同
+甲打开 /admin/users -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/
+管理员打开 /history -> https://cand-65f54f9e61ba.eastus2.cloudapp.azure.com/admin/users
+
+清理：甲删除上限 R3差旅费-r3b72fv -> 204

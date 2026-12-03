@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>账号管理 - 报销明细核对</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<!--NAV-->
+<main>
+  <h1>账号管理</h1>
+  <p class="sub">为财务人员建立本工具的账号。所有财务账号的权限完全相同：上传、查看结果、下载、设置类别上限、回看历史。管理员账号只用于管理账号，不使用上传与核对功能。</p>
+
+  <div class="alert ok" id="notice" role="status" hidden></div>
+  <div class="alert bad" id="page-err" role="alert" hidden></div>
+
+  <div class="card" id="list-card">
+    <div class="toolbar">
+      <label class="sr-only" for="search">搜索姓名 / 用户名</label>
+      <input type="text" id="search" placeholder="搜索姓名 / 用户名">
+      <span class="sp"></span>
+      <button type="button" class="btn primary" id="create-btn">＋ 新建财务账号</button>
+    </div>
+    <div class="table-wrap">
+      <table aria-label="账号">
+        <thead><tr><th scope="col">姓名</th><th scope="col">用户名</th><th scope="col">角色</th><th scope="col">状态</th><th scope="col">建立时间</th><th scope="col">最近登录</th><th scope="col">操作</th></tr></thead>
+        <tbody id="users-body"><tr><td colspan="7" class="loading">正在加载…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="empty" id="nomatch" hidden>没有符合条件的账号。</div>
+    <div class="empty" id="no-finance" hidden><div class="ico" aria-hidden="true">👤</div><div style="font-size:15px;color:#1f2937;margin-bottom:6px">还没有财务账号</div><div style="margin-top:12px"><button type="button" class="btn primary" id="create-first-btn">＋ 新建第一个财务账号</button></div></div>
+    <p class="small">停用后该账号不能再登录；其上传记录仍保留，上传人照常显示。账号不提供删除。管理员账号在部署时设置，不在这里修改。</p>
+  </div>
+</main>
+
+<div class="modal-mask" id="create"><form class="modal" role="dialog" aria-modal="true" aria-labelledby="create-title" id="create-form" novalidate>
+  <h3 id="create-title">新建财务账号</h3>
+  <label class="f" for="c-name">姓名</label><input type="text" id="c-name" maxlength="60" aria-describedby="c-name-hint c-name-err">
+  <div class="hint" id="c-name-hint">显示在上传记录的“上传人”中。</div>
+  <div class="err-text" id="c-name-err"></div>
+  <label class="f" for="c-username">用户名</label><input type="text" id="c-username" maxlength="40" autocomplete="off" aria-describedby="c-username-hint c-username-err">
+  <div class="hint" id="c-username-hint">登录时使用，不能与已有账号重复；1–32 位字母、数字或 . _ -。</div>
+  <div class="err-text" id="c-username-err"></div>
+  <p class="small">保存后系统生成临时密码，只显示一次。</p>
+  <div class="actions"><button type="button" class="btn" data-close>取消</button><button type="submit" class="btn primary">建立账号</button></div>
+</form></div>
+<div class="modal-mask" id="disable"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="disable-title">
+  <h3 id="disable-title">停用账号</h3>
+  <p id="disable-text"></p>
+  <div class="actions"><button type="button" class="btn" data-close>取消</button><button type="button" class="btn danger" id="disable-confirm">确认停用</button></div>
+</div></div>
+<div class="modal-mask" id="reset"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+  <h3 id="reset-title">重置密码</h3>
+  <p id="reset-text"></p>
+  <div class="actions"><button type="button" class="btn" data-close>取消</button><button type="button" class="btn primary" id="reset-confirm">确认重置</button></div>
+</div></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/js/admin-users.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "developerSetupCommands": [
+    "npm ci",
+    "npm ci --prefix e2e"
+  ],
+  "developerValidationCommands": {
+    "staticAnalysis": [
+      "npm run lint"
+    ],
+    "build": [
+      "npm run build"
+    ],
+    "developerTests": [
+      "npm test"
+    ],
+    "integrationTests": [
+      "npm run test:integration"
+    ],
+    "functionalTests": [
+      "cd e2e && npm ci && npx playwright test"
+    ]
+  }
+}

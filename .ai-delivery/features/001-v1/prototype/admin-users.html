@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>账号管理 - 报销明细核对</title><link rel="stylesheet" href="style.css"></head>
+<body data-nav="users" data-role="admin" data-states="default=账号列表;created=已建账号;reset=已重置密码;empty=还没有财务账号">
+<main>
+  <h1>账号管理</h1>
+  <p class="sub">为财务人员建立本工具的账号。所有财务账号的权限完全相同：上传、查看结果、下载、设置类别上限、回看历史。管理员账号只用于管理账号，不使用上传与核对功能。</p>
+
+  <div class="alert ok" data-state="created">已为 <b>陈静</b> 建立账号 <b>chenjing</b>。临时密码：<code style="background:#fff;padding:2px 6px;border:1px solid #bbf7d0">K7m-q2Wd</code>（只显示这一次，请当面或通过安全渠道告知本人；首次登录须修改密码）。</div>
+  <div class="alert ok" data-state="reset">已重置 <b>李华</b> 的密码。临时密码：<code style="background:#fff;padding:2px 6px;border:1px solid #bbf7d0">Pz4-n8Rt</code>（只显示这一次）。</div>
+
+  <div class="card" data-not-state="empty">
+    <div class="toolbar"><input type="text" placeholder="搜索姓名 / 用户名"><span class="sp"></span><a class="btn primary" href="#" data-open="create">＋ 新建财务账号</a></div>
+    <table>
+      <tr><th>姓名</th><th>用户名</th><th>角色</th><th>状态</th><th>建立时间</th><th>最近登录</th><th>操作</th></tr>
+      <tr data-state="created" style="background:#f0fdf4"><td>陈静</td><td>chenjing</td><td>财务</td><td><span class="tag ok">正常</span></td><td>2026-12-02 10:40</td><td>—</td><td><a href="?state=reset">重置密码</a> · <a href="#" data-open="disable">停用</a></td></tr>
+      <tr><td>张敏</td><td>zhangmin</td><td>财务</td><td><span class="tag ok">正常</span></td><td>2026-10-08 08:50</td><td>2026-12-02 09:58</td><td><a href="?state=reset">重置密码</a> · <a href="#" data-open="disable">停用</a></td></tr>
+      <tr><td>李华</td><td>lihua</td><td>财务</td><td><span class="tag ok">正常</span></td><td>2026-10-08 08:52</td><td>2026-12-01 16:31</td><td><a href="?state=reset">重置密码</a> · <a href="#" data-open="disable">停用</a></td></tr>
+      <tr><td>王芳</td><td>wangfang</td><td>财务</td><td><span class="tag ok">正常</span></td><td>2026-10-08 08:53</td><td>2026-12-02 10:17</td><td><a href="?state=reset">重置密码</a> · <a href="#" data-open="disable">停用</a></td></tr>
+      <tr class="muted"><td>赵琳</td><td>zhaolin</td><td>财务</td><td><span class="tag gray">已停用</span></td><td>2026-10-08 08:55</td><td>2026-10-30 17:02</td><td><a href="#">启用</a></td></tr>
+      <tr><td>系统管理员</td><td>admin</td><td>管理员</td><td><span class="tag ok">正常</span></td><td>部署时设置</td><td>2026-12-02 10:38</td><td class="small">—</td></tr>
+    </table>
+    <p class="small">停用后该账号不能再登录；其上传记录仍保留，上传人照常显示。账号不提供删除。</p>
+  </div>
+
+  <div class="card empty" data-state="empty">
+    <div class="ico">👤</div>
+    <div style="font-size:15px;color:#1f2937;margin-bottom:6px">还没有财务账号</div>
+    <div style="margin-top:12px"><a class="btn primary" href="#" data-open="create">＋ 新建第一个财务账号</a></div>
+  </div>
+</main>
+
+<div class="modal-mask" id="create"><div class="modal">
+  <h3>新建财务账号</h3>
+  <label class="f">姓名</label><input type="text" value="陈静" style="width:100%">
+  <div class="hint">显示在上传记录的“上传人”中。</div>
+  <label class="f">用户名</label><input type="text" value="chenjing" style="width:100%">
+  <div class="hint">登录时使用，不能与已有账号重复。</div>
+  <p class="small">保存后系统生成临时密码，只显示一次。</p>
+  <div class="actions"><a class="btn" href="#" data-close>取消</a><a class="btn primary" href="?state=created">建立账号</a></div>
+</div></div>
+<div class="modal-mask" id="disable"><div class="modal">
+  <h3>停用该账号？</h3>
+  <p>停用后此人不能再登录本工具；已有的上传记录保留。之后可以重新启用。</p>
+  <div class="actions"><a class="btn" href="#" data-close>取消</a><a class="btn danger" href="admin-users.html">停用</a></div>
+</div></div>
+<script src="app.js"></script>
+</body></html>

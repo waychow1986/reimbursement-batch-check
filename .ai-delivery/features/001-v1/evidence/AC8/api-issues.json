@@ -1,0 +1,303 @@
+{
+  "items": [
+    {
+      "rowNumber": 2,
+      "cells": {
+        "类别": "无类别",
+        "部门": "财务部",
+        "金额": "10",
+        "报销人": "张三",
+        "发票号码": "vmx69kijv-H1",
+        "报销日期": "2026-11-05"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [
+            {
+              "fileName": "AC8-历史1.xlsx",
+              "uploadId": "02e5e881-d36e-4f27-b102-db8a48a28834",
+              "rowNumbers": [
+                2
+              ],
+              "uploadedAt": "2026-12-02T23:11:39+08:00"
+            },
+            {
+              "fileName": "AC8-历史2.xlsx",
+              "uploadId": "262b6bf2-78f0-4610-96f7-6c7913c30a6c",
+              "rowNumbers": [
+                2
+              ],
+              "uploadedAt": "2026-12-02T23:11:40+08:00"
+            }
+          ],
+          "message": "与上传「AC8-历史1.xlsx」（2026-12-02 23:11）第 2 行重复；与上传「AC8-历史2.xlsx」（2026-12-02 23:11）第 2 行重复",
+          "sameFileRows": []
+        },
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“无类别”没有设置上限，无法判断金额是否超限",
+          "category": "无类别",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 3,
+      "cells": {
+        "类别": "无类别",
+        "部门": "财务部",
+        "金额": "10",
+        "报销人": "张三",
+        "发票号码": "vmx69kijv- H2",
+        "报销日期": "2026-11-05"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [
+            {
+              "fileName": "AC8-历史1.xlsx",
+              "uploadId": "02e5e881-d36e-4f27-b102-db8a48a28834",
+              "rowNumbers": [
+                3
+              ],
+              "uploadedAt": "2026-12-02T23:11:39+08:00"
+            }
+          ],
+          "message": "与上传「AC8-历史1.xlsx」（2026-12-02 23:11）第 3 行重复",
+          "sameFileRows": []
+        },
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“无类别”没有设置上限，无法判断金额是否超限",
+          "category": "无类别",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 4,
+      "cells": {
+        "类别": "无类别",
+        "部门": "财务部",
+        "金额": "10",
+        "报销人": "张三",
+        "发票号码": "vmx69kijv-F1",
+        "报销日期": "2026-11-05"
+      },
+      "issues": [
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“无类别”没有设置上限，无法判断金额是否超限",
+          "category": "无类别",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 5,
+      "cells": {
+        "类别": "无类别",
+        "部门": "财务部",
+        "金额": "10",
+        "报销人": "张三",
+        "发票号码": "vmx69kijv-NEW",
+        "报销日期": "2026-11-05"
+      },
+      "issues": [
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“无类别”没有设置上限，无法判断金额是否超限",
+          "category": "无类别",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 6,
+      "cells": {
+        "类别": "无类别",
+        "部门": "财务部",
+        "金额": "10",
+        "报销人": "张三",
+        "发票号码": "vmx69kijv-NEW2",
+        "报销日期": "2026-11-05"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 7 行重复",
+          "sameFileRows": [
+            7
+          ]
+        },
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“无类别”没有设置上限，无法判断金额是否超限",
+          "category": "无类别",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 7,
+      "cells": {
+        "类别": "无类别",
+        "部门": "财务部",
+        "金额": "10",
+        "报销人": "张三",
+        "发票号码": "vmx69kijv-NEW2",
+        "报销日期": "2026-11-05"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [],
+          "message": "与本表格第 6 行重复",
+          "sameFileRows": [
+            6
+          ]
+        },
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“无类别”没有设置上限，无法判断金额是否超限",
+          "category": "无类别",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 8,
+      "cells": {
+        "类别": "无类别",
+        "部门": "财务部",
+        "金额": "10",
+        "报销人": "张三",
+        "发票号码": "vmx69kijv-H9",
+        "报销日期": "2026-11-05"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [
+            {
+              "fileName": "AC8-历史2.xlsx",
+              "uploadId": "262b6bf2-78f0-4610-96f7-6c7913c30a6c",
+              "rowNumbers": [
+                3
+              ],
+              "uploadedAt": "2026-12-02T23:11:40+08:00"
+            }
+          ],
+          "message": "与本表格第 9 行重复；并与上传「AC8-历史2.xlsx」（2026-12-02 23:11）第 3 行重复",
+          "sameFileRows": [
+            9
+          ]
+        },
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“无类别”没有设置上限，无法判断金额是否超限",
+          "category": "无类别",
+          "similarCategories": []
+        }
+      ]
+    },
+    {
+      "rowNumber": 9,
+      "cells": {
+        "类别": "无类别",
+        "部门": "财务部",
+        "金额": "10",
+        "报销人": "张三",
+        "发票号码": "vmx69kijv-H9",
+        "报销日期": "2026-11-05"
+      },
+      "issues": [
+        {
+          "type": "DUPLICATE_INVOICE",
+          "title": "发票号码重复",
+          "columns": [
+            "发票号码"
+          ],
+          "history": [
+            {
+              "fileName": "AC8-历史2.xlsx",
+              "uploadId": "262b6bf2-78f0-4610-96f7-6c7913c30a6c",
+              "rowNumbers": [
+                3
+              ],
+              "uploadedAt": "2026-12-02T23:11:40+08:00"
+            }
+          ],
+          "message": "与本表格第 8 行重复；并与上传「AC8-历史2.xlsx」（2026-12-02 23:11）第 3 行重复",
+          "sameFileRows": [
+            8
+          ]
+        },
+        {
+          "type": "NO_LIMIT",
+          "title": "类别未设置上限",
+          "columns": [
+            "类别"
+          ],
+          "message": "“无类别”没有设置上限，无法判断金额是否超限",
+          "category": "无类别",
+          "similarCategories": []
+        }
+      ]
+    }
+  ],
+  "total": 8,
+  "page": 1,
+  "pageSize": 500
+}

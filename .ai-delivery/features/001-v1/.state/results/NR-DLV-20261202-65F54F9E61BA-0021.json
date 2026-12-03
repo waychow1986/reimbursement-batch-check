@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "已修复核验退回的 LF-003/006/008/011/012。根因一：窄屏样式把数据表格固定为最小宽 880 px，靠横向滚动显示；现在宽度 ≤720 px 时每行竖排成一张卡片，每项前写列名。根因二：结果页跳过了数量为 0 的问题类型；现在按规格固定显示“全部”和七类问题，各带数量。先写了复现用的端到端用例 e2e/tests/layout.spec.ts（6 项），修改前在本机全新 schema 上 6 项全部失败，修改后 6 项通过（约 4 秒，连续两次）。另外运行了：npm run lint 与 npm run build 通过；npm test 65 项通过（约 1 秒）；npm run test:integration 51 项通过（约 11 秒）。既有端到端用例按规则未在本会话运行，也未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "public/style.css",
+    "public/common.js",
+    "public/js/result.js",
+    "eslint.config.mjs",
+    "e2e/tests/layout.spec.ts",
+    ".ai-delivery/features/001-v1/reports/implementation.md",
+    ".ai-delivery/features/001-v1/reports/screenshots/LF-003.png",
+    ".ai-delivery/features/001-v1/reports/screenshots/LF-006.png",
+    ".ai-delivery/features/001-v1/reports/screenshots/LF-008.png",
+    ".ai-delivery/features/001-v1/reports/screenshots/LF-011.png",
+    ".ai-delivery/features/001-v1/reports/screenshots/LF-012.png"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "web",
+      "description": "报销明细核对：Web 页面、JSON 接口与后台核对（同一进程内的 worker 线程按队列逐份处理上传）。",
+      "build": { "context": ".", "file": "Dockerfile" },
+      "port": 8080,
+      "healthPath": "/healthz",
+      "exposed": true
+    }
+  ],
+  "testIdentities": [],
+  "operations": {
+    "errorLogRules": [
+      {
+        "name": "app-error-log",
+        "kind": "structured",
+        "field": "level",
+        "values": [ "error", "fatal" ],
+        "messageField": "msg",
+        "severity": "high"
+      },
+      {
+        "name": "upload-processing-crashed",
+        "kind": "structured",
+        "field": "event",
+        "values": [ "upload.processing_crashed" ],
+        "messageField": "msg",
+        "severity": "high"
+      },
+      {
+        "name": "login-lockouts",
+        "kind": "structured",
+        "field": "event",
+        "values": [ "auth.account_locked" ],
+        "messageField": "msg",
+        "severity": "low",
+        "threshold": { "windowMinutes": 15, "count": 10 }
+      }
+    ]
+  }
+}

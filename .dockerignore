@@ -1,0 +1,9 @@
+node_modules
+dist
+e2e
+test
+.git
+.ai-delivery
+docs
+scripts
+coverage

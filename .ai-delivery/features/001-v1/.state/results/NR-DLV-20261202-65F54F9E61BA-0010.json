@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按已确认意图第 3 版与已批准原型第 2 轮（12 条规则已定）写出产品规格：59 条功能需求、AC1–AC19 覆盖表、12 个观感检查点、11 条假设，无待决定问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/001-v1/spec.md"]
+}

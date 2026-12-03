@@ -1,0 +1,85 @@
+账号 vmx69ej0q-rules；新增上限 R差旅费-vmx69ej0q=2000.00（201）、R餐费-vmx69ej0q=300.50（201）；核对月份选 2026-11
+预期（行号: 说明 → 问题）：
+2: 金额等于上限 2000 → 无问题
+3: 金额 2000.01 超上限 → OVER_LIMIT
+4: 餐费 300.5 等于上限 → 无问题
+5: 餐费 300.51 超上限 → OVER_LIMIT
+6: 餐费 0.01 → 无问题
+7: 类别首尾空格 → 无问题
+8: 类别写成相近名称 → NO_LIMIT
+9: 类别未设置 → NO_LIMIT
+10: 日期 2026-10-31 → DATE_NOT_IN_MONTH
+11: 日期 2026-12-01 → DATE_NOT_IN_MONTH
+12: 日期 2026-11-30 → 无问题
+13: 日期 2026-11-01 → 无问题
+14: 日期 2026-11-31 不存在 → DATE_INVALID
+15: 日期 2026/11/5 → 无问题
+16: 日期 2026年11月6日 → 无问题
+17: 缺部门 → MISSING_REQUIRED:部门
+18: 缺报销人和发票号码 → MISSING_REQUIRED:报销人,发票号码
+19: 事由为空 → 无问题
+20: 类别为空 → MISSING_REQUIRED:类别
+21: 金额为空 → MISSING_REQUIRED:金额
+22: 日期为空 → MISSING_REQUIRED:报销日期
+23: 部门只有空格 → MISSING_REQUIRED:部门
+24: 金额 abc → AMOUNT_INVALID
+25: 金额 -5 → AMOUNT_INVALID
+26: 金额 0 → AMOUNT_INVALID
+27: 金额文字 1,500.00 → 无问题
+28: 重复1-a → DUPLICATE_INVOICE
+29: 重复1-b → DUPLICATE_INVOICE
+30: 重复1-c 带空格 → DUPLICATE_INVOICE
+31: 重复2-a → DUPLICATE_INVOICE
+32: 重复2-b+超上限+不在本月 → DUPLICATE_INVOICE、OVER_LIMIT、DATE_NOT_IN_MONTH
+33: 缺部门+日期无效+金额无效 → DATE_INVALID、MISSING_REQUIRED:部门、AMOUNT_INVALID
+34: 完全空白行 → 跳过不计
+35: 空白行之后的正常行 → 无问题
+36: Excel 日期单元格 2026-11-15 → 无问题
+37: 发票号码为数字单元格 → DUPLICATE_INVOICE
+38: 发票号码为同值文字 → DUPLICATE_INVOICE
+39: 与本表无关的正常行 → 无问题
+预期总行数 37，问题行 24，通过 13
+上传 id=b9a849e5-1e86-4fba-a3b5-68cb38c5f576；停留在结果页，状态自动变为“已完成”。
+实际：总行数 37，问题行 24，issueCounts={"DUPLICATE_INVOICE":7,"OVER_LIMIT":3,"NO_LIMIT":2,"DATE_NOT_IN_MONTH":3,"DATE_INVALID":2,"MISSING_REQUIRED":7,"AMOUNT_INVALID":4}
+一致 行2 金额等于上限 2000：预期[] 实际[] 
+一致 行3 金额 2000.01 超上限：预期[OVER_LIMIT] 实际[OVER_LIMIT] 金额超过类别上限:金额 2,000.01 元，R差旅费-vmx69ej0q上限 2,000.00 元
+一致 行4 餐费 300.5 等于上限：预期[] 实际[] 
+一致 行5 餐费 300.51 超上限：预期[OVER_LIMIT] 实际[OVER_LIMIT] 金额超过类别上限:金额 300.51 元，R餐费-vmx69ej0q上限 300.50 元
+一致 行6 餐费 0.01：预期[] 实际[] 
+一致 行7 类别首尾空格：预期[] 实际[] 
+一致 行8 类别写成相近名称：预期[NO_LIMIT] 实际[NO_LIMIT] 类别未设置上限:“R差旅-vmx69ej0q”没有设置上限，无法判断金额是否超限
+一致 行9 类别未设置：预期[NO_LIMIT] 实际[NO_LIMIT] 类别未设置上限:“办公用品X-vmx69ej0q”没有设置上限，无法判断金额是否超限
+一致 行10 日期 2026-10-31：预期[DATE_NOT_IN_MONTH] 实际[DATE_NOT_IN_MONTH] 日期不在本月:报销日期 2026-10-31 不在核对月份 2026 年 11 月内
+一致 行11 日期 2026-12-01：预期[DATE_NOT_IN_MONTH] 实际[DATE_NOT_IN_MONTH] 日期不在本月:报销日期 2026-12-01 不在核对月份 2026 年 11 月内
+一致 行12 日期 2026-11-30：预期[] 实际[] 
+一致 行13 日期 2026-11-01：预期[] 实际[] 
+一致 行14 日期 2026-11-31 不存在：预期[DATE_INVALID] 实际[DATE_INVALID] 日期无法识别:“2026-11-31”不是有效日期
+一致 行15 日期 2026/11/5：预期[] 实际[] 
+一致 行16 日期 2026年11月6日：预期[] 实际[] 
+一致 行17 缺部门：预期[MISSING_REQUIRED:部门] 实际[MISSING_REQUIRED:部门] 必填项缺失:缺少：部门
+一致 行18 缺报销人和发票号码：预期[MISSING_REQUIRED:报销人,发票号码] 实际[MISSING_REQUIRED:报销人,发票号码] 必填项缺失:缺少：报销人、发票号码
+一致 行19 事由为空：预期[] 实际[] 
+一致 行20 类别为空：预期[MISSING_REQUIRED:类别] 实际[MISSING_REQUIRED:类别] 必填项缺失:缺少：类别
+一致 行21 金额为空：预期[MISSING_REQUIRED:金额] 实际[MISSING_REQUIRED:金额] 必填项缺失:缺少：金额
+一致 行22 日期为空：预期[MISSING_REQUIRED:报销日期] 实际[MISSING_REQUIRED:报销日期] 必填项缺失:缺少：报销日期
+一致 行23 部门只有空格：预期[MISSING_REQUIRED:部门] 实际[MISSING_REQUIRED:部门] 必填项缺失:缺少：部门
+一致 行24 金额 abc：预期[AMOUNT_INVALID] 实际[AMOUNT_INVALID] 金额无法识别:“abc”不是有效金额，金额须为大于 0 的数字
+一致 行25 金额 -5：预期[AMOUNT_INVALID] 实际[AMOUNT_INVALID] 金额无法识别:“-5”不是有效金额，金额须为大于 0 的数字
+一致 行26 金额 0：预期[AMOUNT_INVALID] 实际[AMOUNT_INVALID] 金额无法识别:“0”不是有效金额，金额须为大于 0 的数字
+一致 行27 金额文字 1,500.00：预期[] 实际[] 
+一致 行28 重复1-a：预期[DUPLICATE_INVOICE] 实际[DUPLICATE_INVOICE] 发票号码重复:与本表格第 29 行、第 30 行重复
+一致 行29 重复1-b：预期[DUPLICATE_INVOICE] 实际[DUPLICATE_INVOICE] 发票号码重复:与本表格第 28 行、第 30 行重复
+一致 行30 重复1-c 带空格：预期[DUPLICATE_INVOICE] 实际[DUPLICATE_INVOICE] 发票号码重复:与本表格第 28 行、第 29 行重复
+一致 行31 重复2-a：预期[DUPLICATE_INVOICE] 实际[DUPLICATE_INVOICE] 发票号码重复:与本表格第 32 行重复
+一致 行32 重复2-b+超上限+不在本月：预期[DUPLICATE_INVOICE、OVER_LIMIT、DATE_NOT_IN_MONTH] 实际[DUPLICATE_INVOICE、OVER_LIMIT、DATE_NOT_IN_MONTH] 发票号码重复:与本表格第 31 行重复 | 金额超过类别上限:金额 5,000.00 元，R差旅费-vmx69ej0q上限 2,000.00 元 | 日期不在本月:报销日期 2026-12-05 不在核对月份 2026 年 11 月内
+一致 行33 缺部门+日期无效+金额无效：预期[DATE_INVALID、MISSING_REQUIRED:部门、AMOUNT_INVALID] 实际[DATE_INVALID、MISSING_REQUIRED:部门、AMOUNT_INVALID] 日期无法识别:“2026-13-01”不是有效日期 | 必填项缺失:缺少：部门 | 金额无法识别:“xyz”不是有效金额，金额须为大于 0 的数字
+一致 行35 空白行之后的正常行：预期[] 实际[] 
+一致 行36 Excel 日期单元格 2026-11-15：预期[] 实际[] 
+一致 行37 发票号码为数字单元格：预期[DUPLICATE_INVOICE] 实际[DUPLICATE_INVOICE] 发票号码重复:与本表格第 38 行重复
+一致 行38 发票号码为同值文字：预期[DUPLICATE_INVOICE] 实际[DUPLICATE_INVOICE] 发票号码重复:与本表格第 37 行重复
+一致 行39 与本表无关的正常行：预期[] 实际[] 
+不一致行：无
+页面问题行表共 24 行（全文见 ui-problem-rows.txt）
+筛选按钮：全部 24 行 / 发票号码重复 7 / 金额超过类别上限 3 / 类别未设置上限 2 / 日期不在本月 3 / 日期无法识别 2 / 必填项缺失 7 / 金额无法识别 4
+点“发票号码重复”筛选后行：7 行：28 财务部 张三 2026-11-10 R差旅费-vmx69ej0q vmx69ej0q-DUP1 100.00 发票 || 29 财务部 张三 2026-11-10 R差旅费-vmx69ej0q vmx69ej0q-DUP1 100.00 发票 || 30 财务部 张三 2026-11-10 R差旅费-vmx69ej0q vmx69ej0q- DUP 1 100.00  || 31 财务部 张三 2026-11-10 R差旅费-vmx69ej0q vmx69ej0q-DUP2 100.00 发票 || 32 财务部 张三 2026-12-05 R差旅费-vmx69ej0q vmx69ej0q-DUP2 5,000.00  || 37 财务部 张三 2026-11-10 R差旅费-vmx69ej0q 915438307 100.00 发票号码重复与 || 38 财务部 张三 2026-11-10 R差旅费-vmx69ej0q 915438307 100.00 发票号码重复与
+390 宽度横向尺寸 {"sw":390,"cw":390}
