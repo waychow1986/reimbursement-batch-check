@@ -1,0 +1,394 @@
+{
+ "summary": {
+  "avgNonexistent": 45.88947009999997,
+  "avgWrongPw": 45.708294300000055,
+  "diff": 0.18117579999991307,
+  "limit10pctOfSlower": 4.588947009999997,
+  "avgCorrect": 47.42599234999982,
+  "allFailStatuses": [
+   "401 {\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  ]
+ },
+ "rows": [
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx0",
+   "status": 401,
+   "ms": "45.8",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t0",
+   "status": 401,
+   "ms": "47.8",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx0",
+   "status": 401,
+   "ms": "46.5",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t0",
+   "status": 401,
+   "ms": "45.8",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx0",
+   "status": 401,
+   "ms": "46.8",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t0",
+   "status": 401,
+   "ms": "45.5",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx0",
+   "status": 401,
+   "ms": "46.2",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t0",
+   "status": 401,
+   "ms": "45.7",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx1",
+   "status": 401,
+   "ms": "46.3",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t1",
+   "status": 401,
+   "ms": "45.3",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx1",
+   "status": 401,
+   "ms": "45.7",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t1",
+   "status": 401,
+   "ms": "45.7",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx1",
+   "status": 401,
+   "ms": "45.7",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t1",
+   "status": 401,
+   "ms": "45.6",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx1",
+   "status": 401,
+   "ms": "45.3",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t1",
+   "status": 401,
+   "ms": "45.7",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx2",
+   "status": 401,
+   "ms": "46.2",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t2",
+   "status": 401,
+   "ms": "45.0",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx2",
+   "status": 401,
+   "ms": "45.4",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t2",
+   "status": 401,
+   "ms": "44.8",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx2",
+   "status": 401,
+   "ms": "44.9",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t2",
+   "status": 401,
+   "ms": "45.4",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx2",
+   "status": 401,
+   "ms": "46.0",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t2",
+   "status": 401,
+   "ms": "48.1",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx3",
+   "status": 401,
+   "ms": "45.8",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t3",
+   "status": 401,
+   "ms": "46.1",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx3",
+   "status": 401,
+   "ms": "46.4",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t3",
+   "status": 401,
+   "ms": "45.0",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx3",
+   "status": 401,
+   "ms": "46.3",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t3",
+   "status": 401,
+   "ms": "44.9",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx3",
+   "status": 401,
+   "ms": "45.6",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t3",
+   "status": 401,
+   "ms": "44.3",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx4",
+   "status": 401,
+   "ms": "45.4",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t4",
+   "status": 401,
+   "ms": "46.2",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx4",
+   "status": 401,
+   "ms": "46.5",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t4",
+   "status": 401,
+   "ms": "45.3",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx4",
+   "status": 401,
+   "ms": "45.3",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t4",
+   "status": 401,
+   "ms": "46.0",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "nonexistent",
+   "user": "vt34282-nx4",
+   "status": 401,
+   "ms": "45.5",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "wrongpw",
+   "user": "vt34282-t4",
+   "status": 401,
+   "ms": "46.1",
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.3"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.1"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "49.9"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "46.9"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.4"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "46.6"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.1"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.1"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "48.0"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "46.5"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "46.9"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "48.8"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.9"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "46.6"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "46.9"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "46.7"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.5"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.1"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "47.9"
+  },
+  {
+   "kind": "correct",
+   "status": 200,
+   "ms": "48.3"
+  }
+ ]
+}

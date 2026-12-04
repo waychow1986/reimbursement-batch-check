@@ -1,0 +1,29 @@
+[
+ {
+  "shot": "ac9-disabled-correct-pw",
+  "status": 403,
+  "url": "/login",
+  "msg": [
+   "该账号已停用，请联系管理员。"
+  ]
+ },
+ {
+  "shot": "ac9-disabled-wrong-pw",
+  "status": 401,
+  "url": "/login",
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "shot": "ac9-correct-login",
+  "status": 200,
+  "url": "/",
+  "msg": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ }
+]

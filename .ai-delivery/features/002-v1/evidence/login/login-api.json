@@ -1,0 +1,122 @@
+{
+ "run": "vl64261",
+ "steps": [
+  {
+   "step": "AC6 nonexistent wrong",
+   "at": "2026-12-04T06:04:22.633Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC6 real1 wrong pw",
+   "at": "2026-12-04T06:04:22.680Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 ghost2 fail #1 upper",
+   "at": "2026-12-04T06:04:22.725Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 ghost2 fail #2 lower",
+   "at": "2026-12-04T06:04:22.771Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 ghost2 fail #3 upper",
+   "at": "2026-12-04T06:04:22.818Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 ghost2 fail #4 lower",
+   "at": "2026-12-04T06:04:22.864Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 ghost2 fail #5 upper",
+   "at": "2026-12-04T06:04:22.909Z",
+   "status": 423,
+   "body": "{\"error\":{\"code\":\"ACCOUNT_LOCKED\",\"message\":\"连续 5 次密码错误，账号已锁定 15 分钟\",\"details\":{\"lockedUntil\":\"2026-12-04T06:19:22.904Z\"}}}"
+  },
+  {
+   "step": "AC8 ghost2 6th other pw",
+   "at": "2026-12-04T06:04:22.913Z",
+   "status": 423,
+   "body": "{\"error\":{\"code\":\"ACCOUNT_LOCKED\",\"message\":\"连续 5 次密码错误，账号已锁定 15 分钟\",\"details\":{\"lockedUntil\":\"2026-12-04T06:19:22.904Z\"}}}"
+  },
+  {
+   "step": "AC8 real2 fail #1",
+   "at": "2026-12-04T06:04:22.958Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 real2 fail #2",
+   "at": "2026-12-04T06:04:23.008Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 real2 fail #3",
+   "at": "2026-12-04T06:04:23.054Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 real2 fail #4",
+   "at": "2026-12-04T06:04:23.101Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "AC8 real2 fail #5",
+   "at": "2026-12-04T06:04:23.147Z",
+   "status": 423,
+   "body": "{\"error\":{\"code\":\"ACCOUNT_LOCKED\",\"message\":\"连续 5 次密码错误，账号已锁定 15 分钟\",\"details\":{\"lockedUntil\":\"2026-12-04T06:19:23.142Z\"}}}"
+  },
+  {
+   "step": "AC8 real2 6th correct pw while locked",
+   "at": "2026-12-04T06:04:23.150Z",
+   "status": 423,
+   "body": "{\"error\":{\"code\":\"ACCOUNT_LOCKED\",\"message\":\"连续 5 次密码错误，账号已锁定 15 分钟\",\"details\":{\"lockedUntil\":\"2026-12-04T06:19:23.142Z\"}}}"
+  },
+  {
+   "step": "AC9 real1 correct",
+   "at": "2026-12-04T06:04:23.198Z",
+   "status": 200,
+   "body": "{\"user\":{\"id\":\"1c815b6f-82cf-4c34-8ee8-d153401eb7a2\",\"username\":\"vl64261-real1\",\"displayName\":\"核验real1\",\"role\":\"finance\",\"mustChangePassword\":false}}"
+  },
+  {
+   "step": "admin disable vl64261-dis",
+   "status": 200
+  },
+  {
+   "step": "AC9 disabled correct pw",
+   "at": "2026-12-04T06:04:23.252Z",
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"ACCOUNT_DISABLED\",\"message\":\"该账号已停用，请联系管理员\"}}"
+  },
+  {
+   "step": "AC9 disabled wrong pw",
+   "at": "2026-12-04T06:04:23.298Z",
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+  },
+  {
+   "step": "FR-023 empty pw",
+   "at": "2026-12-04T06:04:23.300Z",
+   "status": 400,
+   "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"请输入用户名和密码\",\"details\":{\"fields\":{\"password\":\"REQUIRED\"}}}}"
+  }
+ ],
+ "accounts": {
+  "real1": "vl64261-real1",
+  "real2": "vl64261-real2",
+  "disabled": "vl64261-dis"
+ }
+}

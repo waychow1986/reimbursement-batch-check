@@ -1,0 +1,16 @@
+[
+ {
+  "at": "2026-12-04T06:19:32.718Z",
+  "lockedUntil": "2026-12-04T06:19:22.904Z / 06:19:23.142Z"
+ },
+ {
+  "step": "ghost2 after 15 min, wrong pw",
+  "status": 401,
+  "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码不正确\"}}"
+ },
+ {
+  "step": "real2 after 15 min, correct pw",
+  "status": 200,
+  "body": "{\"user\":{\"id\":\"8d611544-1e66-4399-91ad-597733a21260\",\"username\":\"vl64261-real2\",\"displayName\":\"核验real2\",\"role\":\"finance\""
+ }
+]

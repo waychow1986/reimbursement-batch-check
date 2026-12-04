@@ -1,0 +1,1049 @@
+{
+ "run": "vc4529",
+ "iid": "35724277-0158-46ef-b322-d3a0ea283825",
+ "queued": [
+  "675a92dc-75e8-4b44-addf-ce673c8b2f39",
+  "ff1bea0e-a3b7-430b-bbb9-ab360b79f423",
+  "de499f5b-627d-4a6d-9023-fa542264e841"
+ ],
+ "resumed": {
+  "ms": 8802,
+  "status": "processing",
+  "processed_rows": 540,
+  "total_rows": 5000,
+  "attempts": 1,
+  "started_at": "2026-12-04T06:08:50.038Z",
+  "finished_at": null
+ },
+ "final": [
+  {
+   "id": "35724277-0158-46ef-b322-d3a0ea283825",
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": "2026-12-04T06:09:15.770Z"
+  },
+  {
+   "id": "675a92dc-75e8-4b44-addf-ce673c8b2f39",
+   "status": "completed",
+   "processed_rows": 1,
+   "total_rows": 1,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:09:15.784Z",
+   "finished_at": "2026-12-04T06:09:15.824Z"
+  },
+  {
+   "id": "ff1bea0e-a3b7-430b-bbb9-ab360b79f423",
+   "status": "completed",
+   "processed_rows": 1,
+   "total_rows": 1,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:09:15.829Z",
+   "finished_at": "2026-12-04T06:09:15.859Z"
+  },
+  {
+   "id": "de499f5b-627d-4a6d-9023-fa542264e841",
+   "status": "completed",
+   "processed_rows": 1,
+   "total_rows": 1,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:09:15.864Z",
+   "finished_at": "2026-12-04T06:09:15.892Z"
+  }
+ ],
+ "samples": [
+  {
+   "ms": 2,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 253,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 504,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 756,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 1007,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 1259,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 1510,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 1762,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 2013,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 2265,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 2516,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 2768,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 3019,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 3271,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 3522,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 3774,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 4025,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 4276,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 4528,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 4779,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 5032,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 5283,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 5534,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 5786,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 6037,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 6289,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 6540,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 6791,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 7043,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 7294,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 7546,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 7797,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 8048,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 8300,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 8551,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 8802,
+   "status": "processing",
+   "processed_rows": 540,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 9054,
+   "status": "processing",
+   "processed_rows": 540,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 9305,
+   "status": "processing",
+   "processed_rows": 720,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 9557,
+   "status": "processing",
+   "processed_rows": 720,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 9808,
+   "status": "processing",
+   "processed_rows": 900,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 10060,
+   "status": "processing",
+   "processed_rows": 900,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 10311,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 10562,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 10814,
+   "status": "processing",
+   "processed_rows": 1260,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 11065,
+   "status": "processing",
+   "processed_rows": 1260,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 11317,
+   "status": "processing",
+   "processed_rows": 1260,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 11568,
+   "status": "processing",
+   "processed_rows": 1440,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 11819,
+   "status": "processing",
+   "processed_rows": 1440,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 12071,
+   "status": "processing",
+   "processed_rows": 1620,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 12322,
+   "status": "processing",
+   "processed_rows": 1620,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 12574,
+   "status": "processing",
+   "processed_rows": 1800,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 12825,
+   "status": "processing",
+   "processed_rows": 1800,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 13076,
+   "status": "processing",
+   "processed_rows": 1980,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 13328,
+   "status": "processing",
+   "processed_rows": 1980,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 13579,
+   "status": "processing",
+   "processed_rows": 2160,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 13831,
+   "status": "processing",
+   "processed_rows": 2160,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 14082,
+   "status": "processing",
+   "processed_rows": 2160,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 14333,
+   "status": "processing",
+   "processed_rows": 2340,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 14585,
+   "status": "processing",
+   "processed_rows": 2340,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 14836,
+   "status": "processing",
+   "processed_rows": 2520,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 15088,
+   "status": "processing",
+   "processed_rows": 2520,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 15339,
+   "status": "processing",
+   "processed_rows": 2700,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 15591,
+   "status": "processing",
+   "processed_rows": 2700,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 15842,
+   "status": "processing",
+   "processed_rows": 2880,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 16093,
+   "status": "processing",
+   "processed_rows": 2880,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 16345,
+   "status": "processing",
+   "processed_rows": 2880,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 16596,
+   "status": "processing",
+   "processed_rows": 3060,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 16848,
+   "status": "processing",
+   "processed_rows": 3060,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 17099,
+   "status": "processing",
+   "processed_rows": 3240,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 17350,
+   "status": "processing",
+   "processed_rows": 3240,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 17602,
+   "status": "processing",
+   "processed_rows": 3420,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 17853,
+   "status": "processing",
+   "processed_rows": 3420,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 18104,
+   "status": "processing",
+   "processed_rows": 3600,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 18355,
+   "status": "processing",
+   "processed_rows": 3600,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 18607,
+   "status": "processing",
+   "processed_rows": 3780,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 18858,
+   "status": "processing",
+   "processed_rows": 3780,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 19109,
+   "status": "processing",
+   "processed_rows": 3780,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 19360,
+   "status": "processing",
+   "processed_rows": 3960,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 19612,
+   "status": "processing",
+   "processed_rows": 3960,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 19863,
+   "status": "processing",
+   "processed_rows": 4140,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 20114,
+   "status": "processing",
+   "processed_rows": 4140,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 20365,
+   "status": "processing",
+   "processed_rows": 4320,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 20617,
+   "status": "processing",
+   "processed_rows": 4320,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 20868,
+   "status": "processing",
+   "processed_rows": 4500,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 21120,
+   "status": "processing",
+   "processed_rows": 4500,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 21371,
+   "status": "processing",
+   "processed_rows": 4680,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 21622,
+   "status": "processing",
+   "processed_rows": 4680,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 21874,
+   "status": "processing",
+   "processed_rows": 4680,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 22125,
+   "status": "processing",
+   "processed_rows": 4860,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 22376,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 22628,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 22879,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 23130,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 23382,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 23632,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 23884,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "ms": 24135,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": "2026-12-04T06:09:15.770Z"
+  }
+ ],
+ "log": [
+  {
+   "t": "2026-12-04T06:08:51.814Z",
+   "m": "terminated all app connections",
+   "killed": [
+    {
+     "application_name": "rbc-worker",
+     "ok": true
+    },
+    {
+     "application_name": "rbc-worker-lock",
+     "ok": true
+    },
+    {
+     "application_name": "rbc-web",
+     "ok": true
+    }
+   ],
+   "before": [
+    {
+     "application_name": "rbc-verify-inject",
+     "count": "1"
+    },
+    {
+     "application_name": "rbc-web",
+     "count": "1"
+    },
+    {
+     "application_name": "rbc-worker",
+     "count": "1"
+    },
+    {
+     "application_name": "rbc-worker-lock",
+     "count": "1"
+    }
+   ],
+   "s0": {
+    "status": "processing",
+    "processed_rows": 360,
+    "total_rows": 5000,
+    "attempts": 0,
+    "started_at": "2026-12-04T06:08:50.038Z",
+    "finished_at": null
+   }
+  },
+  {
+   "t": "2026-12-04T06:09:00.615Z",
+   "m": "resumed/ended",
+   "ms": 8802,
+   "status": "processing",
+   "processed_rows": 540,
+   "total_rows": 5000,
+   "attempts": 1,
+   "started_at": "2026-12-04T06:08:50.038Z",
+   "finished_at": null
+  },
+  {
+   "t": "2026-12-04T06:09:16.002Z",
+   "m": "final",
+   "fin": [
+    {
+     "id": "35724277-0158-46ef-b322-d3a0ea283825",
+     "status": "completed",
+     "processed_rows": 5000,
+     "total_rows": 5000,
+     "attempts": 1,
+     "started_at": "2026-12-04T06:08:50.038Z",
+     "finished_at": "2026-12-04T06:09:15.770Z"
+    },
+    {
+     "id": "675a92dc-75e8-4b44-addf-ce673c8b2f39",
+     "status": "completed",
+     "processed_rows": 1,
+     "total_rows": 1,
+     "attempts": 0,
+     "started_at": "2026-12-04T06:09:15.784Z",
+     "finished_at": "2026-12-04T06:09:15.824Z"
+    },
+    {
+     "id": "ff1bea0e-a3b7-430b-bbb9-ab360b79f423",
+     "status": "completed",
+     "processed_rows": 1,
+     "total_rows": 1,
+     "attempts": 0,
+     "started_at": "2026-12-04T06:09:15.829Z",
+     "finished_at": "2026-12-04T06:09:15.859Z"
+    },
+    {
+     "id": "de499f5b-627d-4a6d-9023-fa542264e841",
+     "status": "completed",
+     "processed_rows": 1,
+     "total_rows": 1,
+     "attempts": 0,
+     "started_at": "2026-12-04T06:09:15.864Z",
+     "finished_at": "2026-12-04T06:09:15.892Z"
+    }
+   ],
+   "after": [
+    {
+     "application_name": "rbc-verify-inject",
+     "count": "1"
+    },
+    {
+     "application_name": "rbc-web",
+     "count": "1"
+    },
+    {
+     "application_name": "rbc-worker",
+     "count": "1"
+    },
+    {
+     "application_name": "rbc-worker-lock",
+     "count": "1"
+    }
+   ],
+   "health": 200
+  }
+ ]
+}

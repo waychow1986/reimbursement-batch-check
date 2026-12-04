@@ -1,0 +1,3031 @@
+{
+ "run": "vp4615",
+ "id": "136f96f5-0616-42db-a7fb-318bbf1c75f5",
+ "qid": "1e03de71-c0a2-47d4-8d16-acc32504d1d1",
+ "final": {
+  "status": "completed",
+  "totalRows": 8000,
+  "processedRows": 8000
+ },
+ "apiTrio": [
+  {
+   "detail": [
+    3060,
+    8000
+   ],
+   "listItem": [
+    3060,
+    8000
+   ],
+   "queueCurrent": {
+    "ahead": 1,
+    "current": {
+     "fileName": "vp4615_ac5_进度.xlsx",
+     "processedRows": 3060,
+     "totalRows": 8000
+    }
+   }
+  }
+ ],
+ "finalResultText": "报销明细核对\n上传核对\n上传记录\n类别上限\n核验prog（财务）\n修改密码\n退出\n上传记录 / 检查结果\nvp4615_ac5_进度.xlsx\n已完成\n⬇ 下载标注表格\n重新上传并替换这次\n上传人\n核验prog\n上传时间\n2026-12-04 14:10\n核对月份\n2026 年 11 月\n总行数（不含标题行）\n8,000\n检查时使用的类别上限\n查看当时的上限\n8,000\n总行数\n8,000\n有问题的行\n0\n通过的行\n有问题的行\n🔍\n搜索报销人或发票号码\n全部 8,000 行\n发票号码重复 296\n金额超过类别上限 0\n类别未设置上限 8,000\n日期不在本月 255\n日期无法识别 83\n必填项缺失 150\n金额无法识别 90\n\n行号为原表格中的行号（第 1 行为列标题）。一行有多个问题时全部列出，因此各类数量之和可能大于问题行数。\n完全空白的行跳过、不计入总行数；发票号码去掉所有空格后完全相同才算重复；某项必填为空时，依赖该项的检查（查重、上限、日期）不再判断。\n\n行号\t部门\t报销人\t报销日期\t类别\t发票号码\t金额（元）\t问题\n2\t部门0\t王芳\t2026-11-1\t餐饮\tvp4615-00000\t900.00\t\n类别未设置上限“餐饮”没有设置上限，无法判断金额是否超限\n\n3\t部门1\t李雷\t2026-11-2\t餐饮\tvp4615-00001\t101.00\t\n类别未设置上限“餐饮”没有设置上限，无法判断金额是否超限\n\n4\t部门2\t张伟\t2026-11-3\t其他费用\tvp4615-00002\t102.00\t\n类别未设置上限“其他费用”没有设置上限，无法判断金额是否超限\n\n5\t部门3\t陈静\t2026-10-4\t餐饮\tvp4615-00003\t103.00\t\n类别未设置上限“餐饮”没有设置上限，无法判断金额是否超限\n日期不在本月报销日期 2026-10-04 不在核对月份 2026",
+ "samples": [
+  {
+   "t": 1796364617782,
+   "db": {
+    "status": "queued",
+    "processed_rows": 0,
+    "total_rows": null
+   },
+   "res": null,
+   "queuePage": null,
+   "uploadPageTotal": null,
+   "uploadPageXY": null,
+   "histXY": null,
+   "resState": "排队中"
+  },
+  {
+   "t": 1796364618064,
+   "db": {
+    "status": "queued",
+    "processed_rows": 0,
+    "total_rows": null
+   },
+   "res": null,
+   "queuePage": null,
+   "uploadPageTotal": null,
+   "uploadPageXY": null,
+   "histXY": null,
+   "resState": "排队中"
+  },
+  {
+   "t": 1796364618318,
+   "db": {
+    "status": "processing",
+    "processed_rows": 0,
+    "total_rows": null
+   },
+   "res": null,
+   "queuePage": null,
+   "uploadPageTotal": null,
+   "uploadPageXY": null,
+   "histXY": null,
+   "resState": "排队中"
+  },
+  {
+   "t": 1796364618572,
+   "db": {
+    "status": "processing",
+    "processed_rows": 0,
+    "total_rows": null
+   },
+   "res": null,
+   "queuePage": null,
+   "uploadPageTotal": null,
+   "uploadPageXY": null,
+   "histXY": null,
+   "resState": "排队中"
+  },
+  {
+   "t": 1796364618826,
+   "db": {
+    "status": "processing",
+    "processed_rows": 0,
+    "total_rows": 8000
+   },
+   "res": null,
+   "queuePage": null,
+   "uploadPageTotal": null,
+   "uploadPageXY": null,
+   "histXY": null,
+   "resState": "排队中"
+  },
+  {
+   "t": 1796364619081,
+   "db": {
+    "status": "processing",
+    "processed_rows": 0,
+    "total_rows": 8000
+   },
+   "res": null,
+   "queuePage": null,
+   "uploadPageTotal": null,
+   "uploadPageXY": null,
+   "histXY": null,
+   "resState": "排队中"
+  },
+  {
+   "t": 1796364619336,
+   "db": {
+    "status": "processing",
+    "processed_rows": 0,
+    "total_rows": 8000
+   },
+   "res": null,
+   "queuePage": null,
+   "uploadPageTotal": null,
+   "uploadPageXY": null,
+   "histXY": null,
+   "resState": "排队中"
+  },
+  {
+   "t": 1796364619590,
+   "db": {
+    "status": "processing",
+    "processed_rows": 180,
+    "total_rows": 8000
+   },
+   "res": [
+    180,
+    8000
+   ],
+   "queuePage": null,
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    0,
+    8000
+   ],
+   "histXY": null,
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364619844,
+   "db": {
+    "status": "processing",
+    "processed_rows": 180,
+    "total_rows": 8000
+   },
+   "res": [
+    180,
+    8000
+   ],
+   "queuePage": [
+    180,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    0,
+    8000
+   ],
+   "histXY": [
+    180,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364620098,
+   "db": {
+    "status": "processing",
+    "processed_rows": 360,
+    "total_rows": 8000
+   },
+   "res": [
+    180,
+    8000
+   ],
+   "queuePage": [
+    180,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    0,
+    8000
+   ],
+   "histXY": [
+    180,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364620352,
+   "db": {
+    "status": "processing",
+    "processed_rows": 360,
+    "total_rows": 8000
+   },
+   "res": [
+    180,
+    8000
+   ],
+   "queuePage": [
+    180,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    0,
+    8000
+   ],
+   "histXY": [
+    180,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364620605,
+   "db": {
+    "status": "processing",
+    "processed_rows": 540,
+    "total_rows": 8000
+   },
+   "res": [
+    180,
+    8000
+   ],
+   "queuePage": [
+    180,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    0,
+    8000
+   ],
+   "histXY": [
+    180,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364620859,
+   "db": {
+    "status": "processing",
+    "processed_rows": 540,
+    "total_rows": 8000
+   },
+   "res": [
+    180,
+    8000
+   ],
+   "queuePage": [
+    180,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    0,
+    8000
+   ],
+   "histXY": [
+    180,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364621114,
+   "db": {
+    "status": "processing",
+    "processed_rows": 720,
+    "total_rows": 8000
+   },
+   "res": [
+    180,
+    8000
+   ],
+   "queuePage": [
+    180,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    0,
+    8000
+   ],
+   "histXY": [
+    180,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364621367,
+   "db": {
+    "status": "processing",
+    "processed_rows": 720,
+    "total_rows": 8000
+   },
+   "res": [
+    180,
+    8000
+   ],
+   "queuePage": [
+    180,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    0,
+    8000
+   ],
+   "histXY": [
+    180,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364621628,
+   "db": {
+    "status": "processing",
+    "processed_rows": 720,
+    "total_rows": 8000
+   },
+   "res": [
+    720,
+    8000
+   ],
+   "queuePage": [
+    180,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    720,
+    8000
+   ],
+   "histXY": [
+    180,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364621882,
+   "db": {
+    "status": "processing",
+    "processed_rows": 900,
+    "total_rows": 8000
+   },
+   "res": [
+    720,
+    8000
+   ],
+   "queuePage": [
+    900,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    720,
+    8000
+   ],
+   "histXY": [
+    900,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364622136,
+   "db": {
+    "status": "processing",
+    "processed_rows": 900,
+    "total_rows": 8000
+   },
+   "res": [
+    720,
+    8000
+   ],
+   "queuePage": [
+    900,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    720,
+    8000
+   ],
+   "histXY": [
+    900,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364622389,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1080,
+    "total_rows": 8000
+   },
+   "res": [
+    720,
+    8000
+   ],
+   "queuePage": [
+    900,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    720,
+    8000
+   ],
+   "histXY": [
+    900,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364622642,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1080,
+    "total_rows": 8000
+   },
+   "res": [
+    720,
+    8000
+   ],
+   "queuePage": [
+    900,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    720,
+    8000
+   ],
+   "histXY": [
+    900,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364622896,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1260,
+    "total_rows": 8000
+   },
+   "res": [
+    720,
+    8000
+   ],
+   "queuePage": [
+    900,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    720,
+    8000
+   ],
+   "histXY": [
+    900,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364623150,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1260,
+    "total_rows": 8000
+   },
+   "res": [
+    720,
+    8000
+   ],
+   "queuePage": [
+    900,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    720,
+    8000
+   ],
+   "histXY": [
+    900,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364623404,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1440,
+    "total_rows": 8000
+   },
+   "res": [
+    720,
+    8000
+   ],
+   "queuePage": [
+    900,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    720,
+    8000
+   ],
+   "histXY": [
+    900,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364623657,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1440,
+    "total_rows": 8000
+   },
+   "res": [
+    1440,
+    8000
+   ],
+   "queuePage": [
+    900,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1440,
+    8000
+   ],
+   "histXY": [
+    900,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364623911,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1620,
+    "total_rows": 8000
+   },
+   "res": [
+    1440,
+    8000
+   ],
+   "queuePage": [
+    1440,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1440,
+    8000
+   ],
+   "histXY": [
+    1440,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364624165,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1620,
+    "total_rows": 8000
+   },
+   "res": [
+    1440,
+    8000
+   ],
+   "queuePage": [
+    1440,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1440,
+    8000
+   ],
+   "histXY": [
+    1440,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364624418,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1620,
+    "total_rows": 8000
+   },
+   "res": [
+    1440,
+    8000
+   ],
+   "queuePage": [
+    1440,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1440,
+    8000
+   ],
+   "histXY": [
+    1440,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364624672,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1800,
+    "total_rows": 8000
+   },
+   "res": [
+    1440,
+    8000
+   ],
+   "queuePage": [
+    1440,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1440,
+    8000
+   ],
+   "histXY": [
+    1440,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364624925,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1800,
+    "total_rows": 8000
+   },
+   "res": [
+    1440,
+    8000
+   ],
+   "queuePage": [
+    1440,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1440,
+    8000
+   ],
+   "histXY": [
+    1440,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364625180,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1980,
+    "total_rows": 8000
+   },
+   "res": [
+    1440,
+    8000
+   ],
+   "queuePage": [
+    1440,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1440,
+    8000
+   ],
+   "histXY": [
+    1440,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364625434,
+   "db": {
+    "status": "processing",
+    "processed_rows": 1980,
+    "total_rows": 8000
+   },
+   "res": [
+    1440,
+    8000
+   ],
+   "queuePage": [
+    1440,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1440,
+    8000
+   ],
+   "histXY": [
+    1440,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364625688,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2160,
+    "total_rows": 8000
+   },
+   "res": [
+    2160,
+    8000
+   ],
+   "queuePage": [
+    1440,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1980,
+    8000
+   ],
+   "histXY": [
+    1440,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364625942,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2160,
+    "total_rows": 8000
+   },
+   "res": [
+    2160,
+    8000
+   ],
+   "queuePage": [
+    2160,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1980,
+    8000
+   ],
+   "histXY": [
+    2160,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364626196,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2340,
+    "total_rows": 8000
+   },
+   "res": [
+    2160,
+    8000
+   ],
+   "queuePage": [
+    2160,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1980,
+    8000
+   ],
+   "histXY": [
+    2160,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364626450,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2340,
+    "total_rows": 8000
+   },
+   "res": [
+    2160,
+    8000
+   ],
+   "queuePage": [
+    2160,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1980,
+    8000
+   ],
+   "histXY": [
+    2160,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364626703,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2520,
+    "total_rows": 8000
+   },
+   "res": [
+    2160,
+    8000
+   ],
+   "queuePage": [
+    2160,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1980,
+    8000
+   ],
+   "histXY": [
+    2160,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364626957,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2520,
+    "total_rows": 8000
+   },
+   "res": [
+    2160,
+    8000
+   ],
+   "queuePage": [
+    2160,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1980,
+    8000
+   ],
+   "histXY": [
+    2160,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364627211,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2520,
+    "total_rows": 8000
+   },
+   "res": [
+    2160,
+    8000
+   ],
+   "queuePage": [
+    2160,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1980,
+    8000
+   ],
+   "histXY": [
+    2160,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364627465,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2700,
+    "total_rows": 8000
+   },
+   "res": [
+    2160,
+    8000
+   ],
+   "queuePage": [
+    2160,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    1980,
+    8000
+   ],
+   "histXY": [
+    2160,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364627718,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2700,
+    "total_rows": 8000
+   },
+   "res": [
+    2700,
+    8000
+   ],
+   "queuePage": [
+    2700,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    2700,
+    8000
+   ],
+   "histXY": [
+    2160,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364627972,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2880,
+    "total_rows": 8000
+   },
+   "res": [
+    2700,
+    8000
+   ],
+   "queuePage": [
+    2700,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    2700,
+    8000
+   ],
+   "histXY": [
+    2880,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364628225,
+   "db": {
+    "status": "processing",
+    "processed_rows": 2880,
+    "total_rows": 8000
+   },
+   "res": [
+    2700,
+    8000
+   ],
+   "queuePage": [
+    2700,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    2700,
+    8000
+   ],
+   "histXY": [
+    2880,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364628479,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3060,
+    "total_rows": 8000
+   },
+   "res": [
+    2700,
+    8000
+   ],
+   "queuePage": [
+    2700,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    2700,
+    8000
+   ],
+   "histXY": [
+    2880,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364628897,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3240,
+    "total_rows": 8000
+   },
+   "res": [
+    2700,
+    8000
+   ],
+   "queuePage": [
+    2700,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    2700,
+    8000
+   ],
+   "histXY": [
+    2880,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364629150,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3240,
+    "total_rows": 8000
+   },
+   "res": [
+    2700,
+    8000
+   ],
+   "queuePage": [
+    2700,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    2700,
+    8000
+   ],
+   "histXY": [
+    2880,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364629403,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3240,
+    "total_rows": 8000
+   },
+   "res": [
+    2700,
+    8000
+   ],
+   "queuePage": [
+    2700,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    2700,
+    8000
+   ],
+   "histXY": [
+    2880,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364629656,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3420,
+    "total_rows": 8000
+   },
+   "res": [
+    3420,
+    8000
+   ],
+   "queuePage": [
+    2700,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3420,
+    8000
+   ],
+   "histXY": [
+    2880,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364629909,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3420,
+    "total_rows": 8000
+   },
+   "res": [
+    3420,
+    8000
+   ],
+   "queuePage": [
+    3420,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3420,
+    8000
+   ],
+   "histXY": [
+    3420,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364630163,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3600,
+    "total_rows": 8000
+   },
+   "res": [
+    3420,
+    8000
+   ],
+   "queuePage": [
+    3420,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3420,
+    8000
+   ],
+   "histXY": [
+    3420,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364630416,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3600,
+    "total_rows": 8000
+   },
+   "res": [
+    3420,
+    8000
+   ],
+   "queuePage": [
+    3420,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3420,
+    8000
+   ],
+   "histXY": [
+    3420,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364630670,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3780,
+    "total_rows": 8000
+   },
+   "res": [
+    3420,
+    8000
+   ],
+   "queuePage": [
+    3420,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3420,
+    8000
+   ],
+   "histXY": [
+    3420,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364630924,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3780,
+    "total_rows": 8000
+   },
+   "res": [
+    3420,
+    8000
+   ],
+   "queuePage": [
+    3420,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3420,
+    8000
+   ],
+   "histXY": [
+    3420,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364631177,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3960,
+    "total_rows": 8000
+   },
+   "res": [
+    3420,
+    8000
+   ],
+   "queuePage": [
+    3420,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3420,
+    8000
+   ],
+   "histXY": [
+    3420,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364631430,
+   "db": {
+    "status": "processing",
+    "processed_rows": 3960,
+    "total_rows": 8000
+   },
+   "res": [
+    3420,
+    8000
+   ],
+   "queuePage": [
+    3420,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3420,
+    8000
+   ],
+   "histXY": [
+    3420,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364631684,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4140,
+    "total_rows": 8000
+   },
+   "res": [
+    3960,
+    8000
+   ],
+   "queuePage": [
+    3420,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3960,
+    8000
+   ],
+   "histXY": [
+    3420,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364631937,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4140,
+    "total_rows": 8000
+   },
+   "res": [
+    3960,
+    8000
+   ],
+   "queuePage": [
+    4140,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3960,
+    8000
+   ],
+   "histXY": [
+    4140,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364632190,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4140,
+    "total_rows": 8000
+   },
+   "res": [
+    3960,
+    8000
+   ],
+   "queuePage": [
+    4140,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3960,
+    8000
+   ],
+   "histXY": [
+    4140,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364632444,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4320,
+    "total_rows": 8000
+   },
+   "res": [
+    3960,
+    8000
+   ],
+   "queuePage": [
+    4140,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3960,
+    8000
+   ],
+   "histXY": [
+    4140,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364632697,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4320,
+    "total_rows": 8000
+   },
+   "res": [
+    3960,
+    8000
+   ],
+   "queuePage": [
+    4140,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3960,
+    8000
+   ],
+   "histXY": [
+    4140,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364632951,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4500,
+    "total_rows": 8000
+   },
+   "res": [
+    3960,
+    8000
+   ],
+   "queuePage": [
+    4140,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3960,
+    8000
+   ],
+   "histXY": [
+    4140,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364633204,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4500,
+    "total_rows": 8000
+   },
+   "res": [
+    3960,
+    8000
+   ],
+   "queuePage": [
+    4140,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3960,
+    8000
+   ],
+   "histXY": [
+    4140,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364633457,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4680,
+    "total_rows": 8000
+   },
+   "res": [
+    3960,
+    8000
+   ],
+   "queuePage": [
+    4140,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    3960,
+    8000
+   ],
+   "histXY": [
+    4140,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364633710,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4680,
+    "total_rows": 8000
+   },
+   "res": [
+    4680,
+    8000
+   ],
+   "queuePage": [
+    4140,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    4680,
+    8000
+   ],
+   "histXY": [
+    4140,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364633964,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4860,
+    "total_rows": 8000
+   },
+   "res": [
+    4680,
+    8000
+   ],
+   "queuePage": [
+    4680,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    4680,
+    8000
+   ],
+   "histXY": [
+    4680,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364634218,
+   "db": {
+    "status": "processing",
+    "processed_rows": 4860,
+    "total_rows": 8000
+   },
+   "res": [
+    4680,
+    8000
+   ],
+   "queuePage": [
+    4680,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    4680,
+    8000
+   ],
+   "histXY": [
+    4680,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364634471,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5040,
+    "total_rows": 8000
+   },
+   "res": [
+    4680,
+    8000
+   ],
+   "queuePage": [
+    4680,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    4680,
+    8000
+   ],
+   "histXY": [
+    4680,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364634724,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5040,
+    "total_rows": 8000
+   },
+   "res": [
+    4680,
+    8000
+   ],
+   "queuePage": [
+    4680,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    4680,
+    8000
+   ],
+   "histXY": [
+    4680,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364634978,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5040,
+    "total_rows": 8000
+   },
+   "res": [
+    4680,
+    8000
+   ],
+   "queuePage": [
+    4680,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    4680,
+    8000
+   ],
+   "histXY": [
+    4680,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364635231,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5220,
+    "total_rows": 8000
+   },
+   "res": [
+    4680,
+    8000
+   ],
+   "queuePage": [
+    4680,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    4680,
+    8000
+   ],
+   "histXY": [
+    4680,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364635484,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5220,
+    "total_rows": 8000
+   },
+   "res": [
+    4680,
+    8000
+   ],
+   "queuePage": [
+    4680,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    4680,
+    8000
+   ],
+   "histXY": [
+    4680,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364635736,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5400,
+    "total_rows": 8000
+   },
+   "res": [
+    5400,
+    8000
+   ],
+   "queuePage": [
+    5400,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5220,
+    8000
+   ],
+   "histXY": [
+    4680,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364635989,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5400,
+    "total_rows": 8000
+   },
+   "res": [
+    5400,
+    8000
+   ],
+   "queuePage": [
+    5400,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5220,
+    8000
+   ],
+   "histXY": [
+    5400,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364636243,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5580,
+    "total_rows": 8000
+   },
+   "res": [
+    5400,
+    8000
+   ],
+   "queuePage": [
+    5400,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5220,
+    8000
+   ],
+   "histXY": [
+    5400,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364636496,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5580,
+    "total_rows": 8000
+   },
+   "res": [
+    5400,
+    8000
+   ],
+   "queuePage": [
+    5400,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5220,
+    8000
+   ],
+   "histXY": [
+    5400,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364636750,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5760,
+    "total_rows": 8000
+   },
+   "res": [
+    5400,
+    8000
+   ],
+   "queuePage": [
+    5400,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5220,
+    8000
+   ],
+   "histXY": [
+    5400,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364637003,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5760,
+    "total_rows": 8000
+   },
+   "res": [
+    5400,
+    8000
+   ],
+   "queuePage": [
+    5400,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5220,
+    8000
+   ],
+   "histXY": [
+    5400,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364637256,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5940,
+    "total_rows": 8000
+   },
+   "res": [
+    5400,
+    8000
+   ],
+   "queuePage": [
+    5400,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5220,
+    8000
+   ],
+   "histXY": [
+    5400,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364637509,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5940,
+    "total_rows": 8000
+   },
+   "res": [
+    5400,
+    8000
+   ],
+   "queuePage": [
+    5400,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5940,
+    8000
+   ],
+   "histXY": [
+    5400,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364637763,
+   "db": {
+    "status": "processing",
+    "processed_rows": 5940,
+    "total_rows": 8000
+   },
+   "res": [
+    5940,
+    8000
+   ],
+   "queuePage": [
+    5940,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5940,
+    8000
+   ],
+   "histXY": [
+    5400,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364638016,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6120,
+    "total_rows": 8000
+   },
+   "res": [
+    5940,
+    8000
+   ],
+   "queuePage": [
+    5940,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5940,
+    8000
+   ],
+   "histXY": [
+    6120,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364638269,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6120,
+    "total_rows": 8000
+   },
+   "res": [
+    5940,
+    8000
+   ],
+   "queuePage": [
+    5940,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5940,
+    8000
+   ],
+   "histXY": [
+    6120,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364638522,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6300,
+    "total_rows": 8000
+   },
+   "res": [
+    5940,
+    8000
+   ],
+   "queuePage": [
+    5940,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5940,
+    8000
+   ],
+   "histXY": [
+    6120,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364638776,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6300,
+    "total_rows": 8000
+   },
+   "res": [
+    5940,
+    8000
+   ],
+   "queuePage": [
+    5940,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5940,
+    8000
+   ],
+   "histXY": [
+    6120,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364639030,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6480,
+    "total_rows": 8000
+   },
+   "res": [
+    5940,
+    8000
+   ],
+   "queuePage": [
+    5940,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5940,
+    8000
+   ],
+   "histXY": [
+    6120,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364639283,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6480,
+    "total_rows": 8000
+   },
+   "res": [
+    5940,
+    8000
+   ],
+   "queuePage": [
+    5940,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    5940,
+    8000
+   ],
+   "histXY": [
+    6120,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364639536,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6660,
+    "total_rows": 8000
+   },
+   "res": [
+    5940,
+    8000
+   ],
+   "queuePage": [
+    5940,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    6660,
+    8000
+   ],
+   "histXY": [
+    6120,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364639789,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6660,
+    "total_rows": 8000
+   },
+   "res": [
+    6660,
+    8000
+   ],
+   "queuePage": [
+    6660,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    6660,
+    8000
+   ],
+   "histXY": [
+    6120,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364640043,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6840,
+    "total_rows": 8000
+   },
+   "res": [
+    6660,
+    8000
+   ],
+   "queuePage": [
+    6660,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    6660,
+    8000
+   ],
+   "histXY": [
+    6660,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364640296,
+   "db": {
+    "status": "processing",
+    "processed_rows": 6840,
+    "total_rows": 8000
+   },
+   "res": [
+    6660,
+    8000
+   ],
+   "queuePage": [
+    6660,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    6660,
+    8000
+   ],
+   "histXY": [
+    6660,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364640549,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7020,
+    "total_rows": 8000
+   },
+   "res": [
+    6660,
+    8000
+   ],
+   "queuePage": [
+    6660,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    6660,
+    8000
+   ],
+   "histXY": [
+    6660,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364640803,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7020,
+    "total_rows": 8000
+   },
+   "res": [
+    6660,
+    8000
+   ],
+   "queuePage": [
+    6660,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    6660,
+    8000
+   ],
+   "histXY": [
+    6660,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364641056,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7020,
+    "total_rows": 8000
+   },
+   "res": [
+    6660,
+    8000
+   ],
+   "queuePage": [
+    6660,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    6660,
+    8000
+   ],
+   "histXY": [
+    6660,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364641309,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7200,
+    "total_rows": 8000
+   },
+   "res": [
+    6660,
+    8000
+   ],
+   "queuePage": [
+    6660,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    6660,
+    8000
+   ],
+   "histXY": [
+    6660,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364641563,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7200,
+    "total_rows": 8000
+   },
+   "res": [
+    6660,
+    8000
+   ],
+   "queuePage": [
+    6660,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7200,
+    8000
+   ],
+   "histXY": [
+    6660,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364641815,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7380,
+    "total_rows": 8000
+   },
+   "res": [
+    7200,
+    8000
+   ],
+   "queuePage": [
+    7380,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7200,
+    8000
+   ],
+   "histXY": [
+    6660,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364642069,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7380,
+    "total_rows": 8000
+   },
+   "res": [
+    7200,
+    8000
+   ],
+   "queuePage": [
+    7380,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7200,
+    8000
+   ],
+   "histXY": [
+    7380,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364642322,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7560,
+    "total_rows": 8000
+   },
+   "res": [
+    7200,
+    8000
+   ],
+   "queuePage": [
+    7380,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7200,
+    8000
+   ],
+   "histXY": [
+    7380,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364642576,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7560,
+    "total_rows": 8000
+   },
+   "res": [
+    7200,
+    8000
+   ],
+   "queuePage": [
+    7380,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7200,
+    8000
+   ],
+   "histXY": [
+    7380,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364642829,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7740,
+    "total_rows": 8000
+   },
+   "res": [
+    7200,
+    8000
+   ],
+   "queuePage": [
+    7380,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7200,
+    8000
+   ],
+   "histXY": [
+    7380,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364643082,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7740,
+    "total_rows": 8000
+   },
+   "res": [
+    7200,
+    8000
+   ],
+   "queuePage": [
+    7380,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7200,
+    8000
+   ],
+   "histXY": [
+    7380,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364643335,
+   "db": {
+    "status": "processing",
+    "processed_rows": 7920,
+    "total_rows": 8000
+   },
+   "res": [
+    7200,
+    8000
+   ],
+   "queuePage": [
+    7380,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7200,
+    8000
+   ],
+   "histXY": [
+    7380,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364643588,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    7200,
+    8000
+   ],
+   "queuePage": [
+    7380,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7920,
+    8000
+   ],
+   "histXY": [
+    7380,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364643841,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    8000,
+    8000
+   ],
+   "queuePage": [
+    8000,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7920,
+    8000
+   ],
+   "histXY": [
+    7380,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364644095,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    8000,
+    8000
+   ],
+   "queuePage": [
+    8000,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7920,
+    8000
+   ],
+   "histXY": [
+    8000,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364644348,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    8000,
+    8000
+   ],
+   "queuePage": [
+    8000,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7920,
+    8000
+   ],
+   "histXY": [
+    8000,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364644602,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    8000,
+    8000
+   ],
+   "queuePage": [
+    8000,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7920,
+    8000
+   ],
+   "histXY": [
+    8000,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364644855,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    8000,
+    8000
+   ],
+   "queuePage": [
+    8000,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7920,
+    8000
+   ],
+   "histXY": [
+    8000,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364645108,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    8000,
+    8000
+   ],
+   "queuePage": [
+    8000,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7920,
+    8000
+   ],
+   "histXY": [
+    8000,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364645362,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    8000,
+    8000
+   ],
+   "queuePage": [
+    8000,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    7920,
+    8000
+   ],
+   "histXY": [
+    8000,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364645615,
+   "db": {
+    "status": "processing",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": [
+    8000,
+    8000
+   ],
+   "queuePage": [
+    8000,
+    8000
+   ],
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    8000,
+    8000
+   ],
+   "histXY": [
+    8000,
+    8000
+   ],
+   "resState": "处理中"
+  },
+  {
+   "t": 1796364645868,
+   "db": {
+    "status": "completed",
+    "processed_rows": 8000,
+    "total_rows": 8000
+   },
+   "res": null,
+   "queuePage": null,
+   "uploadPageTotal": [
+    8000
+   ],
+   "uploadPageXY": [
+    8000,
+    8000
+   ],
+   "histXY": [
+    8000,
+    8000
+   ],
+   "resState": "已完成"
+  }
+ ]
+}

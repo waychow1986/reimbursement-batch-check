@@ -1,0 +1,2062 @@
+{
+ "run": "vb4408",
+ "ids": {
+  "history": "5a4baefe-be71-4e18-9830-ad73ed1d6ee8",
+  "baseline": "31d37709-2b74-433d-9cbe-fe143b89ef7e",
+  "interrupted": "144eed92-a781-4a4d-8ad8-2bd92504f5aa",
+  "q1": "9dcd5283-270a-45cc-a914-11aa811942ae",
+  "q2": "ce2bc658-b485-482f-be38-e0352b0482d7"
+ },
+ "injections": [
+  {
+   "at": "2026-12-04T06:07:09.570Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 360,
+    "total_rows": 5000,
+    "attempts": 0
+   },
+   "pageLastShownBefore": {
+    "t": 1796364429531,
+    "x": 360,
+    "y": 5000,
+    "state": "处理中"
+   },
+   "resumeMs": 2412,
+   "resumeSample": {
+    "t": 1796364432756,
+    "status": "processing",
+    "processed_rows": 540,
+    "total_rows": 5000,
+    "attempts": 1
+   }
+  },
+  {
+   "at": "2026-12-04T06:07:14.406Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 1080,
+    "total_rows": 5000,
+    "attempts": 1
+   },
+   "pageLastShownBefore": {
+    "t": 1796364434183,
+    "x": 720,
+    "y": 5000,
+    "state": "处理中"
+   },
+   "resumeMs": 2811,
+   "resumeSample": {
+    "t": 1796364437981,
+    "status": "processing",
+    "processed_rows": 1260,
+    "total_rows": 5000,
+    "attempts": 2
+   }
+  }
+ ],
+ "compare": {
+  "summaryEqual": true,
+  "itemsEqual": true,
+  "itemsCount": [
+   1313,
+   1313
+  ],
+  "annotatedEqual": true,
+  "annotatedCellCount": [
+   36321,
+   36321
+  ],
+  "sheets": [
+   [
+    "检查结果",
+    "核对摘要"
+   ],
+   [
+    "检查结果",
+    "核对摘要"
+   ]
+  ],
+  "baseline": {
+   "totalRows": 5000,
+   "processedRows": 5000,
+   "problemRows": 1313,
+   "issueCounts": {
+    "DUPLICATE_INVOICE": 252,
+    "OVER_LIMIT": 691,
+    "NO_LIMIT": 117,
+    "DATE_NOT_IN_MONTH": 160,
+    "DATE_INVALID": 52,
+    "MISSING_REQUIRED": 94,
+    "AMOUNT_INVALID": 57
+   },
+   "limitsSnapshot": [
+    {
+     "name": "核验类别vb4408",
+     "limit": "500.00"
+    },
+    {
+     "name": "核验类别vr4359",
+     "limit": "500.00"
+    }
+   ],
+   "status": "completed"
+  },
+  "interrupted": {
+   "totalRows": 5000,
+   "processedRows": 5000,
+   "problemRows": 1313,
+   "issueCounts": {
+    "DUPLICATE_INVOICE": 252,
+    "OVER_LIMIT": 691,
+    "NO_LIMIT": 117,
+    "DATE_NOT_IN_MONTH": 160,
+    "DATE_INVALID": 52,
+    "MISSING_REQUIRED": 94,
+    "AMOUNT_INVALID": 57
+   },
+   "limitsSnapshot": [
+    {
+     "name": "核验类别vb4408",
+     "limit": "500.00"
+    },
+    {
+     "name": "核验类别vr4359",
+     "limit": "500.00"
+    }
+   ],
+   "status": "completed"
+  }
+ },
+ "final": [
+  {
+   "id": "144eed92-a781-4a4d-8ad8-2bd92504f5aa",
+   "status": "completed",
+   "attempts": 2,
+   "finished_at": "2026-12-04T06:07:29.940Z",
+   "started_at": "2026-12-04T06:07:08.048Z"
+  },
+  {
+   "id": "9dcd5283-270a-45cc-a914-11aa811942ae",
+   "status": "completed",
+   "attempts": 0,
+   "finished_at": "2026-12-04T06:07:29.979Z",
+   "started_at": "2026-12-04T06:07:29.953Z"
+  },
+  {
+   "id": "ce2bc658-b485-482f-be38-e0352b0482d7",
+   "status": "completed",
+   "attempts": 0,
+   "finished_at": "2026-12-04T06:07:30.018Z",
+   "started_at": "2026-12-04T06:07:29.983Z"
+  }
+ ],
+ "queuedFinal": [
+  "completed",
+  "completed"
+ ],
+ "pageDecreases": [],
+ "pageSamples": [
+  {
+   "t": 1796364427506,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364427710,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364427911,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364428113,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364428315,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364428518,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364428720,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364428922,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364429125,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364429328,
+   "x": null,
+   "y": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364429531,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364429734,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364429937,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364430139,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364430342,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364430545,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364430747,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364430949,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364431151,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364431353,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364431556,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364431757,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364431959,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364432161,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364432363,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364432566,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364432769,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364432970,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364433173,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364433375,
+   "x": 360,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364433577,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364433779,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364433982,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364434183,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364434385,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364434587,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364434789,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364434992,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364435194,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364435396,
+   "x": 720,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364435598,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364435801,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364436002,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364436205,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364436406,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364436608,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364436810,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364437012,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364437215,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364437418,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364437620,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364437822,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364438025,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364438227,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364438434,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364438637,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364438840,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364439043,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364439245,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364439447,
+   "x": 1080,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364439649,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364439851,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364440054,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364440255,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364440458,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364440660,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364440863,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364441065,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364441268,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364441470,
+   "x": 1800,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364441672,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364441875,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364442077,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364442281,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364442482,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364442684,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364442887,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364443089,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364443292,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364443494,
+   "x": 2340,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364443696,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364443898,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364444100,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364444303,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364444505,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364444707,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364444909,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364445112,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364445314,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364445517,
+   "x": 3060,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364445719,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364445922,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364446123,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364446326,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364446528,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364446730,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364446933,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364447135,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364447338,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364447540,
+   "x": 3600,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364447742,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364447944,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364448147,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364448350,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364448552,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364448755,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364448958,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364449160,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364449363,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364449564,
+   "x": 4320,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364449767,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364449969,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364450172,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364450374,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364450577,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364450779,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364450982,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364451184,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364451386,
+   "x": 5000,
+   "y": 5000,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364451594,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364451800,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364452004,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364452209,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364452413,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364452618,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364452822,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364453026,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364453231,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364453438,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  },
+  {
+   "t": 1796364454117,
+   "x": null,
+   "y": null,
+   "state": "已完成"
+  }
+ ],
+ "dbSamples": [
+  {
+   "t": 1796364427530,
+   "status": "queued",
+   "processed_rows": 0,
+   "total_rows": null,
+   "attempts": 0
+  },
+  {
+   "t": 1796364427731,
+   "status": "queued",
+   "processed_rows": 0,
+   "total_rows": null,
+   "attempts": 0
+  },
+  {
+   "t": 1796364427933,
+   "status": "queued",
+   "processed_rows": 0,
+   "total_rows": null,
+   "attempts": 0
+  },
+  {
+   "t": 1796364428135,
+   "status": "processing",
+   "processed_rows": 0,
+   "total_rows": null,
+   "attempts": 0
+  },
+  {
+   "t": 1796364428335,
+   "status": "processing",
+   "processed_rows": 0,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364428537,
+   "status": "processing",
+   "processed_rows": 0,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364428738,
+   "status": "processing",
+   "processed_rows": 0,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364428938,
+   "status": "processing",
+   "processed_rows": 180,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364429139,
+   "status": "processing",
+   "processed_rows": 180,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364429340,
+   "status": "processing",
+   "processed_rows": 180,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364429540,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364429741,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364429943,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364430143,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364430344,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364430544,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364430746,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364430947,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364431148,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364431349,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364431551,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364431751,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364431953,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 0
+  },
+  {
+   "t": 1796364432154,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364432355,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364432556,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364432756,
+   "status": "processing",
+   "processed_rows": 540,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364432957,
+   "status": "processing",
+   "processed_rows": 540,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364433159,
+   "status": "processing",
+   "processed_rows": 540,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364433359,
+   "status": "processing",
+   "processed_rows": 720,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364433560,
+   "status": "processing",
+   "processed_rows": 720,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364433761,
+   "status": "processing",
+   "processed_rows": 720,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364433963,
+   "status": "processing",
+   "processed_rows": 900,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364434164,
+   "status": "processing",
+   "processed_rows": 900,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364434365,
+   "status": "processing",
+   "processed_rows": 900,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364434567,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364434768,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364434970,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364435170,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364435371,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364435572,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364435772,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364435973,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364436174,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364436374,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364436576,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364436776,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 1
+  },
+  {
+   "t": 1796364436977,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364437178,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364437379,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364437580,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364437781,
+   "status": "processing",
+   "processed_rows": 1080,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364437981,
+   "status": "processing",
+   "processed_rows": 1260,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364438182,
+   "status": "processing",
+   "processed_rows": 1260,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364438384,
+   "status": "processing",
+   "processed_rows": 1260,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364438586,
+   "status": "processing",
+   "processed_rows": 1440,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364438786,
+   "status": "processing",
+   "processed_rows": 1440,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364438987,
+   "status": "processing",
+   "processed_rows": 1620,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364439189,
+   "status": "processing",
+   "processed_rows": 1620,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364439389,
+   "status": "processing",
+   "processed_rows": 1620,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364439590,
+   "status": "processing",
+   "processed_rows": 1800,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364439791,
+   "status": "processing",
+   "processed_rows": 1800,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364439993,
+   "status": "processing",
+   "processed_rows": 1800,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364440193,
+   "status": "processing",
+   "processed_rows": 1980,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364440394,
+   "status": "processing",
+   "processed_rows": 1980,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364440595,
+   "status": "processing",
+   "processed_rows": 1980,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364440796,
+   "status": "processing",
+   "processed_rows": 2160,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364440996,
+   "status": "processing",
+   "processed_rows": 2160,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364441197,
+   "status": "processing",
+   "processed_rows": 2340,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364441399,
+   "status": "processing",
+   "processed_rows": 2340,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364441599,
+   "status": "processing",
+   "processed_rows": 2340,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364441801,
+   "status": "processing",
+   "processed_rows": 2520,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364442001,
+   "status": "processing",
+   "processed_rows": 2520,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364442201,
+   "status": "processing",
+   "processed_rows": 2520,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364442402,
+   "status": "processing",
+   "processed_rows": 2700,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364442603,
+   "status": "processing",
+   "processed_rows": 2700,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364442805,
+   "status": "processing",
+   "processed_rows": 2700,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364443007,
+   "status": "processing",
+   "processed_rows": 2880,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364443208,
+   "status": "processing",
+   "processed_rows": 2880,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364443410,
+   "status": "processing",
+   "processed_rows": 3060,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364443611,
+   "status": "processing",
+   "processed_rows": 3060,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364443812,
+   "status": "processing",
+   "processed_rows": 3060,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364444012,
+   "status": "processing",
+   "processed_rows": 3240,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364444214,
+   "status": "processing",
+   "processed_rows": 3240,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364444414,
+   "status": "processing",
+   "processed_rows": 3240,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364444615,
+   "status": "processing",
+   "processed_rows": 3420,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364444816,
+   "status": "processing",
+   "processed_rows": 3420,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364445018,
+   "status": "processing",
+   "processed_rows": 3420,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364445218,
+   "status": "processing",
+   "processed_rows": 3600,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364445419,
+   "status": "processing",
+   "processed_rows": 3600,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364445620,
+   "status": "processing",
+   "processed_rows": 3780,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364445822,
+   "status": "processing",
+   "processed_rows": 3780,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364446023,
+   "status": "processing",
+   "processed_rows": 3780,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364446223,
+   "status": "processing",
+   "processed_rows": 3960,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364446425,
+   "status": "processing",
+   "processed_rows": 3960,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364446625,
+   "status": "processing",
+   "processed_rows": 3960,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364446827,
+   "status": "processing",
+   "processed_rows": 4140,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364447027,
+   "status": "processing",
+   "processed_rows": 4140,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364447229,
+   "status": "processing",
+   "processed_rows": 4140,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364447429,
+   "status": "processing",
+   "processed_rows": 4320,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364447630,
+   "status": "processing",
+   "processed_rows": 4320,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364447831,
+   "status": "processing",
+   "processed_rows": 4500,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364448032,
+   "status": "processing",
+   "processed_rows": 4500,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364448233,
+   "status": "processing",
+   "processed_rows": 4500,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364448435,
+   "status": "processing",
+   "processed_rows": 4680,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364448635,
+   "status": "processing",
+   "processed_rows": 4680,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364448836,
+   "status": "processing",
+   "processed_rows": 4680,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364449038,
+   "status": "processing",
+   "processed_rows": 4860,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364449238,
+   "status": "processing",
+   "processed_rows": 4860,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364449440,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364449640,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364449841,
+   "status": "processing",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364450042,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364450243,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364450445,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364450645,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364450846,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364451047,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364451249,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364451449,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364451651,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364451851,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364452052,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364452254,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364452454,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364452655,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364452856,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364453057,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364453258,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364453459,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364453660,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364453862,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  },
+  {
+   "t": 1796364454063,
+   "status": "completed",
+   "processed_rows": 5000,
+   "total_rows": 5000,
+   "attempts": 2
+  }
+ ],
+ "log": [
+  {
+   "t": "2026-12-04T06:06:48.841Z",
+   "m": "create limit",
+   "status": 201
+  },
+  {
+   "t": "2026-12-04T06:07:07.278Z",
+   "m": "baseline done",
+   "bid": "31d37709-2b74-433d-9cbe-fe143b89ef7e"
+  },
+  {
+   "t": "2026-12-04T06:07:07.296Z",
+   "m": "interrupt target uploaded",
+   "iid": "144eed92-a781-4a4d-8ad8-2bd92504f5aa",
+   "status": 201
+  },
+  {
+   "t": "2026-12-04T06:07:07.317Z",
+   "m": "queued uploads",
+   "q1": "9dcd5283-270a-45cc-a914-11aa811942ae",
+   "q2": "ce2bc658-b485-482f-be38-e0352b0482d7"
+  },
+  {
+   "t": "2026-12-04T06:07:09.572Z",
+   "m": "injected",
+   "at": "2026-12-04T06:07:09.570Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 360,
+    "total_rows": 5000,
+    "attempts": 0
+   },
+   "pageLastShownBefore": {
+    "t": 1796364429531,
+    "x": 360,
+    "y": 5000,
+    "state": "处理中"
+   }
+  },
+  {
+   "t": "2026-12-04T06:07:12.826Z",
+   "m": "resumed",
+   "afterMs": 2412,
+   "s": {
+    "t": 1796364432756,
+    "status": "processing",
+    "processed_rows": 540,
+    "total_rows": 5000,
+    "attempts": 1
+   }
+  },
+  {
+   "t": "2026-12-04T06:07:14.407Z",
+   "m": "injected",
+   "at": "2026-12-04T06:07:14.406Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 1080,
+    "total_rows": 5000,
+    "attempts": 1
+   },
+   "pageLastShownBefore": {
+    "t": 1796364434183,
+    "x": 720,
+    "y": 5000,
+    "state": "处理中"
+   }
+  },
+  {
+   "t": "2026-12-04T06:07:18.055Z",
+   "m": "resumed",
+   "afterMs": 2811,
+   "s": {
+    "t": 1796364437981,
+    "status": "processing",
+    "processed_rows": 1260,
+    "total_rows": 5000,
+    "attempts": 2
+   }
+  },
+  {
+   "t": "2026-12-04T06:07:34.130Z",
+   "m": "final",
+   "fin": [
+    {
+     "id": "144eed92-a781-4a4d-8ad8-2bd92504f5aa",
+     "status": "completed",
+     "attempts": 2,
+     "finished_at": "2026-12-04T06:07:29.940Z",
+     "started_at": "2026-12-04T06:07:08.048Z"
+    },
+    {
+     "id": "9dcd5283-270a-45cc-a914-11aa811942ae",
+     "status": "completed",
+     "attempts": 0,
+     "finished_at": "2026-12-04T06:07:29.979Z",
+     "started_at": "2026-12-04T06:07:29.953Z"
+    },
+    {
+     "id": "ce2bc658-b485-482f-be38-e0352b0482d7",
+     "status": "completed",
+     "attempts": 0,
+     "finished_at": "2026-12-04T06:07:30.018Z",
+     "started_at": "2026-12-04T06:07:29.983Z"
+    }
+   ]
+  },
+  {
+   "t": "2026-12-04T06:07:34.637Z",
+   "m": "compare",
+   "summaryEqual": true,
+   "itemsEqual": true,
+   "itemsCount": [
+    1313,
+    1313
+   ],
+   "annotatedEqual": true,
+   "annotatedCellCount": [
+    36321,
+    36321
+   ],
+   "sheets": [
+    [
+     "检查结果",
+     "核对摘要"
+    ],
+    [
+     "检查结果",
+     "核对摘要"
+    ]
+   ],
+   "baseline": {
+    "totalRows": 5000,
+    "processedRows": 5000,
+    "problemRows": 1313,
+    "issueCounts": {
+     "DUPLICATE_INVOICE": 252,
+     "OVER_LIMIT": 691,
+     "NO_LIMIT": 117,
+     "DATE_NOT_IN_MONTH": 160,
+     "DATE_INVALID": 52,
+     "MISSING_REQUIRED": 94,
+     "AMOUNT_INVALID": 57
+    },
+    "limitsSnapshot": [
+     {
+      "name": "核验类别vb4408",
+      "limit": "500.00"
+     },
+     {
+      "name": "核验类别vr4359",
+      "limit": "500.00"
+     }
+    ],
+    "status": "completed"
+   },
+   "interrupted": {
+    "totalRows": 5000,
+    "processedRows": 5000,
+    "problemRows": 1313,
+    "issueCounts": {
+     "DUPLICATE_INVOICE": 252,
+     "OVER_LIMIT": 691,
+     "NO_LIMIT": 117,
+     "DATE_NOT_IN_MONTH": 160,
+     "DATE_INVALID": 52,
+     "MISSING_REQUIRED": 94,
+     "AMOUNT_INVALID": 57
+    },
+    "limitsSnapshot": [
+     {
+      "name": "核验类别vb4408",
+      "limit": "500.00"
+     },
+     {
+      "name": "核验类别vr4359",
+      "limit": "500.00"
+     }
+    ],
+    "status": "completed"
+   }
+  }
+ ]
+}
