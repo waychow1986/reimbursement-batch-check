@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "recovery.spec.ts 的 AC-1/AC-3/AC-4、AC-2 失败，原因是测试环境：共用的 test 数据库上，一个旧版本实例持有 worker 锁。产品和用例本身没有问题。维护者已暂停这个旧实例，并要求不改代码和用例，所以本次只在实现报告里补了记录。复核结果：npm run lint 通过，npm run build 通过，npm test 100/100 通过（约 1.4 s）。代码与上次相同，没有重跑集成测试（上次 76/76，136 s）和端到端测试（上次本机 recovery.spec.ts 3/3）。既有端到端用例和冒烟集由平台执行。还没有在测试环境验证，需要平台重新准备测试环境。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/002-v1/reports/implementation.md"
+  ]
+}
