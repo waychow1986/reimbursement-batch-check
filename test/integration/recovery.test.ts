@@ -9,11 +9,12 @@ import request from 'supertest';
 import { Pool } from 'pg';
 import { createApp } from '../../src/app';
 import { loadDbConfig } from '../../src/config';
-import { createPool, migrate, migrationsDir, watchPool } from '../../src/db';
+import { createPool, migrate, migrationsDir, poolConfig, watchPool } from '../../src/db';
 import { loadWorkbook } from '../../src/xlsx';
 import { INTERRUPT_OWN_UPLOAD_SQL } from '../../e2e/helpers/db-fault-sql';
 import { bootstrapAdmin } from '../../src/auth/bootstrap';
 import { LoopOptions, runWorkerLoop } from '../../src/worker/loop';
+import { acquireWorkerLock } from '../../src/worker/lock';
 import { goodRow, makeXlsx } from '../fixtures/make';
 import { setupTestDb, TestDb } from './helpers';
 import { startPgProxy, PgProxy } from './pg-proxy';
@@ -293,6 +294,48 @@ describe('T-R9 端到端注入语句只影响本用例那份上传（编码计�
       lockClient.release(); await lockLike.end().catch(() => undefined);
     }
   }, 180000);
+});
+
+describe('T-R10 等待 worker 锁不受查询时限影响，也不留下等锁的会话（测试环境退回的复现）', () => {
+  // 别的实例长时间持有 worker 锁时：旧实现的 pg_advisory_lock 受处理用连接池的 query_timeout 约束，
+  // 超时后线程退出、5 秒后重启，而服务端那次等锁并不会结束——每次重启留下一个等锁的会话，并写出 error 日志。
+  const KEY = 727091; // 与真实 worker 锁不同的键，不影响同库上的应用实例
+  async function waiters(): Promise<number> {
+    return (await db.pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM pg_locks WHERE locktype = 'advisory' AND classid = 0 AND objid = $1 AND NOT granted`, [KEY])).rows[0].n;
+  }
+  it('keeps waiting past query_timeout without leaving a waiting backend; acquires once released', async () => {
+    const holder = new Pool(poolConfig(loadDbConfig(), { max: 1, application_name: 'rbc-test-holder' }));
+    const hc = await holder.connect();
+    await hc.query('SELECT pg_advisory_lock($1)', [KEY]);
+    const pool = watchPool(new Pool(poolConfig(loadDbConfig(), { max: 3, application_name: 'rbc-worker', query_timeout: 1000 })));
+    let outcome: 'pending' | 'acquired' | 'rejected' = 'pending';
+    const p = acquireWorkerLock(pool, { key: KEY, pollMs: 200 }).then(
+      (c) => { outcome = 'acquired'; return c; },
+      (e: unknown) => { outcome = 'rejected'; throw e; });
+    p.catch(() => undefined);
+    try {
+      await sleep(2500);
+      expect(outcome).toBe('pending');
+      expect(await waiters()).toBe(0);
+      await hc.query('SELECT pg_advisory_unlock($1)', [KEY]);
+      expect(await waitFor(async () => outcome === 'acquired', 3000, 50)).toBe(true);
+      const lc = await p;
+      const me = (await lc.query<{ app: string; held: number }>(
+        `SELECT current_setting('application_name') AS app,
+                (SELECT count(*)::int FROM pg_locks WHERE locktype = 'advisory' AND objid = $1 AND granted AND pid = pg_backend_pid()) AS held`, [KEY])).rows[0];
+      expect(me).toEqual({ app: 'rbc-worker-lock', held: 1 });
+      expect(await waiters()).toBe(0);
+      await lc.query('SELECT pg_advisory_unlock_all()');
+      lc.release();
+    } finally {
+      await hc.query('SELECT pg_advisory_unlock_all()').catch(() => undefined);
+      hc.release();
+      await holder.end().catch(() => undefined);
+      // 旧实现下锁连接从未归还，pool.end() 会一直等；限时结束
+      await Promise.race([pool.end().catch(() => undefined), sleep(2000)]);
+    }
+  }, 30000);
 });
 
 describe('T-R5 锁连接断开：线程退出，新线程接管接着处理（A-8、FR-004）', () => {

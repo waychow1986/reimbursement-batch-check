@@ -6,7 +6,7 @@ import {
   allIssues, createFinanceUser, createLimit, currentMonth, deleteLimitsByPrefix, disableUsers, downloadAnnotated, getUpload, loginUi,
   newRunId, pageProgress, sleep, TestUser, uploadApi, waitFinished,
 } from '../helpers/api';
-import { interruptOwnUpload, observeUpload } from '../helpers/db-fault';
+import { expectOwnWorkerHoldsLock, interruptOwnUpload, observeUpload } from '../helpers/db-fault';
 import { dateIn, makeXlsx, readXlsx, row } from '../helpers/xlsx';
 
 // AC-3：恢复后最长等待 10 分钟，本文件的用例上限因此放宽到 12 分钟（只用于本文件）
@@ -65,6 +65,7 @@ async function sheetCells(buf: Buffer) {
 }
 
 test('AC-1/AC-3/AC-4 中途断开后接着处理完：已检查行数不回退，结果与不中断时相同；排队中的照常完成', async ({ page }) => {
+  await expectOwnWorkerHoldsLock();
   // 3000 行：页面上 2 秒一次刷新的进度落后时，注入点离“至少还剩 500 行”的余量仍有充足空间
   const file = await makeXlsx(variedRows(3000, 'A'));
   const base = await uploadApi(api, file, `恢复-基线-${runId}.xlsx`, MONTH);
@@ -114,6 +115,7 @@ test('AC-1/AC-3/AC-4 中途断开后接着处理完：已检查行数不回退�
 });
 
 test('AC-2 同一份 3 次尝试仍不成功：无法处理，结果页与上传记录页显示“处理时出错”并提示重新上传', async ({ page }) => {
+  await expectOwnWorkerHoldsLock();
   const u = await uploadApi(api, await makeXlsx(variedRows(3000, 'F')), `恢复-出错-${runId}.xlsx`, MONTH);
   let last = 0;
   for (let k = 0; k < 3; k++) {

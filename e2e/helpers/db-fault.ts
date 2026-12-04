@@ -81,6 +81,28 @@ export async function interruptOwnUpload(uploadId: string, opts: InterruptOption
   });
 }
 
+/**
+ * 故障注入的前置条件：本数据库上的 worker 锁由本应用（锁连接名 rbc-worker-lock）持有。
+ * 锁被别的连接持有时（例如同一测试数据库上还连着不设连接名的旧版本实例），上传由那个实例处理，
+ * 注入找不到 rbc-worker 连接；此时明确失败并说明原因，而不是等那份上传处理完再失败。
+ */
+export async function expectOwnWorkerHoldsLock(timeoutMs = 30_000): Promise<void> {
+  await withClient(async (c) => {
+    const deadline = Date.now() + timeoutMs;
+    for (;;) {
+      const holders = (await c.query<{ app: string }>(DIAG_WORKER_LOCK_SQL)).rows.map((x) => x.app);
+      if (holders.length === 1 && holders[0] === 'rbc-worker-lock') return;
+      if (Date.now() > deadline) {
+        const sessions = (await c.query<{ app: string; n: number }>(DIAG_SESSIONS_SQL)).rows.map((x) => `${x.app}=${x.n}`).join(', ');
+        throw new Error('test environment precondition: the worker lock on this database is not held by this application ' +
+          `(holder: ${holders.join(', ') || '(none)'}; sessions by application_name: ${sessions || '(none)'}). ` +
+          'Another application instance connected to the same test database is processing uploads; fault injection cannot target it.');
+      }
+      await new Promise((res) => setTimeout(res, 500));
+    }
+  });
+}
+
 async function diagnose(c: Client, uploadId: string, s: UploadState | undefined, minProcessed: number, injectableSeen: number, what: string): Promise<string> {
   const sessions = (await c.query<{ app: string; n: number }>(DIAG_SESSIONS_SQL)).rows.map((x) => `${x.app}=${x.n}`).join(', ');
   const lock = (await c.query<{ app: string }>(DIAG_WORKER_LOCK_SQL)).rows.map((x) => x.app).join(', ') || '(none)';

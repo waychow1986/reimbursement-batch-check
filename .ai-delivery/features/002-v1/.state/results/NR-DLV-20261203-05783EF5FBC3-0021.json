@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "needs-answer",
+  "summary": "判断：recovery.spec.ts 两项（AC-1/AC-3/AC-4、AC-2）仍失败，原因在测试环境，不在用例，也不能靠改代码解决。诊断显示测试数据库的 worker 锁（727001）由一个不设连接名的会话持有，全程没有本应用的 rbc-worker 连接；本次版本的所有连接都有名字，迭代 1 的代码不设连接名，连接池为 3（与 (empty)=3 吻合）。所以上传由同一测试数据库上的另一个（改动前版本的）实例处理，故障注入无从下手。同时诊断中的 rbc-worker-lock=22 暴露了本次产品代码的一个真实缺陷，已按测试先行修复：等锁受处理用连接池 query_timeout 120 s 约束，每 2 分钟写 error 日志并重启线程，服务端还留下一个等锁的会话。新集成测试 T-R10 在修改前失败（等锁 1 秒后报错，并留下 1 个等锁会话），改为每 2 秒 pg_try_advisory_lock 后通过。另给两个注入用例加了前置检查：worker 锁不在本应用手里时，30 秒内明确报出原因，断言未放宽。本会话实际运行：npm run lint 通过；npm run build 通过；npm test 100/100 通过（约 2 s）；npm run test:integration 76/76 通过（136 s，dev PostgreSQL）；本机 localhost:8080 上 recovery.spec.ts 3/3 通过（67 s）。在本机模拟“不设连接名的会话持有 worker 锁”：AC-2 在 32 s 时按预期以前置条件信息失败；服务运行近 3 分钟没有 worker.failed、worker.exited，等锁会话为 0，对方释放后 2 秒内 worker.started。未运行：functionalTests 的其余文件、既有端到端用例与冒烟集（由平台执行）；未在测试环境验证。",
+  "asks": [
+    {
+      "kind": "decide",
+      "category": "technical",
+      "question": "测试环境的数据库（db 依赖的 test 实例）上，另有一个不设连接名的应用实例（很可能是改动前版本，例如沿用或复用的依赖实例上还在运行的旧测试环境）持有 worker 锁并处理所有上传。因此本次部署的服务拿不到锁，recovery.spec.ts 的故障注入用例（AC-1～AC-4）在测试环境中无法成立。请处理这个测试环境。",
+      "recommended": "停掉连在同一个 test 数据库上的旧实例，或给本交付的测试环境换一个独占的 db test 实例，然后重新准备测试环境。代码与用例无需再改；若仍有别的实例持锁，用例会在 30 秒内给出明确的前置条件信息。",
+      "alternatives": [
+        "保留共享实例，由技术负责人在验收时接受 AC-1～AC-4 只有本机证据（dev 实例上的集成测试 T-R0～T-R10 与本机端到端），测试环境中这两项记为已知环境问题",
+        "改编码计划的证明方式（例如让应用使用可配置的锁键或独立 schema，以便与旧实例共存），以 replan 回到编码计划"
+      ]
+    }
+  ],
+  "outputs": [
+    "src/worker/lock.ts",
+    "src/worker/worker.ts",
+    "test/integration/recovery.test.ts",
+    "e2e/helpers/db-fault.ts",
+    "e2e/tests/recovery.spec.ts",
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/reports/implementation.md"
+  ]
+}

@@ -29,7 +29,7 @@
 | S2 | `db/migrations/002_resume_and_login.sql`（新） | 见第 4 节：`login_failures` 表；遗留“处理中”一次性重新排队 | FR-002、FR-020 |
 | S3 | `src/worker/process.ts` | 检查点式处理（5.2）；`processUpload` 返回结果 `'completed' \| 'failed' \| 'interrupted'`；`markFailed` 写库失败时重试；删除 `recoverInterrupted`，改为 `takeOverInterrupted`（5.3）；`claimNext` 不变 | FR-001～FR-007、FR-012～FR-014 |
 | S3 | `src/worker/loop.ts`（新） | `runWorkerLoop(pool, opts, shouldStop?)`：主循环（5.1），从 `worker.ts` 抽出以便在集成测试中于进程内运行 | FR-003～FR-005 |
-| S3 | `src/worker/worker.ts` | 只保留：建池（`application_name: 'rbc-worker'`，`query_timeout: 120000`）、取 advisory lock、锁连接断开即退出（现状不变）、调用 `runWorkerLoop`；锁连接借出后先执行 `SET application_name = 'rbc-worker-lock'`（该连接永不归还连接池，设置只作用于它），使处理用的连接与锁连接在 `pg_stat_activity` 中可区分（第 12 节故障注入隔离，D13） | FR-004 |
+| S3 | `src/worker/worker.ts` | 只保留：建池（`application_name: 'rbc-worker'`，`query_timeout: 120000`）、取 advisory lock（`src/worker/lock.ts`：在锁连接上每 2 秒 `pg_try_advisory_lock` 再试，不在服务端阻塞等锁——阻塞等待受 `query_timeout` 约束，超时即线程退出重启并在服务端留下等锁会话；实现中的调整，见实现报告“第二次测试环境退回的处理”）、锁连接断开即退出（现状不变）、调用 `runWorkerLoop`；锁连接借出后先执行 `SET application_name = 'rbc-worker-lock'`（该连接永不归还连接池，设置只作用于它），使处理用的连接与锁连接在 `pg_stat_activity` 中可区分（第 12 节故障注入隔离，D13） | FR-004 |
 | S3 | `test/integration/pg-proxy.ts`（新）、`test/integration/recovery.test.ts`（新）、`test/integration/progress.test.ts`（新） | 真实 PostgreSQL + 进程内 TCP 断连代理的故障恢复测试；进度不变量测试（第 13 节） | AC-1～AC-5 |
 | S3 | `test/integration/uploads.test.ts` | 现有用例“interrupted processing is re-queued … 3rd interruption fails”断言的是旧行为（重新排队、从 0 开始），按 FR-002/FR-007 有意改变：改为断言“仍为处理中、从检查点接着、第 3 次中断失败”。这是规格批准的行为变化，不是为通过测试放宽断言 | FR-002、FR-007 |
 | S4 | `src/contracts.ts` | 增加列表返回类型 `UploadList { items, total, page, pageSize, allTotal }`（`src/uploads/model.ts` 不改；`started_at` 在接着处理时保留，估算方式不变 FR-017）。新增日志事件（第 10 节）只用现有白名单字段，`src/log.ts` 不改 | FR-026、FR-017 |
@@ -412,6 +412,7 @@ WHERE a.datname = current_database()
 | T-R7 | 同上 | 经代理连接的 `createApp`：`cut()` 期间 `GET /api/uploads/:id` | 10 秒内返回 5xx（不挂起），`restore()` 后恢复 200；进程未因连接池 `error` 事件崩溃 | FR-008（服务端一侧） |
 | T-R8 | `uploads.test.ts`（改） | 现有恢复用例改为新语义 | 中断后仍 `processing`、`processed_rows` 不回 0、结果与不中断相同；第 3 次中断失败 | FR-002、FR-007 |
 | T-R9 | `recovery.test.ts` | 端到端注入语句（12.1；SQL 文本放在无依赖的 `e2e/helpers/db-fault-sql.ts`，`db-fault.ts` 与本测试引用同一份）的隔离性：worker 正在处理上传 B 时，以上传 A（排队中）的 id 执行；B 剩余不足 500 行时以 B 的 id 执行；B 处理中以 B 的 id 执行 | 前两种 `terminated = 0`、B 与 A 不受影响；第三种只断开 `rbc-worker` 连接，锁连接与 `rbc-web` 连接的 pid 仍在、worker 线程未重启，B 接着处理完成、A 随后完成且 `attempts = 0` | 12.1；退回意见（隔离） |
+| T-R10 | `recovery.test.ts` | 另一会话持有 advisory lock（测试用键 727091，不影响真实 worker 锁）时，用 `query_timeout: 1000` 的连接池调用 `acquireWorkerLock` | 2.5 秒后仍在等待（不因查询时限失败）、服务端没有等锁的会话；对方释放后 3 秒内取得锁，锁连接名为 `rbc-worker-lock` | S3；第二次测试环境退回 |
 | T-M1 | `recovery.test.ts` | 迁移 002 对遗留“处理中”的处理 | 先插入 `processing` 行（`attempts` 0 和 2）再执行迁移：前者变 `queued`、`attempts=1`，后者变 `failed` | 第 4 节 |
 | T-P1 | `progress.test.ts` | 3000 行、`rowDelayMs: 2`，`onRowChecked` 记录实际已检查行数及时间，另一连接每 50 ms 采样 `processed_rows/total_rows` | 每个采样：X ≤ Y；X ≤ 采样时刻的实际行数；X ≥ 采样时刻前 3 秒的实际行数（滞后 ≤ 最近 3 秒检查量，留出页面刷新的余量后数据库侧实际 ≤ 500 ms）；X 不减；Y 一出现就等于最终总行数；完成时 X = Y | FR-012～FR-014、FR-016 |
 | T-P2 | 同上 | `onProgress` 返回一个在测试中控制的 Promise，使 worker 停在两个检查点之间；同时有一份排队中的上传 | 此刻 `GET /api/uploads/:id`、`GET /api/uploads`（列表项）、排队那份的 `queue.current` 三处 `processedRows/totalRows` 相等 | FR-015 |
