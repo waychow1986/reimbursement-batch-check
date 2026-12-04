@@ -1,7 +1,7 @@
 // 测试环境故障注入与只读观察（编码计划 12、12.1）。只在测试中使用，不加产品端点。
 // 用平台注入的 AIDH_DEP_DB_* 连库；只断开 worker 正在处理“本用例自己那份上传”的连接，只读该上传的状态字段。
 import { Client } from 'pg';
-import { INTERRUPT_MARGIN_ROWS, INTERRUPT_OWN_UPLOAD_SQL, OBSERVE_UPLOAD_SQL } from './db-fault-sql';
+import { DIAG_SESSIONS_SQL, DIAG_WORKER_LOCK_SQL, INTERRUPT_MARGIN_ROWS, INTERRUPT_OWN_UPLOAD_SQL, OBSERVE_UPLOAD_SQL } from './db-fault-sql';
 
 function dbConfig() {
   const address = process.env.AIDH_DEP_DB_ADDRESS;
@@ -40,22 +40,51 @@ export async function observeUpload(uploadId: string): Promise<UploadState> {
   });
 }
 
+export interface InterruptOptions {
+  /** 注入前那份上传至少已检查的行数（缺省 0） */
+  minProcessed?: number;
+  /** 等待可注入状态的上限（缺省 60 秒） */
+  timeoutMs?: number;
+}
+
 /**
  * 断开 worker 处理本用例那份上传所用的数据库连接（编码计划 12.1）。
- * 条件（那份正在处理、至少还剩 500 行）不满足时每 200 ms 重新判断，最多 60 秒，超时则明确失败。
- * 返回注入时那份上传的状态。
+ * 用同一个连接每 25 ms 执行一次“判断 + 断开”的单条语句，判断与断开之间没有往返间隔；
+ * 条件（那份正在处理、已检查不少于 minProcessed 行、至少还剩 500 行）不满足时继续等待。
+ * 那份已结束（已完成或无法处理）或超时则立即明确失败，并附诊断（各连接名的会话数、worker 锁持有者）。
+ * 返回注入时（同一快照）那份上传的状态。
  */
-export async function interruptOwnUpload(uploadId: string, timeoutMs = 60_000): Promise<UploadState> {
+export async function interruptOwnUpload(uploadId: string, opts: InterruptOptions = {}): Promise<UploadState> {
+  const minProcessed = opts.minProcessed ?? 0;
+  const timeoutMs = opts.timeoutMs ?? 60_000;
   return withClient(async (c) => {
     const deadline = Date.now() + timeoutMs;
+    let injectableSeen = 0;
     for (;;) {
-      const before = (await c.query<UploadState>(OBSERVE_UPLOAD_SQL, [uploadId])).rows[0];
-      const r = await c.query<{ terminated: number }>(INTERRUPT_OWN_UPLOAD_SQL, [uploadId, INTERRUPT_MARGIN_ROWS]);
-      if (r.rows[0].terminated > 0) return before;
-      if (Date.now() > deadline) {
-        throw new Error(`upload ${uploadId} was not in an injectable processing state within ${timeoutMs} ms (status=${before?.status}, processed=${before?.processed_rows}, total=${before?.total_rows})`);
+      const r = (await c.query<UploadState & { injectable: number; terminated: number }>(
+        INTERRUPT_OWN_UPLOAD_SQL, [uploadId, INTERRUPT_MARGIN_ROWS, minProcessed])).rows[0];
+      if (r.terminated > 0) {
+        return { status: r.status, processed_rows: r.processed_rows, total_rows: r.total_rows, attempts: r.attempts };
       }
-      await new Promise((res) => setTimeout(res, 200));
+      if (r.injectable > 0) injectableSeen += 1;
+      if (r.injectable === 0) {
+        const now = (await c.query<UploadState>(OBSERVE_UPLOAD_SQL, [uploadId])).rows[0];
+        const ended = !now || (now.status !== 'queued' && now.status !== 'processing');
+        if (ended || Date.now() > deadline) {
+          throw new Error(await diagnose(c, uploadId, now, minProcessed, injectableSeen, ended ? 'ended before it could be interrupted' : `not interrupted within ${timeoutMs} ms`));
+        }
+      } else if (Date.now() > deadline) {
+        throw new Error(await diagnose(c, uploadId, r, minProcessed, injectableSeen, `not interrupted within ${timeoutMs} ms`));
+      }
+      await new Promise((res) => setTimeout(res, 25));
     }
   });
+}
+
+async function diagnose(c: Client, uploadId: string, s: UploadState | undefined, minProcessed: number, injectableSeen: number, what: string): Promise<string> {
+  const sessions = (await c.query<{ app: string; n: number }>(DIAG_SESSIONS_SQL)).rows.map((x) => `${x.app}=${x.n}`).join(', ');
+  const lock = (await c.query<{ app: string }>(DIAG_WORKER_LOCK_SQL)).rows.map((x) => x.app).join(', ') || '(none)';
+  return `upload ${uploadId} ${what} (status=${s?.status}, processed=${s?.processed_rows}, total=${s?.total_rows}; ` +
+    `required processed>=${minProcessed} and remaining>=${INTERRUPT_MARGIN_ROWS}; injectable polls without a matching rbc-worker session=${injectableSeen}; ` +
+    `sessions in this database by application_name: ${sessions || '(none)'}; worker lock holder: ${lock})`;
 }

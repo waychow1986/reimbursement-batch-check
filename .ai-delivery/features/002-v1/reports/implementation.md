@@ -12,6 +12,7 @@
   - W6 与页面（AC-2、AC-5、AC-11～AC-13 页面部分；LF-001～LF-009）：`public/history.html`、`public/js/history.js`（文件名搜索框、匹配说明、无匹配提示、“清除搜索”“清除搜索和筛选”、`q` 记在地址中、`allTotal = 0` 时不显示列表）；`public/result.html`、`public/js/result.js`（报销人/发票号码搜索、匹配说明、无匹配、处理时出错文字、处理中取不到进度时保留最后进度并提示）；`public/common.js`（`searchTerm`、`highlight`）；`public/style.css`（搜索框、手机宽度占满一行）。截图见 `reports/screenshots/LF-001.png`～`LF-009.png`。
   - 端到端（S8）：`e2e/helpers/db-fault-sql.ts`、`e2e/helpers/db-fault.ts`、`e2e/helpers/api.ts` 辅助；`e2e/tests/recovery.spec.ts`、`progress.spec.ts`、`login-enum.spec.ts`、`search.spec.ts`（新）；`history.spec.ts` 第 55 行按钮名改为“清除搜索和筛选”（计划 9.1 有意改动）；`e2e/package.json` 加 `pg`、`@types/pg`。
   - 开发者命令与部署声明：`runtime/deployment.json`、`docs/deployment.json`（`fullEndToEndCommands`）、`docs/dependencies.json` 由计划会话写入，本次核对未改；5 条全量命令合计覆盖 `e2e/tests/` 全部 13 个文件，每个只出现一次（脚本核对）。
+  - 测试环境退回（2026-12-04，`recovery.spec.ts` 的 AC-1/AC-3/AC-4 与 AC-2 两项）：判定为端到端用例（故障注入辅助）的问题，已改用例，见下方“测试环境退回的处理”。
 - 正在做：无。
 - 剩余：无（测试环境部署、全量端到端与冒烟由平台执行）。
 - 关键决定：
@@ -28,6 +29,25 @@
 - T-R0（需求原文第 1 条症状）：修改前在旧主循环上运行——断开 3 秒（使“标为失败”的写库也失败）后恢复，60 秒后仍为 `status=processing processed=500`，用例失败（64.8 s）。修改后同一用例通过（约 12～16 s 内完成）。根因：`processUpload` 吞掉了标记失败的写库错误（旧 `process.ts:129`），而残留“处理中”只在线程启动时重新排队。
 
 - 登录（需求原文第 3 条症状）：修改前 T-A2 失败——“存在的用户名 + 错口令”平均 40.3 ms，不存在的用户名 1.8 ms；T-A3（不存在的用户名第 5 次仍 401）、T-A4 失败；T-A1 修改前已通过（返回体本就相同）。修改后 T-A1～T-A5 通过，T-A2 连续再跑 3 次均通过。
+
+## 测试环境退回的处理（2026-12-04）
+
+**现象**：准备测试环境时 `fullEndToEndCommands[0]` 与 `functionalTests[0]` 中 `recovery.spec.ts` 的 AC-1/AC-3/AC-4、AC-2 两项失败，均为 `interruptOwnUpload` 在 60 秒内没有断开任何连接，那份上传随后正常“已完成”（AC-1：2000/2000；AC-2：3000/3000）。其余 10 项通过。
+
+**判断：用例的问题，不是产品的问题。** 产品在测试环境中照常处理完这两份上传，结果页、进度、搜索与登录用例均通过；失败点在故障注入辅助没能找到并断开“处理这份上传的 worker 连接”，被测的恢复行为根本没有被触发。本会话在本机复现了两种能得到同一报错的情形：
+
+1. **处理比用例假设的快**（本机行延时设为 0）：3000 行 557 ms 处理完，旧辅助“先读状态、再新建连接判断并断开”的间隔里那份已经处理完，得到与测试环境逐字相同的报错（AC-2）。不过测试环境 `progress.spec.ts` 用时 7.8 s，与本机行延时 3 时的 7.8 s 相同，说明测试环境行延时大约是 3，这一情形不太可能是测试环境的主因，但旧辅助对处理速度确实过于敏感。
+2. **处理这份上传的连接不叫 `rbc-worker`**：本机同时运行一个本次改动前版本的服务实例（它的 worker 连接没有设连接名）并让它先拿到 worker 锁，上传由它处理，旧辅助得到与测试环境同样的“超时 + 已完成”。测试环境 AC-2 在约 9 秒的可注入窗口里每 200 ms 判断一次仍一次都没断开，更符合这一类（处理用连接在 `pg_stat_activity` 中不叫 `rbc-worker`：例如同一测试数据库上还有别的应用实例持有 worker 锁，或连接经过不保留连接名的中间层）。会话中读不到测试环境，无法确认是哪一种。
+
+**修改（只改端到端辅助与 recovery 用例，产品代码未改）**：
+
+- `e2e/helpers/db-fault-sql.ts`：注入语句增加参数 `$3`“注入前至少已检查的行数”，并返回同一快照下的状态与 `injectable`（上传是否处于可注入状态）。判断与断开仍在同一条语句中，原有的隔离条件（只断 `rbc-worker`、余量 ≥ 500 行）不变。新增两条只读诊断语句（各连接名的会话数、worker 锁持有者的连接名）。
+- `e2e/helpers/db-fault.ts`：`interruptOwnUpload(id, { minProcessed, timeoutMs })` 在同一个连接上每 25 ms 执行一次注入语句，取消“读状态 → 新建连接 → 判断”之间的往返间隔。那份上传已结束时立即失败，不再空等 60 秒。失败信息附诊断：要求的条件、“可注入但没有找到 `rbc-worker` 会话”的次数、各连接名的会话数、worker 锁持有者。上面第 2 种情形在本机的报错示例：`injectable polls without a matching rbc-worker session=288; sessions in this database by application_name: (empty)=2, rbc-worker-lock=1; worker lock holder: (empty)`。
+- `e2e/tests/recovery.spec.ts`：① 文件由 2000 行改为 3000 行（基线与中断两份相同）：结果页 2 秒刷新一次，页面显示 ≤ 1200 行时实际进度可能已超过 1500 行（2000 行时余量不足）。注入以页面最后显示的 X 作为 `minProcessed`。③ 不再单独轮询状态，每次注入以“上次注入时的行数 + 100”作为 `minProcessed`。断言没有放宽：AC-1～AC-4 的全部断言不变，其中 AC-4 的“不小于中断前页面最后显示的数值”现在由注入条件保证注入点不早于该值。
+- `test/integration/recovery.test.ts`（T-R9）：按新语句补第三个参数 `0`，断言不变。
+- `plan.md` 12.1 第 4 点与 13.3 ① 按上述调整同步更新（非实质偏离：证明方式仍是同一种故障注入）。
+
+**若测试环境仍失败**：失败信息里会直接给出原因。“可注入但没有找到 `rbc-worker` 会话”大于 0 且 worker 锁持有者不是 `rbc-worker-lock`，说明测试数据库上另有应用实例在处理上传，需要平台或技术负责人排查测试环境（例如旧版本实例仍连在同一数据库上），这不是本次代码能解决的问题。
 
 ## AC-10 正确登录前后对比（计划 7.4）
 
@@ -81,3 +101,22 @@
 
 - 本机端到端输出：AC-7 两组平均 41.3 ms / 41.6 ms；AC-10 正确登录 20 次平均 43.5 ms。
 - 未运行：既有端到端用例（auth、upload、template、rules、layout、annotated、limits、history-dup）与冒烟集，按规则由平台在测试环境执行；未在测试环境验证（H3、H4 需在准备测试环境时确认）。
+
+## 运行结果（测试环境退回后的修改，2026-12-04）
+
+| 命令 | 结果 | 用时 |
+|---|---|---|
+| `npm run lint` | 通过 | 约 5 s |
+| `npm run build` | 通过 | 约 1 s |
+| `npm test` | 100/100 通过 | 约 2 s |
+| `npm run test:integration`（dev PostgreSQL） | 75/75 通过 | 133 s |
+| `functionalTests` 命令全文（本机 `localhost:8080`，行延时 3） | 12/12 通过 | 96 s（含 npm ci） |
+| `recovery.spec.ts` 两份同时运行（模拟全量命令与 functionalTests 并行，行延时 3） | 各 3/3 通过 | 1.5 min / 1.9 min |
+| 修改前辅助、行延时 0（复现情形 1） | AC-1、AC-2 失败（AC-2 报错与测试环境相同） | — |
+| 修改后辅助、另有一个改动前版本的实例持有 worker 锁（复现情形 2） | AC-2 按预期失败，诊断显示锁持有者为 `(empty)`，未找到 `rbc-worker` 会话 | 10.6 s |
+
+未运行：既有端到端用例与冒烟集（由平台执行）；未在测试环境验证。
+
+### 实现中自定的事项（测试环境退回后的修改）
+
+无（只改端到端辅助与用例，不涉及产品行为）。

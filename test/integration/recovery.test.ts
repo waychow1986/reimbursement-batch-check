@@ -276,10 +276,10 @@ describe('T-R9 端到端注入语句只影响本用例那份上传（编码计�
     const w = startWorker({ rowDelayMs: 2 });
     try {
       expect(await waitFor(async () => (await state(b)).processed_rows >= 300, 60000, 50)).toBe(true);
-      expect((await db.pool.query(INTERRUPT_OWN_UPLOAD_SQL, [a, 500])).rows[0].terminated).toBe(0);
-      expect((await db.pool.query(INTERRUPT_OWN_UPLOAD_SQL, [b, 1_000_000])).rows[0].terminated).toBe(0);
+      expect((await db.pool.query(INTERRUPT_OWN_UPLOAD_SQL, [a, 500, 0])).rows[0].terminated).toBe(0);
+      expect((await db.pool.query(INTERRUPT_OWN_UPLOAD_SQL, [b, 1_000_000, 0])).rows[0].terminated).toBe(0);
       const xb = (await state(b)).processed_rows;
-      const t = (await db.pool.query(INTERRUPT_OWN_UPLOAD_SQL, [b, 500])).rows[0].terminated;
+      const t = (await db.pool.query(INTERRUPT_OWN_UPLOAD_SQL, [b, 500, 0])).rows[0].terminated;
       expect(t).toBeGreaterThanOrEqual(1);
       const alive = (await db.pool.query<{ pid: number }>('SELECT pid FROM pg_stat_activity WHERE pid = ANY($1)', [[lockPid, webPid.pid]])).rows;
       expect(alive).toHaveLength(2);

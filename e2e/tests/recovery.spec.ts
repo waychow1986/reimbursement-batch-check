@@ -65,7 +65,8 @@ async function sheetCells(buf: Buffer) {
 }
 
 test('AC-1/AC-3/AC-4 中途断开后接着处理完：已检查行数不回退，结果与不中断时相同；排队中的照常完成', async ({ page }) => {
-  const file = await makeXlsx(variedRows(2000, 'A'));
+  // 3000 行：页面上 2 秒一次刷新的进度落后时，注入点离“至少还剩 500 行”的余量仍有充足空间
+  const file = await makeXlsx(variedRows(3000, 'A'));
   const base = await uploadApi(api, file, `恢复-基线-${runId}.xlsx`, MONTH);
   const baseDone = await waitFinished(api, base.id);
   expect(baseDone.status).toBe('completed');
@@ -77,7 +78,8 @@ test('AC-1/AC-3/AC-4 中途断开后接着处理完：已检查行数不回退�
   const before = await waitPage(page, (p) => p.x >= 300 && p.x <= 1200, 180_000);
   // 本用例另有一份排队中的小文件（AC-3：故障期间排队的照常处理）
   const q = await uploadApi(api, await makeXlsx(variedRows(20, 'Q')), `恢复-排队-${runId}.xlsx`, MONTH);
-  const injectedAt = await interruptOwnUpload(b.id);
+  // 注入点不早于页面最后显示的进度（判断与断开在同一条语句中，编码计划 12.1）
+  const injectedAt = await interruptOwnUpload(b.id, { minProcessed: before.x });
   expect(injectedAt.status).toBe('processing');
 
   // 每 500 ms 读页面上的“已检查 X 行”：从不小于中断前的值；10 分钟内重新增长；最终已完成
@@ -115,16 +117,9 @@ test('AC-2 同一份 3 次尝试仍不成功：无法处理，结果页与上传
   const u = await uploadApi(api, await makeXlsx(variedRows(3000, 'F')), `恢复-出错-${runId}.xlsx`, MONTH);
   let last = 0;
   for (let k = 0; k < 3; k++) {
-    // 每次等进度比上次注入时再增长至少 100 行（即已从上次中断处接着检查）再注入
-    const end = Date.now() + 10 * 60_000;
-    for (;;) {
-      const s = await observeUpload(u.id);
-      if (s.status === 'processing' && s.total_rows !== null && s.processed_rows >= last + 100) break;
-      expect(s.status, `第 ${k + 1} 次注入前`).not.toBe('completed');
-      expect(Date.now()).toBeLessThan(end);
-      await sleep(100);
-    }
-    const at = await interruptOwnUpload(u.id);
+    // 每次等进度比上次注入时再增长至少 100 行（即已从上次中断处接着检查）再注入；判断与断开在同一条语句中
+    const at = await interruptOwnUpload(u.id, { minProcessed: last + 100, timeoutMs: 10 * 60_000 });
+    expect(at.status, `第 ${k + 1} 次注入时`).toBe('processing');
     last = at.processed_rows;
   }
   const fin1 = await waitFinished(api, u.id, 10 * 60_000);
