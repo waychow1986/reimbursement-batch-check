@@ -162,6 +162,7 @@ td.nowrap, th.nowrap { white-space: nowrap; }
 .proto-bar .sp { flex: 1; }
 .proto-note { background: #fffbea; border: 1px dashed #eab308; color: #713f12; border-radius: 6px; padding: 8px 12px; font-size: 12px; margin: 0 0 14px; }
 .tbd { display: inline-block; background: #fde047; color: #713f12; font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; cursor: help; white-space: nowrap; }
+.tbd.done { background: #dcfce7; color: #166534; }
 .search { position: relative; display: inline-flex; align-items: center; }
 .search input[type=search] { border: 1px solid #d1d5db; border-radius: 6px; padding: 7px 30px 7px 30px; font-size: 14px; min-width: 240px; background: #fff; font-family: inherit; }
 .search input[type=search]::-webkit-search-cancel-button { display: none; }

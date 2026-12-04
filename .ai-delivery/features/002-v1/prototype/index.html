@@ -2,14 +2,14 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>本次改动目录 - 报销明细核对（原型）</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <h1>报销明细核对 · 第 2 次改版原型（第 1 轮）</h1>
-  <p class="sub">在已上线页面上改：样式、布局、窄屏竖排都沿用现有页面，只画本次改动到的地方。每页顶部黄色条可切换画面状态；画面上黄色的“待定 N”是意图里没写、需要您决定的规则（鼠标停留可看内容，完整清单见 <a href="ROUNDS.md">ROUNDS.md</a>）。数据都是写死的示例。</p>
+  <h1>报销明细核对 · 第 2 次改版原型（第 2 轮）</h1>
+  <p class="sub">在已上线页面上改：样式、布局、窄屏竖排都沿用现有页面，只画本次改动到的地方。每页顶部黄色条可切换画面状态；画面上绿色的“已定 N”是意图里没写、已由您决定的规则（鼠标停留可看内容，完整清单见 <a href="ROUNDS.md">ROUNDS.md</a>）。数据都是写死的示例。</p>
 
   <div class="card">
     <h2>1. 处理中遇到短暂故障后恢复、实在不行明确出错（AC-1～AC-4）</h2>
     <ul class="map-list">
       <li><a href="result.html?state=processing">结果页 · 处理中</a><span class="small">已检查 X / 共 Y 行，每 2 秒刷新</span></li>
-      <li><a href="result.html?state=outage">结果页 · 数据库暂时连不上期间</a><span class="small">保留最后的进度并提示无需重新上传</span> <span class="tbd" data-rule="5"></span></li>
+      <li><a href="result.html?state=outage">结果页 · 数据库暂时连不上期间</a><span class="small">保留最后的进度，提示系统正在自动重试、通常无需重新上传</span> <span class="tbd" data-rule="5"></span></li>
       <li><a href="result.html?state=resumed">结果页 · 恢复后接着检查</a><span class="small">从 3,120 行接着走，不回到 0</span> <span class="tbd" data-rule="6"></span></li>
       <li><a href="result.html?state=failed">结果页 · 处理时出错</a><span class="small">3 次仍不成功，或非短暂故障</span> <span class="tbd" data-rule="7"></span></li>
       <li><a href="history.html?state=failed">上传记录页 · 处理时出错的那一行</a></li>

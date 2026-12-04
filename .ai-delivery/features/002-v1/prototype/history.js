@@ -51,7 +51,7 @@
   });
   $('f-q').value = st.q; sel.value = st.month; $('f-status').value = st.status; $('f-uploader').value = st.uploader;
 
-  function term() { return st.q.trim(); }        // 待定 1：首尾空格忽略
+  function term() { return st.q.trim(); }        // 规则 1（已定）：首尾空格忽略
   function hasAny() { return !!(term() || st.month || st.status || st.uploader); }
 
   function syncUrl() {

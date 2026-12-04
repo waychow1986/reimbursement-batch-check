@@ -48,7 +48,7 @@
       window.protoMarkTbd($('progress-text'));
     }, 2000);
   }
-  if (S === 'outage') showProgress(3120, ' · 暂停中，恢复后接着检查');
+  if (S === 'outage') showProgress(3120, ' · 暂停中，系统恢复后接着检查');
   if (S === 'queued') $('queue-text').textContent = '前面还有 1 份表格在检查（正在检查 市场部_12月报销.xlsx，3,120 / 5,000 行），完成后自动开始检查这一份。';
 
   if (key !== 'issues') return;
@@ -94,7 +94,7 @@
   var st = { q: pre.q || '', type: pre.type || '', page: 1 };
   $('q').value = st.q;
 
-  function term() { return st.q.trim(); }   // 待定 1
+  function term() { return st.q.trim(); }   // 规则 1（已定）
   function match(r, q) { return P.contains(r.name, q) || P.contains(r.inv, q, true); }
   function typeTitle(t) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0] === t) return TYPES[i][1]; return ''; }
 
