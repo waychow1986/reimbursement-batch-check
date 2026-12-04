@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "已按本次交付分支代码更新系统现状：检查点式后台处理与短暂故障接管（最多 3 次）、worker 取锁与连接名、迁移 002 与 login_failures 表、不存在的用户名的同等校验与锁定、上传记录按文件名与结果页按报销人/发票号码搜索（q、allTotal）、页面出错与取不到进度的显示、新增日志事件、测试与冒烟集；每条注明出处，其余部分保持原样。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}
