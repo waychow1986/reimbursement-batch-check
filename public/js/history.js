@@ -4,12 +4,16 @@
   var PAGE_SIZE = 20;
   var params = new URLSearchParams(location.search);
   var state = {
+    q: A.searchTerm(params.get('q')),
     month: params.get('month') || '',
     status: params.get('status') || '',
     uploader: params.get('uploader') || '',
     page: Math.max(1, parseInt(params.get('page') || '1', 10) || 1),
   };
   var timer = null;
+  var seq = 0; // 只采用最后一次请求的结果（输入较快时旧请求可能后返回）
+  $('f-q').value = state.q;
+  $('q-clear').hidden = !$('f-q').value;
 
   (function fillMonths() {
     var now = new Date(Date.now() + 8 * 3600 * 1000);
@@ -33,6 +37,7 @@
 
   function syncUrl() {
     var q = new URLSearchParams();
+    if (state.q) q.set('q', state.q);
     if (state.month) q.set('month', state.month);
     if (state.status) q.set('status', state.status);
     if (state.uploader) q.set('uploader', state.uploader);
@@ -41,6 +46,29 @@
     history.replaceState(null, '', '/history' + (s ? '?' + s : ''));
   }
   function hasFilter() { return !!(state.month || state.status || state.uploader); }
+  function hasAny() { return !!(state.q || hasFilter()); }
+
+  // 按文件名搜索：停止输入 300 ms 或按回车后查询，回到第 1 页（规格 FR-025、FR-038）
+  var typing = null;
+  function applySearch() {
+    if (typing) { clearTimeout(typing); typing = null; }
+    var v = A.searchTerm($('f-q').value);
+    if (v === state.q) return;
+    state.q = v; state.page = 1; load();
+  }
+  $('f-q').addEventListener('input', function () {
+    $('q-clear').hidden = !this.value;
+    if (typing) clearTimeout(typing);
+    typing = setTimeout(applySearch, 300);
+  });
+  $('f-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applySearch(); } else if (e.key === 'Escape' && this.value) { e.preventDefault(); clearSearch(); } });
+  function clearSearch() {
+    $('f-q').value = ''; $('q-clear').hidden = true;
+    applySearch();
+    $('f-q').focus();
+  }
+  $('q-clear').addEventListener('click', clearSearch);
+  $('clear-q-2').addEventListener('click', clearSearch);
 
   function onFilter() {
     state.month = $('f-month').value;
@@ -51,6 +79,8 @@
   }
   ['f-month', 'f-status', 'f-uploader'].forEach(function (id) { $(id).addEventListener('change', onFilter); });
   function clearFilters() {
+    $('f-q').value = ''; $('q-clear').hidden = true; state.q = '';
+    if (typing) { clearTimeout(typing); typing = null; }
     $('f-month').value = ''; $('f-status').value = ''; $('f-uploader').value = '';
     onFilter();
   }
@@ -99,20 +129,42 @@
   function load() {
     if (timer) { clearTimeout(timer); timer = null; }
     syncUrl();
-    $('clear-filters').hidden = !hasFilter();
+    $('clear-filters').hidden = !hasAny();
     var q = new URLSearchParams({ page: String(state.page), pageSize: String(PAGE_SIZE) });
+    if (state.q) q.set('q', state.q);
     if (state.month) q.set('month', state.month);
     if (state.status) q.set('status', state.status);
     if (state.uploader) q.set('uploaderId', state.uploader);
+    var mine = ++seq;
     A.api('GET', '/api/uploads?' + q.toString()).then(function (res) {
+      if (mine !== seq) return;
       var body = A.clear($('list-body'));
-      if (!res.ok) { body.appendChild(el('tr', null, el('td', { colspan: '8', class: 'loading', text: res.error.message }))); return; }
+      if (!res.ok) {
+        $('table-wrap').hidden = false; $('nomatch').hidden = true;
+        body.appendChild(el('tr', null, el('td', { colspan: '8', class: 'loading', text: res.error.message })));
+        return;
+      }
       var d = res.data;
-      if (d.total === 0 && !hasFilter()) {
+      // 还没有任何上传：不显示列表卡片与搜索框（规格 FR-028）
+      if (d.allTotal === 0) {
         $('list-card').hidden = true; $('empty').hidden = false; $('queue-note').hidden = true;
         return;
       }
       $('list-card').hidden = false; $('empty').hidden = true; $('queue-note').hidden = false;
+      var cond = hasFilter() ? '且符合筛选条件' : '';
+      var info = A.clear($('search-info'));
+      info.hidden = !state.q;
+      if (state.q) {
+        info.appendChild(document.createTextNode('在全部 ' + A.fmtNum(d.allTotal) + ' 条上传记录中，文件名包含“'));
+        info.appendChild(el('b', { text: state.q }));
+        info.appendChild(document.createTextNode('”' + cond + '的有 '));
+        info.appendChild(el('b', { text: A.fmtNum(d.total) }));
+        info.appendChild(document.createTextNode(' 条。'));
+      }
+      $('nomatch-text').textContent = state.q
+        ? '没有文件名包含“' + state.q + '”' + cond + '的上传记录。'
+        : '没有符合筛选条件的上传记录。';
+      $('clear-q-2').hidden = !state.q;
       $('nomatch').hidden = d.items.length > 0;
       $('table-wrap').hidden = d.items.length === 0;
       $('pager').hidden = d.items.length === 0;
@@ -121,7 +173,7 @@
       d.items.forEach(function (u) {
         if (u.status === 'queued' || u.status === 'processing') running = true;
         var key = A.statusKey(u);
-        var nameCell = el('td', null, el('a', { href: '/uploads/' + u.id, text: u.fileName }));
+        var nameCell = el('td', null, el('a', { href: '/uploads/' + u.id }, A.highlight(u.fileName, state.q)));
         if (u.replaces) nameCell.appendChild(el('div', { class: 'small', text: '替换了 ' + A.fmtTime(u.replaces.uploadedAt) + ' 的「' + u.replaces.fileName + '」' }));
         body.appendChild(el('tr', { class: key === 'replaced' ? 'muted' : null, 'data-upload-id': u.id },
           nameCell,
@@ -134,7 +186,7 @@
           el('td', { class: 'nowrap' }, actions(u))));
       });
       renderPager(d.total);
-      if (running) timer = setTimeout(load, 3000);
+      if (running) timer = setTimeout(load, 2000);
     });
   }
   load();

@@ -145,3 +145,46 @@ export function monthOffset(offset: number): string {
 export function monthLabel(m: string): string {
   return `${m.slice(0, 4)} 年 ${m.slice(5, 7)} 月`;
 }
+
+// ── 迭代 2（编码计划 S8）：搜索、问题行、标注表格与页面进度的辅助 ──
+
+export interface UploadList { items: UploadSummary[]; total: number; page: number; pageSize: number; allTotal: number }
+
+export async function listUploads(api: APIRequestContext, query: Record<string, string>): Promise<UploadList> {
+  const r = await api.get(`/api/uploads?${new URLSearchParams(query).toString()}`);
+  expect(r.status()).toBe(200);
+  return r.json();
+}
+
+export interface IssueRow { rowNumber: number; cells: Record<string, string>; issues: { type: string; title: string; message: string }[] }
+
+export async function issuesPage(api: APIRequestContext, id: string, query: Record<string, string> = {}): Promise<{ items: IssueRow[]; total: number }> {
+  const r = await api.get(`/api/uploads/${id}/issues?${new URLSearchParams(query).toString()}`);
+  expect(r.status()).toBe(200);
+  return r.json();
+}
+
+/** 逐页取出这次上传的全部问题行 */
+export async function allIssues(api: APIRequestContext, id: string): Promise<IssueRow[]> {
+  const out: IssueRow[] = [];
+  for (let page = 1; ; page++) {
+    const p = await issuesPage(api, id, { page: String(page), pageSize: '500' });
+    out.push(...p.items);
+    if (out.length >= p.total || p.items.length === 0) return out;
+  }
+}
+
+export async function downloadAnnotated(api: APIRequestContext, id: string): Promise<Buffer> {
+  const r = await api.get(`/downloads/uploads/${id}/annotated`);
+  expect(r.status()).toBe(200);
+  return r.body();
+}
+
+/** 结果页“已检查 X / 共 Y 行”的两个数字；还没有时返回 null */
+export async function pageProgress(page: Page): Promise<{ x: number; y: number } | null> {
+  const t = await page.locator('#progress-text').textContent().catch(() => null);
+  const m = /已检查\s*([\d,]+)\s*\/\s*([\d,]+)\s*行/.exec(t ?? '');
+  return m ? { x: Number(m[1].replace(/,/g, '')), y: Number(m[2].replace(/,/g, '')) } : null;
+}
+
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

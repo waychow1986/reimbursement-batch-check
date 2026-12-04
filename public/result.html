@@ -8,6 +8,9 @@
   <div class="card empty" id="notfound" hidden><div class="ico" aria-hidden="true">🔍</div>找不到这次上传。<div style="margin-top:12px"><a class="btn" href="/history">返回上传记录</a></div></div>
 
   <div id="page" hidden>
+    <div class="alert warn" id="outage-alert" role="status" hidden>
+      <b>暂时取不到最新进度。</b>系统正在自动重试，通常无需重新上传；若最终处理不了，会提示你重新上传。下面是最后一次取到的进度（<span id="outage-time"></span>）。
+    </div>
     <div class="card">
       <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div style="flex:1;min-width:240px">
@@ -54,15 +57,26 @@
         <div class="stat"><div class="n" id="s-pass"></div><div class="l">通过的行</div></div>
       </div>
       <div class="card">
-        <div class="toolbar"><h2 style="margin:0">有问题的行</h2></div>
+        <div class="toolbar">
+          <h2 style="margin:0">有问题的行</h2>
+          <span class="sp"></span>
+          <div class="search">
+            <span class="ico" aria-hidden="true">🔍</span>
+            <label class="sr-only" for="q">搜索报销人或发票号码</label>
+            <input type="search" id="q" placeholder="搜索报销人或发票号码" maxlength="100" autocomplete="off">
+            <button type="button" class="x" id="q-clear" aria-label="清除搜索" hidden>×</button>
+          </div>
+        </div>
         <div class="chips" role="group" aria-label="按问题类型筛选" id="chips"></div>
+        <p class="search-info" id="search-info" aria-live="polite" hidden></p>
         <p class="small" style="margin-top:0">行号为原表格中的行号（第 1 行为列标题）。一行有多个问题时全部列出，因此各类数量之和可能大于问题行数。<br>完全空白的行跳过、不计入总行数；发票号码去掉所有空格后完全相同才算重复；某项必填为空时，依赖该项的检查（查重、上限、日期）不再判断。</p>
-        <div class="table-wrap">
+        <div class="table-wrap" id="table-wrap">
           <table aria-label="有问题的行">
             <thead><tr><th scope="col" class="num">行号</th><th scope="col">部门</th><th scope="col">报销人</th><th scope="col">报销日期</th><th scope="col">类别</th><th scope="col">发票号码</th><th scope="col" class="num">金额（元）</th><th scope="col" style="width:38%">问题</th></tr></thead>
             <tbody id="issues-body"></tbody>
           </table>
         </div>
+        <div class="empty" id="nomatch" hidden><div class="ico" aria-hidden="true">🔍</div><span id="nomatch-text"></span><div style="margin-top:12px"><button type="button" class="btn sm" id="q-clear-2">清除搜索</button></div></div>
         <nav class="pager" aria-label="分页" id="pager"></nav>
       </div>
     </div>

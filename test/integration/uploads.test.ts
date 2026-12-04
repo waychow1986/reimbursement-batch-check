@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Express } from 'express';
 import { createApp } from '../../src/app';
 import { bootstrapAdmin } from '../../src/auth/bootstrap';
-import { claimNext, processUpload, recoverInterrupted } from '../../src/worker/process';
+import { claimNext, processUpload, takeOverInterrupted } from '../../src/worker/process';
 import { currentMonth } from '../../src/uploads/months';
 import { loadWorkbook } from '../../src/xlsx';
 import { goodRow, makeXlsx } from '../fixtures/make';
@@ -341,21 +341,41 @@ describe('AC5、AC6 后台处理、进度、排队与恢复', () => {
     await drain();
   });
 
-  it('interrupted processing is re-queued and re-processed with the same result; 3rd interruption fails', async () => {
+  // 迭代 2 有意改变（编码计划 S3、T-R8；规格 FR-002、FR-007）：中断后不再重新排队、从 0 开始，而是保持处理中、从检查点接着。
+  it('interrupted processing stays processing, resumes from checkpoint with the same result; 3rd interruption fails', async () => {
     seq++;
-    const r = await upload(fa.agent, await makeXlsx([goodRow(1, { 金额: 'abc', 发票号码: inv('X') })]), 'crash.xlsx');
+    const transient = () => Object.assign(new Error('Connection terminated unexpectedly'), {});
+    const rows = Array.from({ length: 300 }, (_, i) => goodRow(i + 1, i % 50 === 0 ? { 金额: 'abc' } : {}, `CR${seq}-`));
+    const r = await upload(fa.agent, await makeXlsx(rows), 'crash.xlsx');
     const id = (await claimNext(db.pool))!;
-    await recoverInterrupted(db.pool);
+    expect(id).toBe(r.body.upload.id);
+    const out1 = await processUpload(db.pool, id, { progressEveryRows: 100, onProgress: (n) => { if (n === 200) throw transient(); } });
+    expect(out1).toBe('interrupted');
     let d = await detail(fa.agent, id);
-    expect(d.status).toBe('queued');
-    await drain();
-    d = await detail(fa.agent, r.body.upload.id);
-    expect(d).toMatchObject({ status: 'completed', problemRows: 1 });
+    expect(d).toMatchObject({ status: 'processing', processedRows: 200, totalRows: 300 });
+    expect(await takeOverInterrupted(db.pool)).toBe(id);
+    d = await detail(fa.agent, id);
+    expect(d).toMatchObject({ status: 'processing', processedRows: 200, totalRows: 300 });
+    const seen: number[] = [];
+    expect(await processUpload(db.pool, id, { progressEveryRows: 100, onProgress: (n) => { seen.push(n); } })).toBe('completed');
+    expect(Math.min(...seen)).toBeGreaterThan(200);
+    d = await detail(fa.agent, id);
+    expect(d).toMatchObject({ status: 'completed', totalRows: 300, processedRows: 300, problemRows: 6 });
+    const items = (await issuesOf(fa.agent, id)).items;
+    expect(items.map((x: { rowNumber: number }) => x.rowNumber)).toEqual([2, 52, 102, 152, 202, 252]);
+    expect((await db.pool.query('SELECT attempts FROM uploads WHERE id = $1', [id])).rows[0].attempts).toBe(1);
+    expect((await db.pool.query('SELECT count(*)::int AS n FROM invoice_entries WHERE upload_id = $1', [id])).rows[0].n).toBe(300);
 
-    const r2 = await upload(fa.agent, await makeXlsx([goodRow(1)]), 'crash2.xlsx');
-    for (let i = 0; i < 3; i++) { await claimNext(db.pool); await recoverInterrupted(db.pool); }
-    d = await detail(fa.agent, r2.body.upload.id);
-    expect(d).toMatchObject({ status: 'failed', failure: { code: 'PROCESSING_ERROR' } });
+    const r2 = await upload(fa.agent, await makeXlsx(rows.map((x) => [...x])), 'crash2.xlsx');
+    const id2 = (await claimNext(db.pool))!;
+    expect(id2).toBe(r2.body.upload.id);
+    for (let i = 0; i < 3; i++) {
+      expect(await processUpload(db.pool, id2, { progressEveryRows: 50, onProgress: () => { throw transient(); } })).toBe('interrupted');
+      const next = await takeOverInterrupted(db.pool);
+      expect(next).toBe(i < 2 ? id2 : null);
+    }
+    d = await detail(fa.agent, id2);
+    expect(d).toMatchObject({ status: 'failed', failure: { code: 'PROCESSING_ERROR' }, failureSummary: '系统处理时出错，请重新上传' });
   });
 });
 

@@ -4,8 +4,13 @@
   var id = location.pathname.split('/').pop();
   var PAGE_SIZE = 200;
   var filter = '';
+  var search = '';       // 结果页搜索文字（不记在地址中，规格 FR-033）
+  var issuesSeq = 0;     // 只采用最后一次问题行请求的结果
   var page = 1;
   var lastStatus = null;
+  var current = null;    // 最近一次取到的上传
+  var lastOkAt = null;   // 最近一次取到进度的时间
+  var outage = false;    // 处理中暂时取不到最新进度（规格 FR-008）
   var TYPE_TITLE = {};
   var TYPE_CLASS = {};
   A.ISSUE_TYPES.forEach(function (t) { TYPE_TITLE[t[0]] = t[1]; TYPE_CLASS[t[0]] = t[2]; });
@@ -69,8 +74,9 @@
     t.appendChild(document.createTextNode(' / ' + A.fmtNum(total) + ' 行'));
     if (u.estimatedSecondsRemaining !== null && u.estimatedSecondsRemaining !== undefined) {
       var s = u.estimatedSecondsRemaining;
-      t.appendChild(document.createTextNode(' · ' + (s < 60 ? '预计还需不到 1 分钟' : '预计还需约 ' + Math.ceil(s / 60) + ' 分钟')));
+      if (!outage) t.appendChild(document.createTextNode(' · ' + (s < 60 ? '预计还需不到 1 分钟' : '预计还需约 ' + Math.ceil(s / 60) + ' 分钟')));
     }
+    if (outage) t.appendChild(el('span', { class: 'small', id: 'paused-note', text: ' · 暂停中，系统恢复后接着检查' }));
   }
 
   function renderQueued(u) {
@@ -111,7 +117,7 @@
       box.appendChild(el('p', { class: 'small', text: '请在 Excel 中打开确认后另存为 .xlsx 重新上传。这次上传不参与发票查重。' }));
     } else {
       box.appendChild(el('div', { class: 'alert bad', style: 'margin:0 0 12px', role: 'alert' },
-        el('b', { text: '系统处理这份表格时出错，没有产生检查结果。' }), el('br'), '请重新上传；多次出现时请联系管理员。'));
+        el('b', { text: '这份表格处理时出错，没有产生检查结果。' }), el('br'), '请重新上传；多次出现时请联系管理员。'));
       box.appendChild(el('p', { class: 'small', text: '这次上传不参与发票查重。' }));
     }
   }
@@ -121,6 +127,7 @@
     function chip(type, label) {
       var b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(filter === type), text: label });
       b.addEventListener('click', function () { filter = type; page = 1; renderChips(u); loadIssues(); });
+      // 问题类型按钮上的数量始终为这次上传的全部数量，不随搜索变化（规格 FR-031）
       return b;
     }
     chips.appendChild(chip('', '全部 ' + A.fmtNum(u.problemRows) + ' 行'));
@@ -132,22 +139,52 @@
     });
   }
 
-  function cell(v, cls) {
+  function cell(v, cls, hl) {
     var empty = v === null || v === undefined || String(v).trim() === '';
-    return el('td', { class: (cls || '') + (empty ? ' small' : ''), text: empty ? '（空）' : v });
+    if (empty || !hl) return el('td', { class: (cls || '') + (empty ? ' small' : ''), text: empty ? '（空）' : v });
+    return el('td', { class: cls || null }, hl);
   }
   function moneyText(v) {
     var s = String(v || '').trim();
     return /^\d+(\.\d+)?$/.test(s) ? A.fmtMoney(s.indexOf('.') >= 0 && s.split('.')[1].length > 2 ? s : Number(s).toFixed(2)) : s;
   }
 
+  function renderSearchInfo(total) {
+    var info = A.clear($('search-info'));
+    info.hidden = !search;
+    if (!search) return;
+    info.appendChild(document.createTextNode('在这次上传的全部 ' + A.fmtNum(current ? current.problemRows : 0) + ' 个问题行中' +
+      (filter ? '（问题类型：' + TYPE_TITLE[filter] + '）' : '') + '，报销人或发票号码包含“'));
+    info.appendChild(el('b', { text: search }));
+    info.appendChild(document.createTextNode('”的有 '));
+    info.appendChild(el('b', { text: A.fmtNum(total) }));
+    info.appendChild(document.createTextNode(' 行。'));
+  }
+
   function loadIssues() {
     var q = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
     if (filter) q.set('type', filter);
+    if (search) q.set('q', search);
     var body = $('issues-body');
+    var mine = ++issuesSeq;
+    var term = search;
     A.api('GET', '/api/uploads/' + id + '/issues?' + q.toString()).then(function (res) {
+      if (mine !== issuesSeq) return;
       A.clear(body);
-      if (!res.ok) { body.appendChild(el('tr', null, el('td', { colspan: '8', class: 'loading', text: res.error.message }))); return; }
+      if (!res.ok) {
+        $('table-wrap').hidden = false; $('nomatch').hidden = true; $('search-info').hidden = true;
+        body.appendChild(el('tr', null, el('td', { colspan: '8', class: 'loading', text: res.error.message })));
+        return;
+      }
+      var none = res.data.total === 0 && !!term;
+      renderSearchInfo(res.data.total);
+      $('nomatch').hidden = !none;
+      $('table-wrap').hidden = none;
+      $('pager').hidden = none;
+      if (none) {
+        $('nomatch-text').textContent = '这次上传的问题行中，没有报销人或发票号码包含“' + term + '”' + (filter ? '且有“' + TYPE_TITLE[filter] + '”问题' : '') + '的行。';
+        return;
+      }
       res.data.items.forEach(function (r) {
         var probs = el('td');
         r.issues.forEach(function (i) {
@@ -158,11 +195,12 @@
         }
         body.appendChild(el('tr', { 'data-row': String(r.rowNumber) },
           el('td', { class: 'num', text: A.fmtNum(r.rowNumber) }),
-          cell(r.cells['部门']), cell(r.cells['报销人']), cell(r.cells['报销日期']), cell(r.cells['类别']), cell(r.cells['发票号码']),
+          cell(r.cells['部门']), cell(r.cells['报销人'], '', term && A.highlight(r.cells['报销人'], term)), cell(r.cells['报销日期']), cell(r.cells['类别']),
+          cell(r.cells['发票号码'], '', term && A.highlight(r.cells['发票号码'], term, true)),
           cell(r.cells['金额'] ? moneyText(r.cells['金额']) : '', 'num'),
           probs));
       });
-      if (!res.data.items.length && filter) {
+      if (!res.data.items.length && filter && !term) {
         body.appendChild(el('tr', null, el('td', { colspan: '8', class: 'small', style: 'text-align:center;padding:20px', text: '没有“' + TYPE_TITLE[filter] + '”问题的行。' })));
       }
       renderPager(res.data.total);
@@ -185,7 +223,39 @@
     p.appendChild(el('button', { type: 'button', text: '下一页', disabled: page >= pages, on: { click: go(page + 1) } }));
   }
 
+  // 搜索报销人或发票号码：停止输入 300 ms 或按回车后查询，回到第 1 页（规格 FR-030、FR-038）
+  var typing = null;
+  function applySearch() {
+    if (typing) { clearTimeout(typing); typing = null; }
+    var v = A.searchTerm($('q').value);
+    if (v === search) return;
+    search = v; page = 1; loadIssues();
+  }
+  $('q').addEventListener('input', function () {
+    $('q-clear').hidden = !this.value;
+    if (typing) clearTimeout(typing);
+    typing = setTimeout(applySearch, 300);
+  });
+  $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applySearch(); } else if (e.key === 'Escape' && this.value) { e.preventDefault(); clearSearch(); } });
+  function clearSearch() {
+    $('q').value = ''; $('q-clear').hidden = true;
+    applySearch(); // 保留当前的问题类型筛选（规格 FR-032）
+    $('q').focus();
+  }
+  $('q-clear').addEventListener('click', clearSearch);
+  $('q-clear-2').addEventListener('click', clearSearch);
+
+  function setOutage(on) {
+    outage = on;
+    $('outage-alert').hidden = !on;
+    if (on && lastOkAt) {
+      var t = new Date(lastOkAt.getTime() + 8 * 3600 * 1000).toISOString().slice(11, 19); // 上海时间 HH:mm:ss
+      $('outage-time').textContent = t;
+    }
+  }
+
   function render(u) {
+    current = u;
     show('loading', false);
     show('page', true);
     renderHead(u);
@@ -214,6 +284,13 @@
 
   function load() {
     A.api('GET', '/api/uploads/' + encodeURIComponent(id)).then(function (res) {
+      // 处理中暂时取不到最新进度（网络失败或 5xx）：保留最后一次的进度并提示，2 秒后再试（规格 FR-008、LF-007）
+      if (!res.ok && current && current.status === 'processing' && (res.status === 0 || res.status >= 500)) {
+        setOutage(true);
+        renderProgress(current);
+        setTimeout(load, 2000);
+        return;
+      }
       if (!res.ok) {
         show('loading', false);
         if (res.status === 404) { show('notfound', true); return; }
@@ -222,6 +299,8 @@
         return;
       }
       var u = res.data.upload;
+      lastOkAt = new Date();
+      if (outage) setOutage(false);
       render(u);
       if (u.status === 'queued' || u.status === 'processing') setTimeout(load, 2000);
     });
