@@ -1,0 +1,605 @@
+{
+ "run": "vf4473",
+ "iid": "673467cf-1036-452c-a91f-19258d2c7300",
+ "bid": "3a7373b7-2f09-4b58-91e6-359a27684787",
+ "injections": [
+  {
+   "at": "2026-12-04T06:07:57.401Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 180,
+    "total_rows": 7000,
+    "attempts": 0
+   },
+   "afterWait": {
+    "ms": 2935,
+    "status": "processing",
+    "processed_rows": 360,
+    "total_rows": 7000,
+    "attempts": 1,
+    "failure": null
+   }
+  },
+  {
+   "at": "2026-12-04T06:08:01.398Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 540,
+    "total_rows": 7000,
+    "attempts": 1
+   },
+   "afterWait": {
+    "ms": 2932,
+    "status": "processing",
+    "processed_rows": 720,
+    "total_rows": 7000,
+    "attempts": 2,
+    "failure": null
+   }
+  },
+  {
+   "at": "2026-12-04T06:08:05.374Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 900,
+    "total_rows": 7000,
+    "attempts": 2
+   },
+   "afterWait": {
+    "ms": 2125,
+    "status": "failed",
+    "processed_rows": 900,
+    "total_rows": 7000,
+    "attempts": 3,
+    "failure": {
+     "code": "PROCESSING_ERROR"
+    }
+   }
+  }
+ ],
+ "final": {
+  "status": "failed",
+  "processed_rows": 900,
+  "total_rows": 7000,
+  "attempts": 3,
+  "failure": {
+   "code": "PROCESSING_ERROR"
+  }
+ },
+ "after15s": {
+  "status": "failed",
+  "processed_rows": 900,
+  "total_rows": 7000,
+  "attempts": 3,
+  "failure": {
+   "code": "PROCESSING_ERROR"
+  }
+ },
+ "apiDetail": {
+  "upload": {
+   "id": "673467cf-1036-452c-a91f-19258d2c7300",
+   "fileName": "vf4473_ac2_三次中断.xlsx",
+   "uploader": {
+    "id": "e1947b97-fe9b-4a24-9bfe-3ecdf4032575",
+    "displayName": "核验ac2"
+   },
+   "uploadedAt": "2026-12-04T14:07:55+08:00",
+   "checkMonth": "2026-11",
+   "status": "failed",
+   "replaced": false,
+   "totalRows": 7000,
+   "processedRows": 900,
+   "problemRows": null,
+   "failureSummary": "系统处理时出错，请重新上传",
+   "replaces": {
+    "id": "3a7373b7-2f09-4b58-91e6-359a27684787",
+    "fileName": "vf4473_ac2_被替换对象.xlsx",
+    "uploadedAt": "2026-12-04T14:07:54+08:00"
+   },
+   "replacedBy": null,
+   "queue": null,
+   "estimatedSecondsRemaining": null,
+   "issueCounts": null,
+   "limitsSnapshot": [
+    {
+     "name": "核验类别vb4408",
+     "limit": "500.00"
+    },
+    {
+     "name": "核验类别vr4359",
+     "limit": "500.00"
+    }
+   ],
+   "failure": {
+    "code": "PROCESSING_ERROR"
+   }
+  }
+ },
+ "replaceTargetAfter": {
+  "status": "completed",
+  "replaced": false,
+  "replacedBy": null
+ },
+ "resultText": "报销明细核对\n上传核对\n上传记录\n类别上限\n核验ac2（财务）\n修改密码\n退出\n上传记录 / 检查结果\nvf4473_ac2_三次中断.xlsx\n无法处理\n重新上传\n上传人\n核验ac2\n上传时间\n2026-12-04 14:07\n核对月份\n2026 年 11 月\n总行数（不含标题行）\n7,000\n检查时使用的类别上限\n—\n这次上传替换了 2026-12-04 14:07 的 「vf4473_ac2_被替换对象.xlsx」，查重时不与那次比较；这次处理完成后替换才生效（这次无法处理，替换没有生效）。\n这份表格处理时出错，没有产生检查结果。\n请重新上传；多次出现时请联系管理员。\n\n这次上传不参与发票查重。",
+ "histText": "报销明细核对\n上传核对\n上传记录\n类别上限\n核验ac2（财务）\n修改密码\n退出\n上传记录\n\n所有财务人员的上传都在这里，长期保留。点文件名回看当时的检查结果，并可再次下载标注表格。\n\n🔍\n按文件名搜索\n核对月份\n全部核对月份\n2026-12\n2026-11\n2026-10\n2026-09\n2026-08\n2026-07\n2026-06\n2026-05\n2026-04\n2026-03\n2026-02\n2026-01\n2025-12\n2025-11\n2025-10\n2025-09\n2025-08\n2025-07\n2025-06\n2025-05\n2025-04\n2025-03\n2025-02\n2025-01\n处理状态\n全部状态\n排队中\n处理中\n已完成\n无法处理\n已被替换\n上传人\n全部上传人\n上传-mx670fo0f73a72\n上传-mx67653f769a22\n上传-mx6966vjd7a997\n上传-mx6afte57d80d9\n上传-mx6azlxw9bd5e9\n上传-mx6c91cb98a197\n上传-mx6cbhjo41bcf1\n上传-mx8g2ahm87d088\n上传-mx8hcbmv396ac9\n上传-mx8kodj6a81a21\n上传测试AC34\n上限-mx69605t76de09\n上限-mx6afmjx8b3663\n上限-mx6azf0t87714f\n上限-mx6c4xzq163171\n上限-mx6cbanwdbd09b\n上限-mx8g2s953eccbd\n上限-mx8hdd8r1208e2\n上限-mx8kpd31b78973\n上限测试AC16\n上限测试AC16\n乙财务AC2\n五千行AC5\n五千行AC5\n停用测试AC2\n复验ac1r3b2cr5\n复验AC1r4e56l5\n复验r2ahr60\n复验乙r3b72fv\n复验乙r4ikzci\n复验甲r3b72fv\n复验甲r4ikzci\n恢复-mx8g1hdkd5f8dc\n恢复-mx8g31f2b93cf5\n恢复-mx8g3g254b807e\n恢复-mx8g4duq759e99\n恢复-mx8g4zed02c426\n恢复-mx8g6c4s307f55\n恢复-mx8g9q1qda7e9c\n恢复-mx8gaa0rbf9f11\n恢复-mx8gb9nqe4a231\n恢复-mx8gbskx426bab\n恢复-mx8gcm4gcf035f\n恢复-mx8gd59b13ee3e\n恢复-mx8hbe62bbdfc8\n恢复-mx8hc0fr529917\n恢复-mx8hc9mqe57941\n恢复-mx8hdtjq6eadc2\n恢复-mx8hebdu315c91\n恢复-mx8heknt79f536\n恢复-mx8hgkewf1dbb5\n恢复-mx8hh2k755f5e4\n恢复-mx8hhf0m999a20\n恢复-mx8hhfcre5fa3a\n恢复-mx8hifvv44fa9f\n恢复-mx8hip1a1d6ade\n恢复-mx8knbmyeb07cc\n恢复-mx8kponva5bbae\n搜索-mx8g2367dd812e\n搜索-mx8g6y6h44fd66\n搜索-mx8gds168c7d99\n搜索-mx8hcwbjf0f291\n搜索-mx8hf6s4e3f65c\n搜索-mx8hjb3r94a5fc\n搜索-mx8koaof2c5ad8\n搜索-mx8kr3io9514e9\n无法处理测试\n替换丙\n替换乙\n替换甲\n查重-mx66w99p6a7b72\n查重-mx671yq909f606\n查重-mx695tal7a86fc\n查重-mx6afc589c32ac\n查重-mx6az3rw21cf6b\n查重-mx6c4o97ad1ea4\n查重-mx6cb0ved7eba4\n查重-mx8g1hcd319cbc\n查重-mx8hbe5l00d6ee\n查重-mx8knbmo1956ff\n查重丙\n查重乙\n查重甲\n标注-mx66w3e727901c\n标注-mx671s1s50c369\n标注-mx695mld186e16\n标注-mx6af67b17d7bf\n标注-mx6aywoz394b57\n标注-mx6c4fim462f94\n标注-mx6cas9ccb9ae3\n标注-mx8g2g437221bf\n标注-mx8g3fc5bfa473\n标注-mx8hcyg4393201\n标注-mx8hdq0o104db9\n标注-mx8koyzxe6f0e5\n标注-mx8kpl19b078d9\n核验ac1\n核验ac2\n核验ac2b\n核验probe\n测试ac1\n版式-mx6afjvp80e237\n版式-mx6azcdteb4696\n版式-mx6c4v9p8a8509\n版式-mx6cb7x24eeae0\n版式-mx8g2pi692b394\n版式-mx8hda984ba54e\n版式-mx8kp9y0e847e4\n甲财务AC2\n规则-mx670bxs5db22a\n规则-mx6761dd843e34\n规则-mx6963eu857b54\n规则-mx6afpuib2af5d\n规则-mx6azibm69167a\n规则-mx6c51avcd664c\n规则-mx6c8xw66aa98b\n规则-mx6cbdzb9a7025\n规则-mx8g2vlj20b5b1\n规则-mx8g31rs4a6700\n规则-mx8hdhfz56cd43\n规则-mx8hdk3vf93f36\n规则-mx8kpen7d3ef56\n规则-mx8kpgps1beb1a\n规则测试\n规则测试\n记录乙-mx66wecsf5192a\n记录乙-mx6723rke0ffcc\n记录乙-mx695ycmd4054d\n记录乙-mx6afhzd93d624\n记录乙-mx6azaheca8342\n记录乙-mx6c4td48703ad\n记录乙-mx6cb5yrfb07d2\n记录乙-mx8g216j7f8ba3\n记录乙-mx8g2u5y05c31c\n记录乙-mx8g9q3g532ddb\n记录乙-mx8hc9qt7b76e3\n记录乙-mx8hddeba494ca\n记录乙-mx8hgkhgbcc1c7\n记录乙-mx8ko2g145f7d9\n记录乙-mx8kp89g50e493\n记录甲-mx66wecsf5192a\n记录甲-mx6723rke0ffcc\n记录甲-mx695ycmd4054d\n记录甲-mx6afhzd93d624\n记录甲-mx6azaheca8342\n记录甲-mx6c4td48703ad\n记录甲-mx6cb5yrfb07d2\n记录甲-mx8g216j7f8ba3\n记录甲-mx8g2u5y05c31c\n记录甲-mx8g9q3g532ddb\n记录甲-mx8hc9qt7b76e3\n记录甲-mx8hddeba494ca\n记录甲-mx8hgkhgbcc1c7\n记录甲-mx8ko2g145f7d9\n记录甲-mx8kp89g50e493\n进度-mx8g1ood0777e0\n进度-mx8g33497148fd\n进度-mx8ga3o68d2e96\n进度-mx8hblfhfd051a\n进度-mx8hdmqh91a4f3\n进度-mx8hh0v88c8e4b\n进度-mx8knj1ta5b605\n进度-mx8kphry616c93\n进度-mx8ksvn598557c\n＋ 上传新表格\n文件名\t上传人\t上传时间\t核对月份\t总行数\t处理状态\t问题行数\t操作\nvf4473_ac2_三次中断.xlsx\n替换了 2026-12-04 14:07 的「vf4473_ac2_被替换对象.xlsx」\n\t核验ac2\t2026-12-04 14:07\t2026-11\t7,000\t无法处理\n系统处理时出错，请重新上传\n\t—\t查看原因\nvf4473_ac2_被替换对象.xlsx\t核验ac2\t2026-12-04 14:07\t2026-11\t1\t已完成\t1\t查看结果 · 下载标注表格\nvb4408_queued2.xlsx\t核验ac2b\t2026-12-04 14:07\t2026-11\t1\t已完成\t1\t查看结果 · 下载标注表格\nvb4408_queued1.xlsx\t核验ac2b\t2026-12-04 14:07\t2026-11\t1\t已完成\t全部通过\t查看结果 · 下载标注表格\nvb4408_ac2b_中断对照.xlsx\n替换了 2026-12-04 14:06 的「vb4408_ac2b_中断对照.xlsx」\n\t核验ac2b\t2026-12-04 14:07\t2026-11\t5,000\t已完成\t1,313\t查看结果 · 下载标注表格\nvb4408_ac2b_中断对照.xlsx\t核验ac2b\t2026-12-04 14:06\t2026-11\t5,000\t已完成 已被替换\n被 2026-12-04 14:07 的「vb4408_ac2b_中断对照.xlsx」替换，不再参与发票查重\n\t1,313\t查看结果 · 下载标注表格\nvb4408_history.xlsx\t核验ac2b\t2026-12-04 14:06\t2026-11\t3\t已完成\t全部通过\t查看结果 · 下载标注表格\nvr4359_queued2.xlsx\t核验ac1\t2026-12-04 14:06\t2026-11\t1\t已完成\t1\t查看结果 · 下载标注表格\nvr4359_queued1.xlsx\t核验ac1\t2026-12-04 14:06\t2026-11\t1\t已完成\t全部通过\t查看结果 · 下载标注表格\nvr4359_ac1_中断对照.xlsx\n替换了 2026-12-04 14:06 的「vr4359_ac1_中断对照.xlsx」\n\t核验ac1\t2026-12-04 14:06\t2026-11\t4,000\t已完成\t1,053\t查看结果 · 下载标注表格\nvr4359_ac1_中断对照.xlsx\t核验ac1\t2026-12-04 14:06\t2026-11\t4,000\t已完成 已被替换\n被 2026-12-04 14:06 的「vr4359_ac1_中断对照.xlsx」替换，不再参与发票查重\n\t1,053\t查看结果 · 下载标注表格\nvr4359_history.xlsx\t核验ac1\t2026-12-04 14:06\t2026-11\t3\t已完成\t全部通过\t查看结果 · 下载标注表格\nvmx8kv0uf_probe.xlsx\t核验probe\t2026-12-04 14:03\t2026-11\t2\t已完成\t2\t查看结果 · 下载标注表格\n进度-排队-mx8ksvn598557c.xlsx\t进度-mx8ksvn598557c\t2026-12-04 14:01\t2026-12\t3\t已完成\t3\t查看结果 · 下载标注表格\n进度-mx8ksvn598557c.xlsx\t进度-mx8ksvn598557c\t2026-12-04 14:01\t2026-12\t2,000\t已完成\t2,000\t查看结果 · 下载标注表格\n搜-mx8kr3io9514e9-全部通过.xlsx\t搜索-mx8kr3io9514e9\t2026-12-04 14:00\t2026-12\t1\t已完成\t全部通过\t查看结果 · 下载标注表格\n搜-mx8kr3io9514e9-问题行.xlsx\t搜索-mx8kr3io9514e9\t2026-12-04 14:00\t2026-12\t260\t已完成\t260\t查看结果 · 下载标注表格\n搜-mx8kr3io9514e9-普通-18.xlsx\t搜索-mx8kr3io9514e9\t2026-12-04 14:00\t2026-12\t1\t已完成\t1\t查看结果 · 下载标注表格\n搜-mx8kr3io9514e9-普通-17.xlsx\t搜索-mx8kr3io9514e9\t2026-12-04 14:00\t2026-12\t1\t已完成\t1\t查看结果 · 下载标注表格\n搜-mx8kr3io9514e9-普通-16.xlsx\t搜索-mx8kr3io9514e9\t2026-12-04 14:00\t2026-12\t1\t已完成\t1\t查看结果 · 下载标注表格\n共 511 条，每页 20 条\n上一页\n1\n2\n3\n4\n5\n6\n7\n下一页\n\n“排队中”：同时上传多份时，系统依次处理，前一份处理完再开始下一份。",
+ "reuploadButton": {
+  "count": 1,
+  "href": "/"
+ },
+ "mobileScrollWidth": 390,
+ "samples": [
+  {
+   "t": 1796364475772,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364475975,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364476178,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364476380,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364476583,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364476786,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364476988,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364477191,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364477392,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364477595,
+   "x": null,
+   "state": "排队中"
+  },
+  {
+   "t": 1796364477796,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364477999,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364478202,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364478405,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364478607,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364478810,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364479013,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364479215,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364479417,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364479619,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364479822,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364480024,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364480227,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364480435,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364480637,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364480841,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364481044,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364481246,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364481448,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364481651,
+   "x": 180,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364481853,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364482056,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364482258,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364482461,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364482664,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364482866,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364483069,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364483270,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364483472,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364483674,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364483876,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364484078,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364484281,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364484484,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364484686,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364484888,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364485091,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364485292,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364485495,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364485698,
+   "x": 540,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364485900,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364486101,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364486304,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364486507,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364486709,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364486912,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364487114,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364487315,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364487518,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364487719,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364487921,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364488124,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364488327,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364488529,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364488732,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364488934,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364489136,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364489339,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364489541,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364489744,
+   "x": 900,
+   "state": "处理中"
+  },
+  {
+   "t": 1796364489946,
+   "x": null,
+   "state": "无法处理"
+  },
+  {
+   "t": 1796364490148,
+   "x": null,
+   "state": "无法处理"
+  },
+  {
+   "t": 1796364490351,
+   "x": null,
+   "state": "无法处理"
+  },
+  {
+   "t": 1796364490553,
+   "x": null,
+   "state": "无法处理"
+  },
+  {
+   "t": 1796364490755,
+   "x": null,
+   "state": "无法处理"
+  },
+  {
+   "t": 1796364490958,
+   "x": null,
+   "state": "无法处理"
+  }
+ ],
+ "log": [
+  {
+   "t": "2026-12-04T06:07:55.581Z",
+   "m": "uploaded",
+   "iid": "673467cf-1036-452c-a91f-19258d2c7300",
+   "bid": "3a7373b7-2f09-4b58-91e6-359a27684787"
+  },
+  {
+   "t": "2026-12-04T06:07:57.404Z",
+   "m": "injected 1",
+   "at": "2026-12-04T06:07:57.401Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 180,
+    "total_rows": 7000,
+    "attempts": 0
+   }
+  },
+  {
+   "t": "2026-12-04T06:08:00.839Z",
+   "m": "after injection 1",
+   "ms": 2935,
+   "status": "processing",
+   "processed_rows": 360,
+   "total_rows": 7000,
+   "attempts": 1,
+   "failure": null
+  },
+  {
+   "t": "2026-12-04T06:08:01.400Z",
+   "m": "injected 2",
+   "at": "2026-12-04T06:08:01.398Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 540,
+    "total_rows": 7000,
+    "attempts": 1
+   }
+  },
+  {
+   "t": "2026-12-04T06:08:04.832Z",
+   "m": "after injection 2",
+   "ms": 2932,
+   "status": "processing",
+   "processed_rows": 720,
+   "total_rows": 7000,
+   "attempts": 2,
+   "failure": null
+  },
+  {
+   "t": "2026-12-04T06:08:05.376Z",
+   "m": "injected 3",
+   "at": "2026-12-04T06:08:05.374Z",
+   "terminated": 1,
+   "after": {
+    "status": "processing",
+    "processed_rows": 900,
+    "total_rows": 7000,
+    "attempts": 2
+   }
+  },
+  {
+   "t": "2026-12-04T06:08:08.001Z",
+   "m": "after injection 3",
+   "ms": 2125,
+   "status": "failed",
+   "processed_rows": 900,
+   "total_rows": 7000,
+   "attempts": 3,
+   "failure": {
+    "code": "PROCESSING_ERROR"
+   }
+  },
+  {
+   "t": "2026-12-04T06:08:08.002Z",
+   "m": "final status",
+   "s": {
+    "status": "failed",
+    "processed_rows": 900,
+    "total_rows": 7000,
+    "attempts": 3,
+    "failure": {
+     "code": "PROCESSING_ERROR"
+    }
+   },
+   "ms": 1
+  }
+ ]
+}

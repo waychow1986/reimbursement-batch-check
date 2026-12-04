@@ -2,11 +2,15 @@
   "name": "reimbursement-batch-check-e2e",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "test": "playwright test" },
+  "scripts": {
+    "test": "playwright test"
+  },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
     "exceljs": "4.4.0",
+    "pg": "^8.23.1",
     "typescript": "~5.9.3"
   }
 }

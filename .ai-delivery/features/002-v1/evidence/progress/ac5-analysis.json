@@ -1,0 +1,77 @@
+{
+ "resultPage": {
+  "samples": 103,
+  "ysSeen": [
+   8000
+  ]
+ },
+ "queuePage": {
+  "samples": 102,
+  "ysSeen": [
+   8000
+  ]
+ },
+ "historyPage": {
+  "samples": 103,
+  "ysSeen": [
+   8000
+  ]
+ },
+ "uploadPageRecent": {
+  "samples": 104,
+  "ysSeen": [
+   8000
+  ]
+ },
+ "uploadPageTotalsSeen": [
+  8000
+ ],
+ "final": {
+  "status": "completed",
+  "totalRows": 8000,
+  "processedRows": 8000
+ },
+ "violations": [],
+ "firstSample": {
+  "t": 1796364617782,
+  "db": {
+   "status": "queued",
+   "processed_rows": 0,
+   "total_rows": null
+  },
+  "res": null,
+  "queuePage": null,
+  "uploadPageTotal": null,
+  "uploadPageXY": null,
+  "histXY": null,
+  "resState": "排队中"
+ },
+ "lastResult": {
+  "t": 1796364645615,
+  "db": {
+   "status": "processing",
+   "processed_rows": 8000,
+   "total_rows": 8000
+  },
+  "res": [
+   8000,
+   8000
+  ],
+  "queuePage": [
+   8000,
+   8000
+  ],
+  "uploadPageTotal": [
+   8000
+  ],
+  "uploadPageXY": [
+   8000,
+   8000
+  ],
+  "histXY": [
+   8000,
+   8000
+  ],
+  "resState": "处理中"
+ }
+}

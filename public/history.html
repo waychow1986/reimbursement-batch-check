@@ -8,6 +8,12 @@
 
   <div class="card" id="list-card">
     <div class="toolbar">
+      <div class="search">
+        <span class="ico" aria-hidden="true">🔍</span>
+        <label class="sr-only" for="f-q">按文件名搜索</label>
+        <input type="search" id="f-q" placeholder="按文件名搜索" maxlength="100" autocomplete="off">
+        <button type="button" class="x" id="q-clear" aria-label="清除搜索" hidden>×</button>
+      </div>
       <label class="sr-only" for="f-month">核对月份</label>
       <select id="f-month" style="min-width:140px"><option value="">全部核对月份</option></select>
       <label class="sr-only" for="f-status">处理状态</label>
@@ -21,10 +27,11 @@
       </select>
       <label class="sr-only" for="f-uploader">上传人</label>
       <select id="f-uploader" style="min-width:120px"><option value="">全部上传人</option></select>
-      <button type="button" class="btn sm" id="clear-filters" hidden>清除筛选</button>
+      <button type="button" class="btn sm" id="clear-filters" hidden>清除搜索和筛选</button>
       <span class="sp"></span>
       <a class="btn primary" href="/">＋ 上传新表格</a>
     </div>
+    <p class="search-info" id="search-info" aria-live="polite" hidden></p>
 
     <div class="table-wrap" id="table-wrap">
       <table aria-label="上传记录">
@@ -33,7 +40,7 @@
       </table>
     </div>
     <nav class="pager" aria-label="分页" id="pager"></nav>
-    <div class="empty" id="nomatch" hidden><div class="ico" aria-hidden="true">🔍</div>没有符合筛选条件的上传记录。<button type="button" class="btn sm" id="clear-filters-2">清除筛选</button></div>
+    <div class="empty" id="nomatch" hidden><div class="ico" aria-hidden="true">🔍</div><span id="nomatch-text">没有符合筛选条件的上传记录。</span><div style="margin-top:12px"><button type="button" class="btn sm" id="clear-q-2">清除搜索</button> <button type="button" class="btn sm" id="clear-filters-2">清除搜索和筛选</button></div></div>
   </div>
 
   <div class="card empty" id="empty" hidden>

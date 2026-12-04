@@ -6,6 +6,8 @@ import type { AdminUser } from '../contracts';
 import { isoShanghai, isUuid, str } from '../util';
 import { generateTemporaryPassword, hashPassword } from '../auth/password';
 import { deleteUserSessions } from '../auth/session';
+import { usernameKey } from '../auth/phantom';
+import { withTx } from '../db';
 
 const USERNAME_RE = /^[A-Za-z0-9._-]{1,32}$/;
 
@@ -42,11 +44,16 @@ export function adminRoutes(pool: Pool): Router {
     const temp = generateTemporaryPassword();
     const hash = await hashPassword(temp);
     try {
-      const ins = await pool.query<UserRow>(
-        `INSERT INTO users(username, display_name, role, password_hash, must_change_password)
-         VALUES ($1, $2, 'finance', $3, true) RETURNING ${COLS}`,
-        [username, displayName, hash],
-      );
+      // 新建同名账号时清掉该用户名此前作为“不存在的用户名”的失败计次，同一事务（编码计划 7.2，A-9）
+      const ins = await withTx(pool, async (c) => {
+        const r = await c.query<UserRow>(
+          `INSERT INTO users(username, display_name, role, password_hash, must_change_password)
+           VALUES ($1, $2, 'finance', $3, true) RETURNING ${COLS}`,
+          [username, displayName, hash],
+        );
+        await c.query('DELETE FROM login_failures WHERE username_hash = $1', [usernameKey(username)]);
+        return r;
+      });
       log('info', 'admin.user_created', 'finance account created', { userId: ins.rows[0].id });
       res.status(201).set('Cache-Control', 'no-store').json({ user: toAdminUser(ins.rows[0]), temporaryPassword: temp });
     } catch (e) {

@@ -11,7 +11,8 @@ describe('healthz & migrations', () => {
   it('creates all tables', async () => {
     const r = await db.pool.query(`SELECT table_name FROM information_schema.tables WHERE table_schema = $1 ORDER BY 1`, [db.schema]);
     expect(r.rows.map((x) => x.table_name)).toEqual(
-      ['category_limits', 'invoice_entries', 'row_issues', 'schema_migrations', 'sessions', 'upload_files', 'uploads', 'users'],
+      // 迭代 2 迁移 002 新增 login_failures（编码计划第 4 节）
+      ['category_limits', 'invoice_entries', 'login_failures', 'row_issues', 'schema_migrations', 'sessions', 'upload_files', 'uploads', 'users'],
     );
   });
   it('GET /healthz returns ok', async () => {

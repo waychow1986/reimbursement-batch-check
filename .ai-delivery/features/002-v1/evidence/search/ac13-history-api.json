@@ -1,0 +1,162 @@
+[
+ {
+  "q": "%",
+  "status": 200,
+  "total": 9,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": [
+   "vs4787-100%完成.xlsx",
+   "搜-mx8kr3io9514e9-100%_报销.xlsx",
+   "搜-mx8koaof2c5ad8-100%_报销.xlsx"
+  ]
+ },
+ {
+  "q": "_",
+  "status": 200,
+  "total": 58,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": [
+   "vs4787-a_b.xlsx",
+   "vo4714_lf7_取不到进度.xlsx",
+   "vo4684_lf7_取不到进度.xlsx"
+  ]
+ },
+ {
+  "q": "%%",
+  "status": 200,
+  "total": 0,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": []
+ },
+ {
+  "q": "\\",
+  "status": 200,
+  "total": 0,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": []
+ },
+ {
+  "q": "'",
+  "status": 200,
+  "total": 9,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": [
+   "vs4787-O'Brien\"报销\".xlsx",
+   "搜-mx8kr3io9514e9-O'Brien \"费用\".xlsx",
+   "搜-mx8koaof2c5ad8-O'Brien \"费用\".xlsx"
+  ]
+ },
+ {
+  "q": "\"",
+  "status": 200,
+  "total": 9,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": [
+   "vs4787-O'Brien\"报销\".xlsx",
+   "搜-mx8kr3io9514e9-O'Brien \"费用\".xlsx",
+   "搜-mx8koaof2c5ad8-O'Brien \"费用\".xlsx"
+  ]
+ },
+ {
+  "q": " ",
+  "status": 200,
+  "total": 552,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": [
+   "vs4787-全部通过.xlsx",
+   "vs4787-结果页搜索.xlsx",
+   "vs4787-O'Brien\"报销\".xlsx"
+  ]
+ },
+ {
+  "q": "  %  ",
+  "status": 200,
+  "total": 9,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": [
+   "vs4787-100%完成.xlsx",
+   "搜-mx8kr3io9514e9-100%_报销.xlsx",
+   "搜-mx8koaof2c5ad8-100%_报销.xlsx"
+  ]
+ },
+ {
+  "q": "a_b",
+  "status": 200,
+  "total": 9,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": [
+   "vs4787-a_b.xlsx",
+   "搜-mx8kr3io9514e9-a_b.xlsx",
+   "搜-mx8koaof2c5ad8-a_b.xlsx"
+  ]
+ },
+ {
+  "q": "季度 汇总",
+  "status": 200,
+  "total": 1,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": [
+   "vs4787-季度 汇总.xlsx"
+  ]
+ },
+ {
+  "q": "' OR '1'='1",
+  "status": 200,
+  "total": 0,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": []
+ },
+ {
+  "q": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "status": 200,
+  "total": 0,
+  "allTotal": 552,
+  "allContainLiteral": true,
+  "sample": []
+ },
+ {
+  "q": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "status": 400,
+  "error": {
+   "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "输入不符合要求",
+    "details": {
+     "fields": {
+      "q": "TOO_LONG"
+     }
+    }
+   }
+  },
+  "allContainLiteral": null,
+  "sample": []
+ },
+ {
+  "q": "汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉",
+  "status": 400,
+  "error": {
+   "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "输入不符合要求",
+    "details": {
+     "fields": {
+      "q": "TOO_LONG"
+     }
+    }
+   }
+  },
+  "allContainLiteral": null,
+  "sample": []
+ }
+]

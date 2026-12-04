@@ -31,6 +31,15 @@ export interface UploadSummary {
   replacedBy: { id: string; fileName: string | null; uploadedAt: string | null; uploaderName: string | null } | null;
 }
 
+/** GET /api/uploads 的返回（迭代 2 编码计划 3.1）：allTotal 为不加任何筛选与搜索的全部上传记录条数 */
+export interface UploadList {
+  items: UploadSummary[];
+  total: number;
+  page: number;
+  pageSize: number;
+  allTotal: number;
+}
+
 export interface UploadDetail extends UploadSummary {
   queue: { ahead: number; current: { fileName: string; processedRows: number; totalRows: number | null } | null } | null;
   estimatedSecondsRemaining: number | null;

@@ -59,6 +59,28 @@
   }
   function monthLabel(m) { return m ? m.slice(0, 4) + ' 年 ' + m.slice(5, 7) + ' 月' : ''; }
 
+  /** 搜索文字：去掉首尾空白（含全角、不换行空格），只剩空白时为空（与接口一致，规格 FR-038）。 */
+  function searchTerm(s) { return String(s || '').replace(/^\s+|\s+$/g, ''); }
+
+  /**
+   * 把 text 中第一处包含 q 的部分包进 <mark>（英文不区分大小写；ignoreSpace 时忽略空白，用于发票号码）。
+   * 返回节点数组，全部以文本节点构造，不解释 HTML。
+   */
+  function highlight(text, q, ignoreSpace) {
+    var src = String(text === null || text === undefined ? '' : text);
+    if (!q) return [src];
+    var map = [], norm = '';
+    for (var i = 0; i < src.length; i++) {
+      if (ignoreSpace && /\s/.test(src[i])) continue;
+      map.push(i); norm += src[i].toLowerCase();
+    }
+    var nq = (ignoreSpace ? q.replace(/\s+/g, '') : q).toLowerCase();
+    var at = nq ? norm.indexOf(nq) : -1;
+    if (at < 0) return [src];
+    var s = map[at], e = map[at + nq.length - 1] + 1;
+    return [src.slice(0, s), el('mark', { text: src.slice(s, e) }), src.slice(e)].filter(function (x) { return x !== ''; });
+  }
+
   var ISSUE_TYPES = [
     ['DUPLICATE_INVOICE', '发票号码重复', 'bad'],
     ['OVER_LIMIT', '金额超过类别上限', 'bad'],
@@ -146,6 +168,6 @@
   window.App = {
     el: el, clear: clear, $: $, api: api, fmtTime: fmtTime, fmtNum: fmtNum, fmtMoney: fmtMoney, monthLabel: monthLabel,
     ISSUE_TYPES: ISSUE_TYPES, statusKey: statusKey, statusTag: statusTag, progressNode: progressNode, problemNode: problemNode,
-    showToast: showToast, openModal: openModal, closeModal: closeModal,
+    showToast: showToast, openModal: openModal, closeModal: closeModal, searchTerm: searchTerm, highlight: highlight,
   };
 })();

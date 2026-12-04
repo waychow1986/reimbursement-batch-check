@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "第 2 轮已按您的意见在第 1 轮原型上修改，入口仍是 prototype/index.html。\n\n改了什么：\n- R5：数据库暂时连不上期间，结果页仍保留最后显示的进度，上方提示改为“暂时取不到最新进度。系统正在自动重试，通常无需重新上传；若最终处理不了，会提示你重新上传。”，不再说死“无需重新上传”（看 result.html?state=outage）。目录页和原型说明里的相应描述也一起改了。\n- R1～R4、R6、R7 按推荐定下，画面不变；页面上的黄色“待定 N”标记改为绿色“已定 N”。\n\n7 条规则都已在 ROUNDS.md 第 2 轮标为“已定”，没有新的待定规则。没有其他意见的话，可以批准这一版原型。",
+  "summary": "第 2 轮原型：按意见改了数据库暂时连不上时的提示文字，7 条规则全部已定，等待批准。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/002-v1/prototype/index.html",
+    ".ai-delivery/features/002-v1/prototype/result.html",
+    ".ai-delivery/features/002-v1/prototype/result.js",
+    ".ai-delivery/features/002-v1/prototype/history.js",
+    ".ai-delivery/features/002-v1/prototype/proto.js",
+    ".ai-delivery/features/002-v1/prototype/style.css",
+    ".ai-delivery/features/002-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 2,
+    "commitSha": null,
+    "newRules": []
+  }
+}

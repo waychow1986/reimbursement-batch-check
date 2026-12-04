@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>登录 - 报销明细核对（原型）</title><link rel="stylesheet" href="style.css"></head>
+<body data-states="default=登录页;invalid=用户名或密码不正确;locked=连续 5 次失败后锁定;disabled=账号已停用;loggedout=已退出">
+<main style="max-width:760px;margin:16px auto 0">
+  <div class="proto-note">
+    <b>本次调整（AC-6～AC-10）：</b>画面不变。区别在于：<br>
+    · 输入<b>不存在的用户名</b>与输入<b>存在的用户名但密码错</b>，显示同一句“用户名或密码不正确”，接口状态码和返回内容相同，返回快慢也没有可分辨的差别（不靠加固定延时）。<br>
+    · 不存在的用户名连续 5 次失败后，也显示与真实账号相同的锁定提示，15 分钟内再试仍提示锁定。<br>
+    · 正确登录、真实账号的锁定规则、停用账号（只在密码正确时提示“已停用”）都不变，正确登录不变慢。<br>
+    原型可直接试：真实账号 <code>zhangmin</code> / 密码 <code>Baoxiao2026</code>；停用账号 <code>lihua</code> / <code>Baoxiao2026</code>；其他用户名都不存在。失败次数按用户名（不区分大小写）记在本浏览器里，<a href="#" id="reset">清零</a>。
+  </div>
+</main>
+<div class="login-wrap" style="min-height:auto;padding:24px 0 48px"><main class="login" style="margin:0">
+  <h1 style="margin-bottom:4px">报销明细核对</h1>
+  <p class="sub">财务内部工具 · 请使用管理员为您建立的账号登录</p>
+  <div id="msg" role="alert" hidden></div>
+  <form id="login-form" novalidate>
+    <label class="f" for="username">用户名</label>
+    <input type="text" id="username" autocomplete="username" placeholder="请输入用户名">
+    <label class="f" for="password">密码</label>
+    <input type="password" id="password" autocomplete="current-password" placeholder="请输入密码">
+    <div style="margin-top:20px"><button type="submit" class="btn primary" style="width:100%">登录</button></div>
+  </form>
+  <p class="small" style="margin-top:14px">忘记密码请联系管理员重置。本工具不对接公司统一登录。</p>
+  <p class="small" id="tries" style="color:#a16207"></p>
+</main></div>
+<script src="proto.js"></script>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  function show(kind, text) { msg.className = 'alert ' + kind; msg.textContent = text; msg.hidden = false; }
+  var INVALID = '用户名或密码不正确';
+  var LOCKED = '连续 5 次密码错误，账号已锁定 15 分钟';
+  var preset = { invalid: ['bad', INVALID], locked: ['bad', LOCKED], disabled: ['bad', '该账号已停用，请联系管理员'], loggedout: ['ok', '您已安全退出。'] }[P.state];
+  if (preset) show(preset[0], preset[1]);
+
+  var ACCOUNTS = { zhangmin: { pw: 'Baoxiao2026', active: true }, lihua: { pw: 'Baoxiao2026', active: false } };
+  function load() { try { return JSON.parse(sessionStorage.getItem('proto-login') || '{}'); } catch (e) { return {}; } }
+  function save(s) { sessionStorage.setItem('proto-login', JSON.stringify(s)); }
+  document.getElementById('reset').addEventListener('click', function (e) { e.preventDefault(); save({}); msg.hidden = true; document.getElementById('tries').textContent = '已清零。'; });
+
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = document.getElementById('username').value.trim(), pw = document.getElementById('password').value;
+    if (!u || !pw) { show('bad', '请输入用户名和密码'); return; }
+    var k = u.toLowerCase(), s = load(), rec = s[k] || { n: 0, until: 0 };
+    var acc = ACCOUNTS[k];
+    var tries = document.getElementById('tries');
+    if (rec.until > Date.now()) { show('bad', LOCKED); tries.textContent = '（原型提示：锁定中，约 ' + Math.ceil((rec.until - Date.now()) / 60000) + ' 分钟后解除）'; return; }
+    if (acc && acc.pw === pw) {
+      if (!acc.active) { show('bad', '该账号已停用，请联系管理员'); tries.textContent = ''; return; }
+      delete s[k]; save(s); location.href = 'upload.html'; return;
+    }
+    // 不存在的用户名与密码错误：同样计数、同样提示
+    rec.n += 1;
+    if (rec.n >= 5) { rec = { n: 0, until: Date.now() + 15 * 60000 }; show('bad', LOCKED); }
+    else show('bad', INVALID);
+    s[k] = rec; save(s);
+    tries.textContent = '（原型提示，正式页面不显示：用户名“' + u + '”' + (acc ? '存在' : '不存在') + '，' + (rec.until ? '已锁定' : '已连续失败 ' + rec.n + ' 次') + '）';
+  });
+})();
+</script>
+</body></html>

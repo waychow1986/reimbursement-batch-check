@@ -4,13 +4,19 @@ import { HttpError, validationError } from '../errors';
 import { log } from '../log';
 import { str } from '../util';
 import { hashPassword, passwordRuleErrors, verifyPassword } from './password';
+import { dummyHash, usernameKey } from './phantom';
 import { apiGate, clearSessionCookie, createSession, deleteUserSessions, setSessionCookie } from './session';
 
 const MAX_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
 
+const lockedError = (until: Date | string) =>
+  new HttpError(423, 'ACCOUNT_LOCKED', '连续 5 次密码错误，账号已锁定 15 分钟', { lockedUntil: new Date(until).toISOString() });
+
 export function authRoutes(pool: Pool): Router {
   const r = Router();
+  // 启动时就算好假散列，避免第一次请求多算一次（编码计划 7.2）
+  void dummyHash();
 
   r.post('/login', async (req, res) => {
     const username = str(req.body?.username).trim();
@@ -21,18 +27,39 @@ export function authRoutes(pool: Pool): Router {
       if (!password) fields.password = 'REQUIRED';
       throw validationError(fields, '请输入用户名和密码');
     }
+    // 一次查询同时取真实账号与“不存在的用户名”的锁定状态，两种情况往返次数相同（编码计划 7.1）
     const u = await pool.query(
-      `SELECT id, username, display_name, role, password_hash, must_change_password, status, failed_attempts,
-              locked_until, locked_until > now() AS locked
-         FROM users WHERE lower(username) = lower($1)`,
-      [username],
+      `SELECT u.id, u.username, u.display_name, u.role, u.password_hash, u.must_change_password, u.status,
+              u.locked_until, u.locked_until > now() AS locked,
+              lf.locked_until AS lf_locked_until, lf.locked_until > now() AS lf_locked
+         FROM (SELECT $1::text AS name, $2::text AS key) p
+         LEFT JOIN users u ON lower(u.username) = lower(p.name)
+         LEFT JOIN login_failures lf ON lf.username_hash = p.key`,
+      [username, usernameKey(username)],
     );
     const invalid = new HttpError(401, 'INVALID_CREDENTIALS', '用户名或密码不正确');
-    if (u.rowCount === 0) throw invalid;
     const user = u.rows[0];
-    if (user.locked) {
-      throw new HttpError(423, 'ACCOUNT_LOCKED', '连续 5 次密码错误，账号已锁定 15 分钟', { lockedUntil: new Date(user.locked_until).toISOString() });
+    if (user.id === null) {
+      // 不存在的用户名：与真实账号相同的锁定规则与相同的工作量（编码计划 7.2）
+      if (user.lf_locked) throw lockedError(user.lf_locked_until);
+      await verifyPassword(password, await dummyHash());
+      const up = await pool.query(
+        `INSERT INTO login_failures AS lf (username_hash, failed_attempts, locked_until, updated_at)
+         VALUES ($1, 1, NULL, now())
+         ON CONFLICT (username_hash) DO UPDATE SET
+            failed_attempts = CASE WHEN lf.failed_attempts + 1 >= $2 THEN 0 ELSE lf.failed_attempts + 1 END,
+            locked_until = CASE WHEN lf.failed_attempts + 1 >= $2 THEN now() + make_interval(mins => $3) ELSE lf.locked_until END,
+            updated_at = now()
+         RETURNING locked_until, locked_until > now() AS locked`,
+        [usernameKey(username), MAX_ATTEMPTS, LOCK_MINUTES],
+      );
+      if (up.rows[0].locked) {
+        log('warn', 'auth.account_locked', 'account locked after repeated failed logins');
+        throw lockedError(up.rows[0].locked_until);
+      }
+      throw invalid;
     }
+    if (user.locked) throw lockedError(user.locked_until);
     const ok = await verifyPassword(password, user.password_hash);
     if (!ok) {
       const up = await pool.query(
@@ -44,7 +71,7 @@ export function authRoutes(pool: Pool): Router {
       );
       if (up.rows[0].locked) {
         log('warn', 'auth.account_locked', 'account locked after repeated failed logins', { userId: user.id });
-        throw new HttpError(423, 'ACCOUNT_LOCKED', '连续 5 次密码错误，账号已锁定 15 分钟', { lockedUntil: new Date(up.rows[0].locked_until).toISOString() });
+        throw lockedError(up.rows[0].locked_until);
       }
       throw invalid;
     }

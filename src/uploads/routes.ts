@@ -9,6 +9,9 @@ import { log } from '../log';
 import { isUuid, str } from '../util';
 import { allowedMonths } from './months';
 import { getUploadRow, SUMMARY_SELECT, toDetail, toSummary, UploadRow } from './model';
+import { containsSql, parseSearch } from './search';
+import { normalizeInvoice } from '../check/values';
+import type { UploadList } from '../contracts';
 
 export const MAX_BYTES = 20 * 1024 * 1024; // D4
 
@@ -112,14 +115,23 @@ export function uploadRoutes(pool: Pool): Router {
       if (!isUuid(uploaderId)) throw validationError({ uploaderId: 'INVALID' });
       params.push(uploaderId); where.push(`u.uploader_id = $${params.length}`);
     }
+    // 文件名搜索（FR-024～FR-027；A-10：匹配完整文件名）
+    const q = parseSearch(req.query.q);
+    if (q !== null) {
+      params.push(q); where.push(containsSql('u.file_name', `$${params.length}`));
+    }
     const page = intParam(req.query.page, 1, 1_000_000, 'page');
     const pageSize = intParam(req.query.pageSize, 20, 100, 'pageSize');
     const w = where.length ? `WHERE ${where.join(' AND ')}` : '';
     const total = (await pool.query<{ n: number }>(`SELECT count(*)::int AS n FROM uploads u ${w}`, params)).rows[0].n;
+    const allTotal = where.length
+      ? (await pool.query<{ n: number }>('SELECT count(*)::int AS n FROM uploads')).rows[0].n
+      : total;
     const rows = (await pool.query<UploadRow>(
       `${SUMMARY_SELECT} ${w} ORDER BY u.uploaded_at DESC, u.id DESC LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, params,
     )).rows;
-    res.json({ items: rows.map(toSummary), total, page, pageSize });
+    const body: UploadList = { items: rows.map(toSummary), total, page, pageSize, allTotal };
+    res.json(body);
   });
 
   r.get('/uploaders', async (_req, res) => {
@@ -155,12 +167,26 @@ export function uploadRoutes(pool: Pool): Router {
     if (type && !ISSUE_TYPES.includes(type as IssueType)) throw validationError({ type: 'INVALID' });
     const page = intParam(req.query.page, 1, 1_000_000, 'page');
     const pageSize = intParam(req.query.pageSize, 200, 500, 'pageSize');
+    const q = parseSearch(req.query.q);
     const params: unknown[] = [req.params.id];
-    let w = 'upload_id = $1';
-    if (type) { params.push(type); w += ` AND $2 = ANY(types)`; }
-    const total = (await pool.query<{ n: number }>(`SELECT count(*)::int AS n FROM row_issues WHERE ${w}`, params)).rows[0].n;
+    let w = 'ri.upload_id = $1';
+    if (type) { params.push(type); w += ` AND $${params.length} = ANY(ri.types)`; }
+    let from = 'row_issues ri';
+    if (q !== null) {
+      // 报销人按显示的文字匹配；发票号码与查重同一规范化（去全部空白）后匹配（FR-029、FR-037、A-11）
+      params.push(q);
+      const conds = [containsSql(`ri.cells->>'报销人'`, `$${params.length}`)];
+      const qInv = normalizeInvoice(q);
+      if (qInv !== '') {
+        from += ' LEFT JOIN invoice_entries ie ON ie.upload_id = ri.upload_id AND ie.row_number = ri.row_number';
+        params.push(qInv);
+        conds.push(containsSql(`coalesce(ie.invoice_norm, '')`, `$${params.length}`));
+      }
+      w += ` AND (${conds.join(' OR ')})`;
+    }
+    const total = (await pool.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${from} WHERE ${w}`, params)).rows[0].n;
     const rows = (await pool.query<{ row_number: number; cells: unknown; issues: unknown }>(
-      `SELECT row_number, cells, issues FROM row_issues WHERE ${w} ORDER BY row_number LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, params,
+      `SELECT ri.row_number, ri.cells, ri.issues FROM ${from} WHERE ${w} ORDER BY ri.row_number LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, params,
     )).rows;
     res.json({ items: rows.map((x) => ({ rowNumber: x.row_number, cells: x.cells, issues: x.issues })), total, page, pageSize });
   });

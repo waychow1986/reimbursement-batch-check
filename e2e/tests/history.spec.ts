@@ -52,7 +52,7 @@ test('AC17 列表显示文件名、上传人、上传时间、核对月份、状
   // 叠加月份筛选（不匹配）→ 无结果提示
   await page.getByRole('combobox', { name: '核对月份' }).selectOption(now);
   await expect(page.getByText('没有符合筛选条件的上传记录')).toBeVisible();
-  await page.getByRole('button', { name: '清除筛选' }).first().click();
+  await page.getByRole('button', { name: '清除搜索和筛选' }).first().click();
   await page.getByRole('combobox', { name: '处理状态' }).selectOption('completed');
   await expect(table.getByRole('row').filter({ hasText: `记录-本月-${runId}.xlsx` })).toBeVisible();
 

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "按退回意见补全量端到端：docs/deployment.json 声明 5 条 fullEndToEndCommands 覆盖 e2e/tests 全部 13 个文件（故障注入 recovery 单独一条，每条约 3 分钟）；因平台让各命令与冒烟同时开始无法错开，故障注入改为一条语句内“本用例上传正在处理且余量≥500行”才断开 worker 处理连接（锁连接改名 rbc-worker-lock、web 连接不动），新增集成测试 T-R9 守护隔离；R1/R2/R5 按批准意见保留。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/002-v1/plan.md",
+    "docs/deployment.json",
+    "docs/dependencies.json"
+  ],
+  "narrowings": []
+}

@@ -195,7 +195,7 @@
           el('td', null, status),
           el('td', { class: 'num' }, A.problemNode(u))));
       });
-      if (running) recentTimer = setTimeout(loadRecent, 3000);
+      if (running) recentTimer = setTimeout(loadRecent, 2000);
     });
   }
   loadRecent();

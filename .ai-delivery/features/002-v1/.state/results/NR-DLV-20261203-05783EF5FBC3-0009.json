@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "已写出产品规格 spec.md：41 条功能需求（故障恢复与处理时出错、进度准确、登录不暴露用户名、两处搜索）均注明来源，覆盖 AC-1～AC-13，含 9 个观感检查点；原型第 2 轮 7 条已定规则已写入，无待决问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/002-v1/spec.md"]
+}

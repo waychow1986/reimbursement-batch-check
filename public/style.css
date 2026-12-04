@@ -154,3 +154,17 @@ code.pw { background: #fff; padding: 2px 6px; border: 1px solid #bbf7d0; font-si
 }
 [hidden] { display: none !important; }
 td.nowrap, th.nowrap { white-space: nowrap; }
+
+/* 搜索框（迭代 2：上传记录页按文件名、结果页按报销人或发票号码；原型第 2 轮） */
+.search { position: relative; display: inline-flex; align-items: center; }
+.search input[type=search] { border: 1px solid #d1d5db; border-radius: 6px; padding: 7px 30px 7px 30px; font-size: 14px; min-width: 240px; background: #fff; font-family: inherit; }
+.search input[type=search]:focus { outline: 2px solid #93c5fd; outline-offset: 0; border-color: #2563eb; }
+.search input[type=search]::-webkit-search-cancel-button { display: none; }
+.search .ico { position: absolute; left: 9px; color: #9ca3af; pointer-events: none; font-size: 13px; }
+.search .x { position: absolute; right: 6px; border: 0; background: #e5e7eb; color: #4b5563; width: 18px; height: 18px; border-radius: 9px; font-size: 12px; line-height: 18px; padding: 0; cursor: pointer; }
+.search .x:hover { background: #d1d5db; }
+.search-info { font-size: 13px; color: #374151; margin: 0 0 10px; }
+mark { background: #fde68a; color: inherit; padding: 0 1px; border-radius: 2px; }
+@media (max-width: 720px) {
+  .search, .search input[type=search] { width: 100%; min-width: 0; flex: 1 1 100%; }
+}

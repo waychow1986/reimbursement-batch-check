@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Express } from 'express';
@@ -282,5 +283,110 @@ describe('bootstrap admin', () => {
   it('does not overwrite existing admin password', async () => {
     await bootstrapAdmin(db.pool, 'another123');
     expect((await request(app).post('/api/auth/login').send({ username: 'admin', password: ADMIN_PW })).status).toBe(200);
+  });
+});
+
+// ── 迭代 2：登录不暴露用户名是否存在（编码计划 13.2 T-A1～T-A5；AC-6～AC-9）──
+const post = (username: string, password: string) => request(app).post('/api/auth/login').send({ username, password });
+const sha = (s: string) => crypto.createHash('sha256').update(s).digest('hex');
+
+describe('T-A1 不存在的用户名与密码错：状态码与返回体相同（AC-6）', () => {
+  it('401 with byte-identical body', async () => {
+    await createFinance(app, 'enum-a1');
+    const wrong = await post('enum-a1', 'wrong-pass-1');
+    const ghost = await post('enum-ghost-a1', 'wrong-pass-1');
+    expect(ghost.status).toBe(401);
+    expect(wrong.status).toBe(401);
+    expect(ghost.text).toBe(wrong.text);
+    expect(JSON.parse(ghost.text)).toEqual({ error: { code: 'INVALID_CREDENTIALS', message: '用户名或密码不正确' } });
+  });
+});
+
+describe('T-A2 两种失败的平均响应时间相差不超过 10%（AC-7）', () => {
+  it('alternating 20 + 20 attempts after warm-up', async () => {
+    const real: string[] = [];
+    for (let i = 0; i < 6; i++) { await createFinance(app, `enum-t${i}`); real.push(`enum-t${i}`); }
+    const time = async (u: string) => {
+      const s = process.hrtime.bigint();
+      const r = await post(u, 'wrong-pass-9');
+      const ms = Number(process.hrtime.bigint() - s) / 1e6;
+      expect(r.status).toBe(401);
+      return ms;
+    };
+    // 预热（不计入）
+    await time(real[5]); await time('enum-ghost-warm'); await time(real[5]); await time('enum-ghost-warm');
+    const a: number[] = []; const b: number[] = [];
+    for (let i = 0; i < 20; i++) {
+      const k = Math.floor(i / 4); // 每个用户名 4 次后换新的，不触发锁定
+      b.push(await time(`enum-ghost-t${k}`));
+      a.push(await time(real[k]));
+    }
+    const avg = (xs: number[]) => xs.reduce((x, y) => x + y, 0) / xs.length;
+    const ma = avg(a); const mb = avg(b);
+    expect(Math.abs(ma - mb), `real ${ma.toFixed(1)}ms vs unknown ${mb.toFixed(1)}ms`).toBeLessThanOrEqual(0.1 * Math.max(ma, mb));
+  }, 120000);
+});
+
+describe('T-A3 不存在的用户名连续 5 次失败后锁定，提示与真实账号相同（AC-8）', () => {
+  it('423 on 5th and after (any password), same body shape; unlock after expiry; no plaintext stored', async () => {
+    await createFinance(app, 'enum-real3');
+    for (let i = 0; i < 4; i++) expect((await post('enum-real3', 'wrong-pass-3')).status).toBe(401);
+    const realLock = await post('enum-real3', 'wrong-pass-3');
+    expect(realLock.status).toBe(423);
+
+    const names = ['GhostX3', 'ghostx3', 'GHOSTX3', 'ghostX3', 'gHostx3'];
+    for (let i = 0; i < 4; i++) {
+      const r = await post(names[i], 'wrong-pass-3');
+      expect(r.status).toBe(401);
+      expect(r.body).toEqual({ error: { code: 'INVALID_CREDENTIALS', message: '用户名或密码不正确' } });
+    }
+    const ghostLock = await post(names[4], 'wrong-pass-3');
+    expect(ghostLock.status).toBe(423);
+    const strip = (b: { error: { details: { lockedUntil: string } } }) => ({ ...b, error: { ...b.error, details: { lockedUntil: 'X' } } });
+    expect(strip(ghostLock.body)).toEqual(strip(realLock.body));
+    expect(Object.keys(ghostLock.body.error.details)).toEqual(['lockedUntil']);
+    expect(ghostLock.body.error.details.lockedUntil).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    const until = new Date(ghostLock.body.error.details.lockedUntil).getTime();
+    expect(until - Date.now()).toBeGreaterThan(14 * 60_000);
+    expect(until - Date.now()).toBeLessThan(16 * 60_000);
+    const again = await post('ghostx3', 'any-other-pass');
+    expect(again.status).toBe(423);
+    expect(again.body.error.message).toBe('连续 5 次密码错误，账号已锁定 15 分钟');
+
+    const rows = (await db.pool.query('SELECT * FROM login_failures')).rows;
+    expect(JSON.stringify(rows).toLowerCase()).not.toContain('ghostx3');
+    expect(rows.some((r: { username_hash: string }) => r.username_hash === sha('ghostx3'))).toBe(true);
+
+    // 锁定过期后从 0 计（模拟时间流逝）
+    await db.pool.query(`UPDATE login_failures SET locked_until = now() - interval '1 second' WHERE username_hash = $1`, [sha('ghostx3')]);
+    const after = await post('GhostX3', 'wrong-pass-3');
+    expect(after.status).toBe(401);
+    for (let i = 0; i < 3; i++) expect((await post('ghostx3', 'wrong-pass-3')).status).toBe(401);
+    expect((await post('ghostx3', 'wrong-pass-3')).status).toBe(423);
+  }, 60000);
+});
+
+describe('T-A4 先被试过的用户名再建账号：不继承失败次数（A-9）', () => {
+  it('admin creates the name; temp password works; failure count is not inherited', async () => {
+    for (let i = 0; i < 3; i++) expect((await post('ghost-a4', 'wrong-pass-4')).status).toBe(401);
+    expect((await db.pool.query('SELECT failed_attempts FROM login_failures WHERE username_hash = $1', [sha('ghost-a4')])).rows[0].failed_attempts).toBe(3);
+    const admin = await login(app, 'admin', ADMIN_PW);
+    const c = await admin.post('/api/admin/users').send({ displayName: '新同事', username: 'Ghost-A4' });
+    expect(c.status).toBe(201);
+    expect((await db.pool.query('SELECT count(*)::int AS n FROM login_failures WHERE username_hash = $1', [sha('ghost-a4')])).rows[0].n).toBe(0);
+    expect((await post('ghost-a4', 'wrong-pass-4')).status).toBe(401);
+    expect((await post('ghost-a4', c.body.temporaryPassword)).status).toBe(200);
+  });
+});
+
+describe('T-A5 原有登录行为不变（AC-9）', () => {
+  it('correct login works; disabled account: wrong password 401 then 423 at 5th; correct password 403', async () => {
+    const f = await createFinance(app, 'enum-dis5');
+    expect((await post('enum-dis5', f.password)).status).toBe(200);
+    const admin = await login(app, 'admin', ADMIN_PW);
+    await admin.post(`/api/admin/users/${f.id}/disable`);
+    expect((await post('enum-dis5', f.password)).status).toBe(403);
+    for (let i = 0; i < 4; i++) expect((await post('enum-dis5', 'wrong-pass-5')).status).toBe(401);
+    expect((await post('enum-dis5', 'wrong-pass-5')).status).toBe(423);
   });
 });

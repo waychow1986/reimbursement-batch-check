@@ -11,6 +11,13 @@
     }
   ],
   "testIdentities": [],
+  "fullEndToEndCommands": [
+    "cd e2e && npm ci && npx playwright test tests/recovery.spec.ts",
+    "cd e2e && npm ci && npx playwright test tests/progress.spec.ts tests/login-enum.spec.ts",
+    "cd e2e && npm ci && npx playwright test tests/search.spec.ts tests/history.spec.ts tests/history-dup.spec.ts",
+    "cd e2e && npm ci && npx playwright test tests/auth.spec.ts tests/upload.spec.ts tests/template.spec.ts",
+    "cd e2e && npm ci && npx playwright test tests/rules.spec.ts tests/layout.spec.ts tests/annotated.spec.ts tests/limits.spec.ts"
+  ],
   "operations": {
     "errorLogRules": [
       {

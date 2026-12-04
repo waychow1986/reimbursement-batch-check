@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Pool, PoolClient, PoolConfig } from 'pg';
 import { DbConfig } from './config';
+import { log } from './log';
 
 export type Db = Pool;
 
@@ -14,12 +15,23 @@ export function poolConfig(cfg: DbConfig, extra: Partial<PoolConfig> = {}): Pool
     password: cfg.password,
     ssl: cfg.ssl ? { rejectUnauthorized: true } : undefined,
     max: 10,
+    // 连接名用于区分 web、worker 处理与 worker 锁连接（编码计划 S1、12.1）
+    application_name: 'rbc-web',
+    // 数据库连不上时请求快速失败，而不是无限等待（编码计划 D11；规格 FR-008）
+    connectionTimeoutMillis: 10000,
+    keepAlive: true,
     ...extra,
   };
 }
 
 export function createPool(cfg: DbConfig, extra: Partial<PoolConfig> = {}): Pool {
-  return new Pool(poolConfig(cfg, extra));
+  return watchPool(new Pool(poolConfig(cfg, extra)));
+}
+
+/** 连接池中的空闲连接被断开时 pg 会发出 'error'；不监听会使进程或 worker 线程崩溃（编码计划 S1）。 */
+export function watchPool(pool: Pool): Pool {
+  pool.on('error', (e) => log('warn', 'db.client_error', 'idle database connection lost', { errorName: e.name }));
+  return pool;
 }
 
 export function migrationsDir(): string {

@@ -7,13 +7,29 @@
     "source" : {
       "deliveryId" : "DLV-20261202-65F54F9E61BA"
     },
-    "lastSeconds" : null
+    "lastSeconds" : 8
   }, {
     "id" : "SMK-002",
     "title" : "下载标注表格（annotated.spec.ts）",
     "command" : "cd e2e && npm ci && npx playwright test tests/annotated.spec.ts",
     "source" : {
       "deliveryId" : "DLV-20261202-65F54F9E61BA"
+    },
+    "lastSeconds" : 9
+  }, {
+    "id" : "SMK-003",
+    "title" : "上传记录按文件名搜索与结果页按报销人/发票号码搜索（search.spec.ts）",
+    "command" : "cd e2e && npm ci && npx playwright test tests/search.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261203-05783EF5FBC3"
+    },
+    "lastSeconds" : null
+  }, {
+    "id" : "SMK-004",
+    "title" : "处理进度数字准确（progress.spec.ts）",
+    "command" : "cd e2e && npm ci && npx playwright test tests/progress.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261203-05783EF5FBC3"
     },
     "lastSeconds" : null
   } ]

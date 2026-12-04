@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "测试环境退回的 recovery.spec.ts 两项（AC-1/AC-3/AC-4、AC-2）判定为端到端故障注入辅助的问题，产品代码未改：注入辅助在 60 秒内没有找到处理那份上传的 rbc-worker 连接，上传照常完成，被测的恢复行为没有被触发。本机复现了两种能得到同一报错的情形：处理比用例假设的快（行延时 0），以及另有一个改动前版本的实例持有 worker 锁、由它处理上传。测试环境 progress.spec.ts 的用时与本机行延时 3 时相同，因此测试环境更可能属于后一种（处理用连接不叫 rbc-worker），会话中无法确认。修改：注入改为在同一连接上每 25 ms 执行一条“判断（含注入前至少已检查的行数）+ 断开”的语句；上传已结束时立即失败，并附诊断（各连接名的会话数、worker 锁持有者）；AC-1 文件由 2000 行改为 3000 行；AC-2 去掉单独的状态轮询。断言未放宽；plan.md 12.1、13.3 同步更新（非实质偏离）。实际运行：npm run lint、npm run build 通过；npm test 100/100（约 2 s）；npm run test:integration 对 dev PostgreSQL 75/75（133 s）；functionalTests 命令对本机 localhost:8080（行延时 3）12/12（96 s）；recovery.spec.ts 两份同时运行各 3/3（1.5 min / 1.9 min）。未运行：既有端到端用例与冒烟集（由平台执行）；未在测试环境验证。若测试环境仍失败，报错会直接说明是否另有应用实例在处理上传，需平台或技术负责人排查测试数据库。",
+  "asks": [],
+  "outputs": [
+    "e2e/helpers/db-fault-sql.ts",
+    "e2e/helpers/db-fault.ts",
+    "e2e/tests/recovery.spec.ts",
+    "test/integration/recovery.test.ts",
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/reports/implementation.md"
+  ]
+}

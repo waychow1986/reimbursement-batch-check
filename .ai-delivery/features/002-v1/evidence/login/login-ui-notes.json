@@ -1,0 +1,262 @@
+[
+ {
+  "vw": "d",
+  "u": "vu4298d-nobody",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": "ac6-nonexistent",
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298-ui1",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": "ac6-wrongpw",
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298d-nobody",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": null,
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298d-nobody",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": null,
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298d-nobody",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": null,
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298d-nobody",
+  "status": 423,
+  "msg": [
+   "连续 5 次密码错误，账号已锁定 15 分钟。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": "ac8-nonexistent-locked",
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298-ui1",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": null,
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298-ui1",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": null,
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298-ui1",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": null,
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "d",
+  "u": "vu4298-ui1",
+  "status": 423,
+  "msg": [
+   "连续 5 次密码错误，账号已锁定 15 分钟。"
+  ]
+ },
+ {
+  "vw": "d",
+  "shot": "ac8-real-locked",
+  "scrollWidth": 1440
+ },
+ {
+  "vw": "m",
+  "u": "vu4298m-nobody",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": "ac6-nonexistent",
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298-ui2",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": "ac6-wrongpw",
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298m-nobody",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": null,
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298m-nobody",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": null,
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298m-nobody",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": null,
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298m-nobody",
+  "status": 423,
+  "msg": [
+   "连续 5 次密码错误，账号已锁定 15 分钟。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": "ac8-nonexistent-locked",
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298-ui2",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": null,
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298-ui2",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": null,
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298-ui2",
+  "status": 401,
+  "msg": [
+   "用户名或密码不正确。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": null,
+  "scrollWidth": 390
+ },
+ {
+  "vw": "m",
+  "u": "vu4298-ui2",
+  "status": 423,
+  "msg": [
+   "连续 5 次密码错误，账号已锁定 15 分钟。"
+  ]
+ },
+ {
+  "vw": "m",
+  "shot": "ac8-real-locked",
+  "scrollWidth": 390
+ }
+]
