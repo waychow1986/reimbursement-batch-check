@@ -4,7 +4,7 @@
     {
       "name": "db",
       "kind": "postgresql",
-      "purpose": "本工具唯一的持久化存储：账号与登录会话、类别上限、上传记录与处理队列、原上传文件与标注表格（bytea）、问题行结果、发票号码索引（历史查重）。上传记录长期保留、不自动清理（意图假设 7），容量按此预留。要求 PostgreSQL 13 及以上（使用 gen_random_uuid 与 SKIP LOCKED）。",
+      "purpose": "本工具唯一的持久化存储：账号与登录会话、类别上限、上传记录与处理队列、原上传文件与标注表格（bytea）、问题行结果、发票号码索引（历史查重）。上传记录长期保留、不自动清理（意图假设 7），容量按此预留。要求 PostgreSQL 13 及以上（使用 gen_random_uuid 与 SKIP LOCKED）。端到端用例在测试环境以同一数据库账号连接，用 pg_terminate_backend 断开本应用 worker 的连接以模拟数据库短暂故障，并只读 uploads.attempts；客户提供实例时该账号须能终止同一角色的会话（PostgreSQL 默认允许）。",
       "recommendation": {
         "form": "container",
         "reason": "新项目，系统现状中没有记录客户对数据库的偏好；开源 PostgreSQL 由平台以容器运行最简单，dev 与 test 都能用真实实例。生产如需托管数据库，可在准备依赖时改为客户提供，接入字段相同（SSLMODE 设为 require）。"

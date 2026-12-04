@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "已写出编码计划 plan.md：worker 主循环自行接管残留“处理中”并按与进度同事务落库的检查点接着处理（最多 3 次尝试，标记失败写库失败时重试），进度 ≤500 ms 写库、显示页 2 秒刷新；不存在的用户名做假散列 scrypt 并按用户名散列计次锁定；两处 strpos 字面搜索；接口、迁移 002、可测性（pg_terminate_backend 故障注入）、单元/集成/端到端测试与开发者命令齐备；规格中“刷新节奏不变”与 FR-013 的冲突写入风险 R1 待批准时决定。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/runtime/deployment.json",
+    "docs/dependencies.json"
+  ],
+  "narrowings": []
+}
